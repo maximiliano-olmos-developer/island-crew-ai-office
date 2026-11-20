@@ -59,8 +59,8 @@ def _health() -> str:
         issues.append(f"Queda poco disco ({m['disk_free_gb']} GB)")
     if m["ram_percent"] > 92:
         issues.append(f"RAM al {m['ram_percent']} %")
-    if not engine._llm_online_cache["online"]:
-        issues.append("IA local no disponible")
+    if not asyncio.run(engine.llm_online(force=True)):  # comprobación real, no la caché
+        issues.append("IA local no disponible (Ollama apagado o falta el modelo)")
     for i in issues:
         events.emit("system.alert", details=i, outcome="warning")
     return "OK" if not issues else "; ".join(issues)
@@ -142,7 +142,7 @@ async def loop() -> None:
             now = time.time()
             for a in db.query("SELECT * FROM automations WHERE trigger='schedule' AND enabled=1"):
                 if _due(a, now) and not (db.setting_int("emergency_stop") and a["id"] not in SAFE_DURING_STOP):
-                    if a["id"] in ("morning_briefing", "daily_report", "weekly_report", "performance_review") and not engine._llm_online_cache["online"]:
+                    if a["id"] in ("morning_briefing", "daily_report", "weekly_report", "performance_review") and not await engine.llm_online(force=True):
                         continue
                     await asyncio.to_thread(run, a["id"])
         except Exception as e:  # noqa: BLE001

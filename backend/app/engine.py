@@ -206,8 +206,8 @@ def kick() -> None:
 _wake: Optional[asyncio.Event] = None
 
 
-async def llm_online() -> bool:
-    if now() - _llm_online_cache["ts"] < 10:
+async def llm_online(force: bool = False) -> bool:
+    if not force and now() - _llm_online_cache["ts"] < 10:
         return _llm_online_cache["online"]
     st = await llm.status()
     online = st["online"] and any(m["name"] == llm.current_model() or m["name"].split(":")[0] == llm.current_model().split(":")[0]
