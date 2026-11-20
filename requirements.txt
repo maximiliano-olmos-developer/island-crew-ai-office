@@ -1,0 +1,10 @@
+# Núcleo (todo open source, sin claves de API)
+fastapi==0.115.6
+uvicorn==0.32.1
+websockets==14.1
+httpx==0.28.1
+python-multipart==0.0.20
+pypdf==5.1.0
+psutil==6.1.1
+# Ventana de escritorio nativa (macOS WebKit)
+pywebview==5.3.2; sys_platform == "darwin"

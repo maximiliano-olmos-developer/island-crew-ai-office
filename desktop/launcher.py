@@ -1,0 +1,110 @@
+"""Lanzador de escritorio: un clic en el icono arranca la IA local, la oficina y abre su ventana propia.
+
+Al cerrar la ventana se apaga la oficina de forma ordenada (salvo modo --sin-ventana).
+"""
+import os
+import shutil
+import signal
+import subprocess
+import sys
+import threading
+import time
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "backend"))
+os.chdir(ROOT)
+
+from app import config  # noqa: E402
+
+PID = config.DATA_DIR / "office.pid"
+LOG = config.LOG_DIR / "office.log"
+URL = f"http://{config.HOST}:{config.PORT}"
+
+
+def healthy() -> bool:
+    try:
+        with urllib.request.urlopen(URL + "/api/health", timeout=1.5) as r:
+            return r.status == 200
+    except Exception:
+        return False
+
+
+def ollama_up() -> bool:
+    try:
+        with urllib.request.urlopen(config.OLLAMA_URL + "/api/version", timeout=1.5) as r:
+            return r.status == 200
+    except Exception:
+        return False
+
+
+def start_ollama() -> None:
+    if ollama_up():
+        return
+    exe = shutil.which("ollama")
+    for cand in ("/Applications/Ollama.app/Contents/Resources/ollama", str(Path.home() / "Applications/Ollama.app/Contents/Resources/ollama"),
+                 "/opt/homebrew/bin/ollama", "/usr/local/bin/ollama"):
+        if not exe and os.path.exists(cand):
+            exe = cand
+    if not exe:
+        print("Ollama no está instalado: la oficina arrancará y te avisará en «Modelos IA».")
+        return
+    env = dict(os.environ)
+    if os.environ.get("OLLAMA_MODELS"):
+        Path(os.environ["OLLAMA_MODELS"]).mkdir(parents=True, exist_ok=True)
+    subprocess.Popen([exe, "serve"], stdout=open(config.LOG_DIR / "ollama.log", "a"), stderr=subprocess.STDOUT,
+                     env=env, start_new_session=True)
+    for _ in range(30):
+        if ollama_up():
+            return
+        time.sleep(0.5)
+
+
+def run_server() -> None:
+    import uvicorn
+    from app.main import app
+    uvicorn.run(app, host=config.HOST, port=config.PORT, log_level="warning")
+
+
+def main() -> None:
+    headless = "--sin-ventana" in sys.argv
+    already = healthy()
+    if not already:
+        start_ollama()
+        PID.write_text(str(os.getpid()))
+        if headless:
+            run_server()
+            return
+        threading.Thread(target=run_server, daemon=True).start()
+        for _ in range(80):
+            if healthy():
+                break
+            time.sleep(0.25)
+    from app.main import owner_token
+    url = f"{URL}/?t={owner_token()}"
+    if headless:
+        print(f"La oficina ya está en marcha en {URL}")
+        return
+    try:
+        import webview
+    except ImportError:
+        import webbrowser
+        print("pywebview no está instalado; se abre en el navegador. Ejecuta scripts/install.sh para tener ventana propia.")
+        webbrowser.open(url)
+        if not already:
+            while True:
+                time.sleep(3600)
+        return
+    webview.create_window("ISLAND CREW AI OFFICE", url, width=1480, height=940, min_size=(1100, 700), background_color="#0a0f1c")
+    webview.start()
+    if not already:
+        try:
+            PID.unlink()
+        except FileNotFoundError:
+            pass
+        os.kill(os.getpid(), signal.SIGTERM)
+
+
+if __name__ == "__main__":
+    main()

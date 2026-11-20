@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ISLAND CREW AI OFFICE</title>
+  <link rel="icon" href="/static/icon.svg">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="side">
+      <div class="brand">
+        <div class="logo">IC</div>
+        <div><b>ISLAND CREW</b><small>AI OFFICE</small></div>
+      </div>
+      <nav id="nav"></nav>
+      <div class="sidefoot" id="sidefoot">Conectando…</div>
+    </aside>
+    <div class="main">
+      <div class="top">
+        <div><h1 id="title">Sede</h1><div class="crumb" id="crumb"></div></div>
+        <div class="sp"></div>
+        <span class="pill" id="pill-ws"><span class="dot"></span>Tiempo real</span>
+        <span class="pill" id="pill-llm"><span class="dot"></span>IA local</span>
+        <span class="pill" id="pill-work"><span class="dot"></span>0 en curso</span>
+        <div class="menu" id="quick"></div>
+        <button class="stop" id="stopbtn" title="Detiene agentes, tareas, automatizaciones y llamadas">■ PARADA DE EMERGENCIA</button>
+      </div>
+      <div class="banner-stop" id="banner-stop">Parada de emergencia activa: ningún agente trabaja, no hay llamadas IA ni automatizaciones. Pulsa «Reanudar oficina» para continuar.</div>
+      <div class="content" id="view"><div class="empty">Cargando la oficina…</div></div>
+    </div>
+  </div>
+  <div class="toasts" id="toasts"></div>
+  <script src="/static/core.js"></script>
+  <script src="/static/views.js"></script>
+  <script src="/static/views2.js"></script>
+</body>
+</html>
