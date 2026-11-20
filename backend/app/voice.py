@@ -19,6 +19,7 @@ from . import config
 
 _whisper = None
 _whisper_lock = threading.Lock()
+_stt_lock = threading.Lock()
 _rec: Dict[str, Any] = {"active": False}
 WHISPER_SIZE = os.environ.get("ICO_WHISPER_MODEL", "base")
 
@@ -77,8 +78,10 @@ def transcribe(path: Path, language: Optional[str] = None) -> Dict[str, Any]:
     if not stt_available():
         raise RuntimeError("Reconocimiento de voz no instalado. Ejecuta scripts/install_voice.sh")
     t0 = time.time()
-    segs, info = _whisper_model().transcribe(str(path), language=language, vad_filter=True, beam_size=1)
-    text = " ".join(s.text.strip() for s in segs).strip()
+    model = _whisper_model()
+    with _stt_lock:
+        segs, info = model.transcribe(str(path), language=language, vad_filter=True, beam_size=1)
+        text = " ".join(s.text.strip() for s in segs).strip()
     return {"text": text, "language": info.language, "latency_s": round(time.time() - t0, 2)}
 
 
@@ -145,3 +148,66 @@ def record(seconds_max: float = 15.0, silence_s: float = 1.2, out_dir: Path = co
 
 def cancel_recording() -> None:
     _rec["active"] = False
+
+
+# ---------------- Utilidades para la centralita (audio telefónico 8 kHz) ----------------
+LANG_VOICE_FALLBACK = {"es": ["Mónica", "Monica", "Jorge", "Paulina"], "en": ["Samantha", "Daniel", "Alex"],
+                       "de": ["Anna", "Markus"], "it": ["Alice", "Luca"], "fr": ["Thomas", "Amélie"]}
+
+
+def pick_voice(lang: str = "es", preferred: Optional[str] = None) -> Optional[str]:
+    import unicodedata
+    norm = lambda x: "".join(c for c in unicodedata.normalize("NFKD", (x or "").lower()) if not unicodedata.combining(c))
+    vs = voices()
+    if preferred:
+        for v in vs:
+            if norm(v["name"]) == norm(preferred) and v["lang"][:2] == (lang or "es")[:2]:
+                return v["name"]
+    for name in LANG_VOICE_FALLBACK.get((lang or "es")[:2], []):
+        for v in vs:
+            if norm(v["name"]).startswith(norm(name)):
+                return v["name"]
+    for v in vs:
+        if v["lang"][:2] == (lang or "es")[:2]:
+            return v["name"]
+    return None
+
+
+def synth_wav(text: str, path: Path, rate: int = 8000, lang: str = "es", voice: Optional[str] = None) -> Path:
+    if not tts_available():
+        raise RuntimeError("Síntesis de voz disponible solo en macOS (comando say)")
+    args = ["say"]
+    v = pick_voice(lang, voice)
+    if v:
+        args += ["-v", v]
+    subprocess.run(args + ["-o", str(path), "--file-format=WAVE", f"--data-format=LEI16@{rate}", text],
+                   timeout=60, check=True, capture_output=True)
+    return path
+
+
+def synth_pcm(text: str, lang: str = "es", voice: Optional[str] = None, rate: int = 8000) -> bytes:
+    """Devuelve PCM lineal 16 bits mono a 8 kHz (formato AudioSocket)."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        p = synth_wav(text, Path(td) / "tts.wav", rate=rate, lang=lang, voice=voice)
+        with wave.open(str(p), "rb") as w:
+            return w.readframes(w.getnframes())
+
+
+def transcribe_pcm(pcm8k: bytes, language: Optional[str] = None) -> Dict[str, Any]:
+    """Reconoce voz de audio telefónico (PCM 16 bits, 8 kHz)."""
+    if not stt_available():
+        raise RuntimeError("Reconocimiento de voz no instalado. Ejecuta scripts/install_voice.sh")
+    import numpy as np
+    a = np.frombuffer(pcm8k, dtype="<i2").astype("float32") / 32768.0
+    if a.size == 0:
+        return {"text": "", "language": language, "latency_s": 0}
+    x = np.arange(a.size * 2) / 2.0
+    a16 = np.interp(x, np.arange(a.size), a).astype("float32")
+    t0 = time.time()
+    model = _whisper_model()
+    with _stt_lock:  # un único modelo compartido: las llamadas simultáneas se turnan
+        segs, info = model.transcribe(a16, language=language, vad_filter=False, beam_size=1,
+                                      initial_prompt="Llamada telefónica a Island Crew.")
+        text = " ".join(s.text.strip() for s in segs).strip()
+    return {"text": text, "language": info.language, "latency_s": round(time.time() - t0, 2)}

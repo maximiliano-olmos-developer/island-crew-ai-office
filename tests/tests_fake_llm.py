@@ -65,3 +65,29 @@ async def fake_llm(model, messages, json_mode, temperature):
                            "sources": used})
 
     return "Respuesta directa de prueba."
+
+
+# ---- Voz de pruebas para el protocolo AudioSocket (audio real por TCP, reconocimiento simulado) ----
+import math
+import struct
+
+PHRASES = {1: "Hola, llamo por una factura de octubre", 2: "Quiero pedir información sobre vuestros servicios",
+           3: "Necesito ayuda con mi pedido"}
+
+
+def tone(amplitude: int, seconds: float, freq: float = 300.0) -> bytes:
+    n = int(8000 * seconds)
+    return b"".join(struct.pack("<h", int(amplitude * math.sin(2 * math.pi * freq * i / 8000))) for i in range(n))
+
+
+def fake_stt(pcm: bytes, language=None):
+    """Identifica qué «frase» envió el llamante por la amplitud de su audio (1000→1, 2000→2, 3000→3)."""
+    import numpy as np
+    a = np.frombuffer(pcm, dtype="<i2").astype("float32")
+    peak = float(np.percentile(np.abs(a), 99)) if a.size else 0
+    key = min(PHRASES, key=lambda k: abs(k * 1000 - peak))
+    return {"text": PHRASES[key], "language": "es", "latency_s": 0.01}
+
+
+def fake_tts(text: str, lang: str, voice=None) -> bytes:
+    return tone(800, min(1.2, 0.02 * len(text)), freq=440)

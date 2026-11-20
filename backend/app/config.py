@@ -2,7 +2,7 @@
 import os
 from pathlib import Path
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -52,7 +52,26 @@ DEFAULTS = {
     "automations_enabled": "1",
     "default_model": DEFAULT_MODEL,
     "rate_limit_per_min": "120",
+    # Centralita real
+    "max_ai_calls": "2",
+    "call_max_minutes": "15",
+    "recording_enabled": "0",
+    "recording_disclosure": "1",
+    "recording_retention_days": "30",
+    "transcript_retention_days": "180",
+    "human_hours": "1-5 09:00-18:00",
+    "pbx_autostart": "1",
+    "llm_force_offline": "0",
 }
+TEXT_SETTINGS = {"default_model", "human_hours"}
 
-for d in (DATA_DIR, KNOWLEDGE_DIR, DELIVERABLES_DIR, CALLS_DIR, LOG_DIR, BACKUP_DIR):
+PBX_DIR = DATA_DIR / "pbx"
+RECORDINGS_DIR = CALLS_DIR / "recordings"
+AUDIOSOCKET_PORT = int(os.environ.get("ICO_AUDIOSOCKET_PORT", "9092"))
+# Desde la VM de la centralita, el Mac (127.0.0.1) se alcanza en 192.168.5.2 (host.lima.internal)
+PBX_HOST_FROM_VM = os.environ.get("ICO_PBX_HOST_FROM_VM", "192.168.5.2")
+COLIMA_PROFILE = os.environ.get("ICO_COLIMA_PROFILE", "ico")
+PBX_CONTAINER = "ico-asterisk"
+
+for d in (DATA_DIR, KNOWLEDGE_DIR, DELIVERABLES_DIR, CALLS_DIR, LOG_DIR, BACKUP_DIR, PBX_DIR, RECORDINGS_DIR):
     d.mkdir(parents=True, exist_ok=True)

@@ -39,6 +39,8 @@ async def chat(messages: List[Dict[str, str]], *, model: Optional[str] = None, j
                temperature: float = 0.4, timeout: Optional[float] = None) -> str:
     model = model or current_model()
     timeout = timeout or float(db.setting_int("llm_timeout_s"))
+    if db.setting_int("llm_force_offline"):
+        raise LLMUnavailable("IA desconectada para la prueba de recuperación (Test G)")
     async with _sem():
         if _provider is not None:
             return await _provider(model, messages, json_mode, temperature)

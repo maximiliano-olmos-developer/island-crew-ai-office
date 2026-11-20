@@ -14,6 +14,8 @@ El instalador: revisa tu Mac (guarda el informe en `docs/HARDWARE.md`), crea un 
 
 Voz de viva voz (opcional): `bash scripts/install_voice.sh`
 
+**Centralita telefónica real (Asterisk):** `bash scripts/install_telephony.sh` — ver `docs/TELEFONIA.md`.
+
 ## Uso diario
 
 **Doble clic en el icono «Island Crew AI Office».** Arranca la IA local, la oficina y abre su propia ventana. Al cerrar la ventana, la oficina se apaga de forma ordenada.
@@ -27,6 +29,8 @@ Voz de viva voz (opcional): `bash scripts/install_voice.sh`
 | Copia de seguridad | `scripts/backup.sh` |
 | Restaurar (pide escribir RESTAURAR) | `scripts/restore.sh <nombre>` |
 | Pruebas automáticas | `scripts/test.sh` |
+| Pruebas reales de la centralita (A–I) | `scripts/test_telephony.sh` |
+| Apagar también la centralita | `scripts/stop.sh --centralita` |
 
 - Dirección local (solo accesible desde este Mac): `http://127.0.0.1:8765` (requiere la clave privada de `data/owner.token`; el icono la usa automáticamente).
 - Datos: `data/office.db` (SQLite), entregables en `data/deliverables/`, documentos en `data/knowledge/`, transcripciones en `data/calls/`.
@@ -40,7 +44,7 @@ Voz de viva voz (opcional): `bash scripts/install_voice.sh`
 - **Tareas**: tablero por estados, creación con validación, reasignación, cancelación, reintento, verificación, aprobaciones (al aprobar aparece la siguiente).
 - **Proyectos**: objetivo, hitos, cronograma, mensajes entre departamentos, memoria e informe final.
 - **Chat interno**: con la empresa (@Departamento), la CEO, un departamento o un agente concreto.
-- **Centralita**: extensiones 100–950, llamadas con la IA (texto o voz), transferencia con contexto, historial y transcripciones.
+- **Centralita**: Asterisk real con extensiones 100–950, softphones SIP, agentes de voz IA (AudioSocket + Whisper + Ollama + voces de macOS), transferencias en vivo con contexto, colas, buzón, devoluciones, grabación opcional, panel en vivo y pruebas A–I.
 - **Conocimiento**: PDF/DOCX/TXT/MD, búsqueda (y semántica real si instalas `nomic-embed-text`), permisos por departamento, versiones; los agentes citan las fuentes.
 - **Memoria**: empresa, departamento, agente, cliente, proyecto y tarea; detección de contradicciones; caducidad; revisable y borrable.
 - **Automatizaciones**: briefing, informes diario y semanal, alertas de bloqueos y errores, salud, copias, limpieza de memoria, análisis de rendimiento con propuestas de mejora que tú apruebas.

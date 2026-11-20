@@ -10,12 +10,17 @@ TMP = tempfile.mkdtemp(prefix="ico_test_")
 os.environ["ICO_DATA_DIR"] = TMP
 os.environ["ICO_BACKUP_DIR"] = str(Path(TMP) / "backups")
 os.environ["OLLAMA_URL"] = "http://127.0.0.1:9"  # nunca hablar con un Ollama real en las pruebas
+import socket as _s
+_k = _s.socket(); _k.bind(("127.0.0.1", 0)); os.environ["ICO_AUDIOSOCKET_PORT"] = str(_k.getsockname()[1]); _k.close()
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
 
 from app import llm  # noqa: E402
-from tests_fake_llm import fake_llm  # noqa: E402
+from tests_fake_llm import fake_llm, fake_stt, fake_tts  # noqa: E402
+from app import audiosocket  # noqa: E402
 
 llm.set_test_provider(fake_llm)
+audiosocket.stt_fn = fake_stt   # reconocimiento de voz de pruebas (en el Mac: faster-whisper)
+audiosocket.tts_fn = fake_tts   # síntesis de pruebas (en el Mac: voces de macOS)
 
 
 @pytest.fixture(scope="session")

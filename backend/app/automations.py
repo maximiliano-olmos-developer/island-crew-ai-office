@@ -3,7 +3,7 @@ import asyncio
 import time
 from typing import Any, Callable, Dict, Optional
 
-from . import agents, db, engine, events, knowledge, llm, system
+from . import agents, db, engine, events, knowledge, llm, phone, system, telephony_tests
 
 # id, nombre, disparador, programación
 SEED = [
@@ -17,6 +17,8 @@ SEED = [
     ("performance_review", "Análisis de rendimiento y propuestas de mejora", "schedule", "weekly 5 17:00"),
     ("task_completed", "Aviso de tarea completada", "event", "task.completed"),
     ("weekly_report", "Informe semanal", "schedule", "weekly 1 09:00"),
+    ("voicemail_scan", "Buzón de voz → tareas y devoluciones", "schedule", "every 1"),
+    ("call_retention", "Retención de grabaciones y transcripciones", "schedule", "daily 03:30"),
 ]
 
 
@@ -85,10 +87,12 @@ JOBS: Dict[str, Callable[[], str]] = {
     "performance_review": _perf,
     "weekly_report": lambda: _report_task("Informe semanal de la empresa", "Resume la semana por departamento y propone prioridades para la siguiente."),
     "error_alert": lambda: "Alerta registrada",
+    "voicemail_scan": lambda: f"{telephony_tests.scan_voicemail()} mensajes nuevos · {phone.sync_callbacks()} devoluciones actualizadas",
+    "call_retention": lambda: f"{phone.purge_old()} elementos eliminados por retención",
     "task_completed": lambda: "Aviso registrado",
 }
 
-SAFE_DURING_STOP = {"backup", "health_check", "memory_cleanup", "blocked_alert", "error_alert"}
+SAFE_DURING_STOP = {"backup", "health_check", "memory_cleanup", "blocked_alert", "error_alert", "call_retention"}
 
 
 def run(aid: str, manual: bool = False) -> Dict[str, Any]:
@@ -102,6 +106,8 @@ def run(aid: str, manual: bool = False) -> Dict[str, Any]:
     except Exception as e:  # noqa: BLE001
         result, outcome = f"Error: {e}", "error"
     db.execute("UPDATE automations SET last_run=?, last_result=?, runs=runs+1 WHERE id=?", (time.time(), result[:300], aid))
+    if aid == "voicemail_scan" and result.startswith("0 mensajes nuevos · 0") and not manual:
+        return db.one("SELECT * FROM automations WHERE id=?", (aid,))
     events.emit("automation.run", actor="owner" if manual else "automation", details={"id": aid, "result": result[:200]}, outcome=outcome)
     return db.one("SELECT * FROM automations WHERE id=?", (aid,))
 

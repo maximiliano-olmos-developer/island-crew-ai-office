@@ -23,6 +23,24 @@ def main(argv):
         word = input("Se sustituirán los datos actuales. Escribe RESTAURAR para continuar: ").strip()
         r = system.restore_backup(argv[2], word)
         print(f"Restaurada {r['restored']} (copia previa guardada como {r['safety_copy']})")
+    elif cmd in ("pbx-start", "pbx-stop", "pbx-status"):
+        import asyncio
+        from . import pbx
+        from .main import owner_token
+        pbx.seed_accounts()
+        fn = {"pbx-start": lambda: pbx.start(owner_token()), "pbx-stop": pbx.stop, "pbx-status": lambda: pbx.status(force=True)}[cmd]
+        st = asyncio.run(fn())
+        print(f"Centralita: {st['state']} · IP {st.get('vm_ip')} · {st.get('asterisk_version') or ''} · AudioSocket {'sí' if st.get('audiosocket') else 'no'}")
+        for e in st.get("endpoints", []):
+            print(f"  {e['username']:5} {e['label']:30} {'REGISTRADO' if e['registered'] else 'sin registrar'}")
+        if st.get("error"):
+            print("  Aviso:", st["error"])
+        return 0 if st["state"] == "CONNECTED" or cmd != "pbx-start" else 1
+    elif cmd == "pbx-accounts":
+        from . import pbx
+        pbx.seed_accounts()
+        for a in pbx.accounts():
+            print(f"{a['username']}\t{a['password']}\t{a['label']}")
     elif cmd == "status":
         print(json.dumps({"version": config.VERSION, "db": str(config.DB_PATH),
                           "agents": db.scalar("SELECT COUNT(*) FROM agents"),

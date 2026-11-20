@@ -25,6 +25,15 @@ with sync_playwright() as p:
             errors.append(f"{v}: {txt[:200]}")
         if SHOTS:
             pg.screenshot(path=f"{SHOTS}/{v.replace('/', '_').replace(':', '_')}.png")
+    # Centralita: todas las pestañas
+    pg.evaluate("location.hash='centralita'"); time.sleep(1)
+    for tab in ["ajustes", "devoluciones", "extensiones", "llamadas", "panel", "pruebas", "softphones"]:
+        pg.click(f"[data-cctab={tab}]"); time.sleep(0.9)
+        txt = pg.inner_text("#view")
+        if "No se pudo cargar" in txt:
+            errors.append(f"centralita/{tab}: {txt[:200]}")
+        if SHOTS:
+            pg.screenshot(path=f"{SHOTS}/cc_{tab}.png")
     # E2E desde la interfaz: crear tarea
     pg.evaluate("location.hash='tareas'"); time.sleep(0.6)
     pg.evaluate("taskForm({department:'SALES'})")

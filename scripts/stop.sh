@@ -7,4 +7,8 @@ else
   PIDS=$(lsof -tiTCP:8765 -sTCP:LISTEN 2>/dev/null || true)
   if [ -n "$PIDS" ]; then kill -TERM $PIDS; echo "Oficina detenida."; else echo "La oficina no estaba en marcha."; fi
 fi
-[ "${1:-}" = "--ia" ] && { pkill -f "ollama serve" && echo "IA local (Ollama) detenida."; } || true
+for a in "$@"; do
+  [ "$a" = "--ia" ] && { pkill -f "ollama serve" && echo "IA local (Ollama) detenida."; }
+  [ "$a" = "--centralita" ] && command -v colima >/dev/null && { colima stop -p ico && echo "Centralita (Asterisk + VM) detenida."; }
+done
+true

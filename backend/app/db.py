@@ -117,6 +117,36 @@ MIGRATIONS: List[str] = [
 
     CREATE TABLE IF NOT EXISTS counters (name TEXT PRIMARY KEY, value INTEGER NOT NULL);
     """,
+    # v2 — centralita real (Asterisk): datos de llamada ampliados, devoluciones, cuentas SIP
+    """
+    ALTER TABLE calls ADD COLUMN uuid TEXT;
+    ALTER TABLE calls ADD COLUMN caller_number TEXT;
+    ALTER TABLE calls ADD COLUMN caller_name TEXT;
+    ALTER TABLE calls ADD COLUMN direction TEXT NOT NULL DEFAULT 'INTERNAL';
+    ALTER TABLE calls ADD COLUMN answered_at REAL;
+    ALTER TABLE calls ADD COLUMN outcome TEXT;
+    ALTER TABLE calls ADD COLUMN summary TEXT;
+    ALTER TABLE calls ADD COLUMN language TEXT;
+    ALTER TABLE calls ADD COLUMN urgency TEXT;
+    ALTER TABLE calls ADD COLUMN recording TEXT;
+    ALTER TABLE calls ADD COLUMN queue_wait_s REAL NOT NULL DEFAULT 0;
+    ALTER TABLE calls ADD COLUMN next_ext TEXT;
+    ALTER TABLE calls ADD COLUMN channel TEXT;
+    ALTER TABLE calls ADD COLUMN metrics TEXT NOT NULL DEFAULT '{}';
+    CREATE UNIQUE INDEX IF NOT EXISTS ix_calls_uuid ON calls(uuid);
+    CREATE INDEX IF NOT EXISTS ix_calls_started ON calls(started_at);
+
+    CREATE TABLE IF NOT EXISTS callbacks (
+        id INTEGER PRIMARY KEY AUTOINCREMENT, call_id TEXT, task_id TEXT, department TEXT,
+        caller_number TEXT, caller_name TEXT, reason TEXT NOT NULL, priority INTEGER NOT NULL DEFAULT 2,
+        status TEXT NOT NULL DEFAULT 'REQUESTED', created_at REAL NOT NULL, updated_at REAL NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS sip_accounts (
+        username TEXT PRIMARY KEY, label TEXT NOT NULL, password TEXT NOT NULL,
+        departments TEXT NOT NULL DEFAULT '[]', is_owner INTEGER NOT NULL DEFAULT 0, created_at REAL NOT NULL
+    );
+    """,
 ]
 
 

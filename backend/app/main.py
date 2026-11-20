@@ -14,7 +14,8 @@ from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import agents, automations, config, db, engine, events, knowledge, llm, org_data, phone, system, voice
+from . import (agents, audiosocket, automations, config, db, engine, events, knowledge, llm, org_data, pbx, phone, system,
+               telephony_tests, voice)
 
 TOKEN_FILE = config.DATA_DIR / "owner.token"
 FRONTEND = config.ROOT / "frontend"
@@ -48,13 +49,27 @@ async def lifespan(app: FastAPI):
     if automations.completion_hook not in engine.completion_hooks:
         engine.completion_hooks.append(automations.completion_hook)
     knowledge.purge_expired()
+    pbx.seed_accounts()
     owner_token()
     events.emit("system.started", details=f"v{config.VERSION} · {recovered} tareas recuperadas", outcome="ok")
     if os.environ.get("ICO_NO_WORKERS") != "1":
         _bg.append(asyncio.create_task(engine.worker_loop()))
         _bg.append(asyncio.create_task(automations.loop()))
         _bg.append(asyncio.create_task(_metrics_loop()))
+    if os.environ.get("ICO_NO_AUDIOSOCKET") != "1":
+        try:
+            await audiosocket.start_server()
+        except OSError as e:
+            events.emit("system.alert", details=f"No se pudo abrir el puerto de audio de la centralita: {e}", outcome="error")
+    if os.environ.get("ICO_NO_WORKERS") != "1" and db.setting_int("pbx_autostart") and all(pbx.installed().values()):
+        async def _auto():
+            try:
+                await pbx.start(owner_token())
+            except Exception as e:  # noqa: BLE001
+                events.emit("pbx.error", details=f"La centralita no arrancó sola: {e}", outcome="error")
+        _bg.append(asyncio.create_task(_auto()))
     yield
+    await audiosocket.stop_server()
     for t in _bg:
         t.cancel()
     _bg.clear()
@@ -550,8 +565,16 @@ async def phone_extensions():
 
 
 @app.get("/api/phone/calls")
-async def phone_calls(limit: int = 100):
-    rows = db.query("SELECT * FROM calls ORDER BY started_at DESC LIMIT ?", (limit,))
+async def phone_calls(limit: int = 100, q: str = "", status: str = "", mode: str = "", outcome: str = "", ext: str = ""):
+    sql, p = "SELECT * FROM calls WHERE 1=1", []
+    for col, val in (("status", status), ("mode", mode), ("outcome", outcome), ("extension", ext)):
+        if val:
+            sql += f" AND {col}=?"
+            p.append(val)
+    if q:
+        sql += " AND (id LIKE ? OR caller_number LIKE ? OR caller_name LIKE ? OR transcript LIKE ? OR summary LIKE ?)"
+        p += [f"%{q}%"] * 5
+    rows = db.query(sql + " ORDER BY started_at DESC LIMIT ?", p + [min(limit, 500)])
     for r in rows:
         r["transcript"] = db.jload(r["transcript"], [])
         r["transfers"] = db.jload(r["transfers"], [])
@@ -596,6 +619,19 @@ async def phone_voice_turn(cid: str):
 async def phone_transfer(cid: str, body: TransferIn):
     try:
         return phone.transfer(cid, body.extension, body.summary or "Transferida por el propietario", by="owner")
+    except Exception as e:  # noqa: BLE001
+        raise err(e)
+
+
+@app.post("/api/phone/calls/{cid}/followup")
+async def phone_followup(cid: str):
+    try:
+        c = phone._call(cid)
+        t = engine.create_task(f"Seguimiento de la llamada {cid}", f"Llamante: {c['caller_number'] or c['caller']}\nResumen: {c['summary'] or ''}",
+                               creator="owner", department=agents.get(c["agent_id"])["department"] if c["agent_id"] else "RECEPTION", priority=2)
+        db.execute("UPDATE calls SET task_id=? WHERE id=?", (t["id"], cid))
+        phone.add_callback(cid, t["id"], t["department"], c["summary"] or "Seguimiento solicitado por el propietario", 2)
+        return t
     except Exception as e:  # noqa: BLE001
         raise err(e)
 
@@ -911,7 +947,7 @@ async def security_settings(body: SettingsIn):
     for k, v in body.values.items():
         if k not in allowed:
             raise HTTPException(400, f"Ajuste no permitido: {k}")
-        if k != "default_model" and not str(v).isdigit():
+        if k not in config.TEXT_SETTINGS and not str(v).isdigit():
             raise HTTPException(400, f"{k} debe ser un número")
         db.set_setting(k, v)
     events.emit("security.settings_changed", actor="owner", details=body.values)
@@ -973,6 +1009,176 @@ async def backup_restore(body: RestoreIn):
 @app.get("/api/export")
 async def export():
     return system.export_data()
+
+
+# ---------------- Centralita real (Asterisk) ----------------
+@app.get("/api/pbx/register", response_class=PlainTextResponse)
+async def pbx_register(uuid: str, ext: str, cid: str = "", name: str = "", chan: str = ""):
+    return phone.sip_register(uuid, ext, cid, name, chan)
+
+
+@app.get("/api/pbx/route", response_class=PlainTextResponse)
+async def pbx_route(ext: str, uuid: str = ""):
+    if ext == "vm":
+        return "MSG"
+    r = pbx.route(ext)
+    if r == "QUEUE" and uuid:
+        phone.mark_human(uuid, ext)
+    events.emit("pbx.route", details={"ext": ext, "uuid": uuid, "route": r})
+    return r
+
+
+@app.get("/api/pbx/next", response_class=PlainTextResponse)
+async def pbx_next(uuid: str):
+    return phone.take_next(uuid)
+
+
+@app.get("/api/pbx/summary", response_class=PlainTextResponse)
+async def pbx_summary(uuid: str):
+    return phone.short_summary(uuid)
+
+
+@app.get("/api/pbx/hangup", response_class=PlainTextResponse)
+async def pbx_hangup(uuid: str, cause: str = ""):
+    phone.end_by_uuid(uuid, f"Colgada (causa {cause})")
+    return "OK"
+
+
+@app.get("/api/pbx/status")
+async def pbx_status(force: bool = False):
+    st = await pbx.status(force=force)
+    calls = db.query("SELECT id,status,extension,caller_number,caller_name,agent_id,started_at,queue_wait_s,mode FROM calls WHERE status IN ('ACTIVE','QUEUED') ORDER BY started_at")
+    today = time.time() - 86400
+    stats = db.one("SELECT COUNT(*) total, SUM(outcome='ABANDONED') missed, SUM(outcome='TRANSFERRED') transferred, SUM(outcome='HUMAN') human, "
+                   "SUM(outcome='MESSAGE') messages, SUM(outcome='FAILED') failed, AVG(ended_at-started_at) avg_s, AVG(queue_wait_s) avg_wait "
+                   "FROM calls WHERE started_at>?", (today,))
+    failed_tr = db.scalar("SELECT COUNT(*) FROM events WHERE type='call.transfer_failed' AND ts>?", (today,))
+    return {**st, "office_calls": calls, "ai_sessions": audiosocket.active_sessions(), "max_ai_calls": db.setting_int("max_ai_calls"),
+            "stats_24h": {**(stats or {}), "failed_transfers": failed_tr}, "voice": voice.status(),
+            "alerts": db.query("SELECT * FROM events WHERE (type LIKE 'pbx.%' OR type LIKE 'call.%') AND outcome IN ('error','warning') ORDER BY id DESC LIMIT 10")}
+
+
+@app.post("/api/pbx/{action}")
+async def pbx_action(action: str):
+    try:
+        if action == "start":
+            return await pbx.start(owner_token())
+        if action == "stop":
+            return await pbx.stop()
+        if action == "restart":
+            return await pbx.restart_asterisk()
+        if action == "reload":
+            return {"result": await pbx.reload_config(owner_token())}
+        raise ValueError("Acción no válida")
+    except Exception as e:  # noqa: BLE001
+        raise err(e)
+
+
+class AccountIn(BaseModel):
+    username: str = Field(pattern=r"^10\d\d$")
+    label: str = Field(min_length=2, max_length=40)
+    departments: List[str] = []
+    is_owner: bool = False
+
+
+@app.get("/api/pbx/accounts")
+async def pbx_accounts():
+    st = await pbx.status()
+    return {"accounts": pbx.accounts(), "server": st.get("vm_ip"), "port": 5060, "state": st["state"]}
+
+
+@app.post("/api/pbx/accounts")
+async def pbx_account_save(body: AccountIn):
+    try:
+        a = pbx.save_account(body.username, body.label, body.departments, body.is_owner)
+        if (await pbx.status())["state"] == "CONNECTED":
+            await pbx.reload_config(owner_token())
+        return a
+    except Exception as e:  # noqa: BLE001
+        raise err(e)
+
+
+@app.delete("/api/pbx/accounts/{username}")
+async def pbx_account_delete(username: str, confirm: str = ""):
+    if confirm != "BORRAR":
+        raise HTTPException(400, "Confirma escribiendo BORRAR")
+    try:
+        pbx.delete_account(username)
+        if (await pbx.status())["state"] == "CONNECTED":
+            await pbx.reload_config(owner_token())
+        return {"deleted": username}
+    except Exception as e:  # noqa: BLE001
+        raise err(e)
+
+
+@app.post("/api/pbx/accounts/{username}/password")
+async def pbx_account_password(username: str):
+    pw = pbx.reset_password(username)
+    if (await pbx.status())["state"] == "CONNECTED":
+        await pbx.reload_config(owner_token())
+    return {"username": username, "password": pw}
+
+
+@app.get("/api/pbx/tests")
+async def pbx_tests():
+    return telephony_tests.results()
+
+
+class TestsIn(BaseModel):
+    only: List[str] = []
+
+
+@app.post("/api/pbx/tests")
+async def pbx_tests_run(body: TestsIn = TestsIn()):
+    if telephony_tests.STATE["running"]:
+        raise HTTPException(400, "Ya hay pruebas en marcha")
+    asyncio.create_task(telephony_tests.run_all(owner_token(), body.only or None))
+    return {"started": True}
+
+
+@app.get("/api/callbacks")
+async def callbacks(status: str = ""):
+    phone.sync_callbacks()
+    sql, p = "SELECT * FROM callbacks", []
+    if status:
+        sql += " WHERE status=?"
+        p.append(status)
+    return db.query(sql + " ORDER BY CASE status WHEN 'REQUESTED' THEN 0 WHEN 'ASSIGNED' THEN 1 WHEN 'IN_PROGRESS' THEN 2 ELSE 3 END, priority, created_at DESC LIMIT 300", p)
+
+
+class CbIn(BaseModel):
+    status: str
+
+
+@app.put("/api/callbacks/{cbid}")
+async def callback_update(cbid: int, body: CbIn):
+    if body.status not in ("REQUESTED", "ASSIGNED", "IN_PROGRESS", "COMPLETED", "FAILED"):
+        raise HTTPException(400, "Estado no válido")
+    db.execute("UPDATE callbacks SET status=?, updated_at=? WHERE id=?", (body.status, time.time(), cbid))
+    events.emit("callback.updated", actor="owner", details={"id": cbid, "status": body.status})
+    return db.one("SELECT * FROM callbacks WHERE id=?", (cbid,))
+
+
+@app.get("/api/phone/recordings/{name}")
+async def recording(name: str):
+    if "/" in name or not name.endswith(".wav"):
+        raise HTTPException(400, "Nombre no válido")
+    p = config.RECORDINGS_DIR / name
+    if not p.exists():
+        raise HTTPException(404, "Grabación no encontrada")
+    events.emit("call.recording_accessed", actor="owner", details=name)
+    return FileResponse(str(p), media_type="audio/wav")
+
+
+@app.delete("/api/phone/recordings/{name}")
+async def recording_delete(name: str):
+    if "/" in name or not name.endswith(".wav"):
+        raise HTTPException(400, "Nombre no válido")
+    p = config.RECORDINGS_DIR / name
+    if p.exists():
+        p.unlink()
+    events.emit("call.recording_deleted", actor="owner", details=name)
+    return {"deleted": name}
 
 
 # ---------------- Relleno con IA de cajas de texto ----------------

@@ -19,6 +19,13 @@ function describeEvent(e) {
     "security.emergency_stop": () => `⛔ Parada de emergencia · ${esc(d)}`, "security.resumed": () => "Oficina reanudada",
     "memory.stored": () => `Memoria guardada (${esc(d && d.scope)})`, "knowledge.indexed": () => `Documento indexado: ${esc(d && d.title)}`,
     "backup.created": () => "Copia de seguridad creada", "automation.run": () => `Automatización ${esc(d && d.id)}: ${esc(d && d.result)}`,
+    "pbx.starting": () => "Arrancando la centralita…", "pbx.building": () => "Construyendo Asterisk (solo la primera vez, unos minutos)…",
+    "pbx.started": () => `Centralita arrancada${d && d.ip ? " en " + esc(d.ip) : ""}`, "pbx.stopped": () => "Centralita parada", "pbx.restarted": () => "Asterisk reiniciado",
+    "pbx.error": () => `Centralita: ${esc(d)}`, "pbx.test": () => `Prueba ${esc(d && d.test)}: ${esc(d && d.result)} · ${esc(d && d.detail)}`,
+    "pbx.route": () => `Enrutado ext ${esc(d && d.ext)} → ${esc(d && d.route)}`, "pbx.reloaded": () => "Configuración de la centralita recargada",
+    "call.queued": () => `Llamada ${esc(d && d.call)} en cola (todas las líneas IA ocupadas)`, "call.voicemail": () => `Mensaje de voz de ${esc(d && d.from)} → ${t}`,
+    "call.fallback": () => `Llamada ${esc(d && d.call)}: respuesta de contingencia (IA no disponible)`, "callback.requested": () => `Devolución de llamada solicitada ${t}`,
+    "call.transfer_failed": () => `Transferencia fallida a ${esc(d && d.to)}`, "call.barge_in": () => "El llamante interrumpió al agente",
     "company.seeded": () => `Organigrama creado: ${esc(d && d.agents)} agentes`, "system.started": () => `Oficina arrancada · ${esc(d)}`, "system.alert": () => `⚠️ ${esc(d)}`, "agent.error": () => `${esc(who(e.agent))}: ${esc(d)}`,
   };
   return (map[e.type] || (() => `${esc(e.type)} ${t} ${typeof d === "string" ? esc(d) : ""}`))();

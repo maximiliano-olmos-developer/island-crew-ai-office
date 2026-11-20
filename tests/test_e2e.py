@@ -90,7 +90,7 @@ def test_e2e_call_transfer(client):
     r = client.post(f"/api/phone/calls/{cid}/say", json={"text": "Hola, llamo por una factura de octubre"}).json()
     assert r["transferred"] is True and r["extension"] == "700"
     assert r["context"] and "factura" in r["context"]
-    assert "Ya me han contado" in r["transcript"][-1]["text"]
+    assert "Ya me han pasado tu consulta" in r["transcript"][-1]["text"]
     client.post(f"/api/phone/calls/{cid}/end")
     calls = client.get("/api/phone/calls").json()
     done = next(x for x in calls if x["id"] == cid)
