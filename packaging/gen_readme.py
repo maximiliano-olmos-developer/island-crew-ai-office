@@ -1,6 +1,6 @@
 # Genera README.md (EN), README.es.md (ES) y README.de.md (DE). Uso: python3 packaging/gen_readme.py
-REL = "https://github.com/MAXIMILIANOGROSS/island-crew-ai-office/releases/tag/v1.2.0"
-DIR = "https://github.com/MAXIMILIANOGROSS/island-crew-ai-office/releases/download/v1.2.0/"
+REL = "https://github.com/MAXIMILIANOGROSS/island-crew-ai-office/releases/tag/v1.3.0"
+DIR = "https://github.com/MAXIMILIANOGROSS/island-crew-ai-office/releases/download/v1.3.0/"
 FILES = {"en": "README.md", "es": "README.es.md", "de": "README.de.md"}
 ROWS = [("📞", "Recepción", "Reception", "Empfang", 100, 1), ("🏛️", "Dirección", "Management", "Geschäftsleitung", 101, 2),
         ("📈", "Ventas", "Sales", "Vertrieb", 200, 5), ("🛟", "Atención al cliente", "Support", "Kundenservice", 300, 5),
@@ -29,10 +29,10 @@ T = {
  hw="Estamos diseñando una **caja Island Crew AI Call Center**: un equipo dedicado, siempre encendido, que lleva la centralita y a Maya sin depender de tu ordenador, con entrada para **SIM y SIP** para recibir llamadas de teléfonos externos. Está en **fase de diseño**: la imagen es un concepto, todavía no hay unidades ni precio.",
  hw_cap="Concepto del hardware Island Crew (no es un producto disponible).",
  st_h="Funciones y estado", st_cols="| Función | Estado |\n|---|---|", st_leg="✅ disponible · 🟡 parcial · 🔜 en desarrollo / planificado",
- st=[("Recepción de llamadas (interna)", "✅"), ("Agente IA Maya (ES / EN)", "✅"), ("Alemán en llamada real", "🟡 probado solo con voces sintéticas"), ("Informes y trazabilidad (registro, informes diarios)", "🟡"), ("Cumplimiento RGPD (avisos de grabación, retención)", "🟡 revisión legal pendiente"), ("Emails automáticos con el resumen de la llamada", "🔜"), ("Agendas y citas", "🔜"), ("Llamadas desde teléfonos externos (SIM / SIP)", "🔜"), ("Sincronización en la nube", "🔜"), ("Hardware Island Crew", "🔜 concepto")],
- road=["✅ Ahora|Oficina · 53 agentes · centralita interna · Maya ES/EN · instaladores Mac y Windows", "🔜 Siguiente|Emails y citas de Maya · número SIP para llamadas externas", "🔜 Hardware|Caja Island Crew con SIM/SIP", "🔜 Después|Revisión RGPD · sincronización en la nube · versión empresa"],
+ st=[("Recepción de llamadas (interna)", "✅"), ("Agente IA Maya (ES / EN)", "✅"), ("Alemán en llamada real", "🟡 probado solo con voces sintéticas"), ("Informes y trazabilidad (registro, informes diarios)", "🟡"), ("Cumplimiento RGPD (avisos de grabación, retención)", "🟡 revisión legal pendiente"), ("Emails con el resumen de la llamada", "🟡 listo; el envío necesita configurar tu correo SMTP"), ("Agenda y citas (con invitación .ics)", "🟡 se registran al colgar la llamada"), ("Llamadas desde teléfonos externos (SIM / SIP)", "🔜"), ("Sincronización en la nube", "🔜"), ("Hardware Island Crew", "🔜 concepto")],
+ road=["✅ Ahora|Oficina · 53 agentes · centralita interna · Maya ES/EN · instaladores Mac y Windows", "🔜 Siguiente|Citas en vivo durante la llamada · número SIP para llamadas externas", "🔜 Hardware|Caja Island Crew con SIM/SIP", "🔜 Después|Revisión RGPD · sincronización en la nube · versión empresa"],
  shh="Capturas", shcap=["Crew Command: el panel de mando", "Conocimiento: documentos que los agentes citan", "CEO: chat que crea y reparte proyectos", "Monitor del sistema: CPU, RAM, modelos y servicios", "Seguridad: parada de emergencia y permisos", "Oficina virtual: departamentos y agentes"],
- dl_h="Descargas", dl_t="Versión **1.2.0**. El repositorio es privado: necesitas acceso para descargar.", dl_mac="Mac (chip Apple)", dl_win="Windows 10/11",
+ dl_h="Descargas", dl_t="Versión **1.3.0**. El repositorio es privado: necesitas acceso para descargar.", dl_mac="Mac (chip Apple)", dl_win="Windows 10/11",
  dl_w="⚠️ **Windows está sin probar en un PC real** y no incluye la centralita. Los instaladores no están firmados: macOS y Windows pueden avisar de «desarrollador no verificado».",
  pbx_h="Cómo está construida la centralita",
  pbx="Asterisk **no corre de forma nativa y fiable en macOS**, así que vive en una **VM Linux ligera (Colima, 2 CPU · 2 GB)** en el mismo Mac. La oficina (FastAPI) corre en el Mac y Asterisk le habla por HTTP (registro y enrutado) y por **AudioSocket** (audio en tiempo real).",
@@ -67,10 +67,10 @@ T = {
  hw="We are designing an **Island Crew AI Call Center box**: a dedicated, always-on device that runs the switchboard and Maya without depending on your computer, with **SIM and SIP** support to receive calls from external phones. It is in the **design phase**: the picture is a concept, there are no units or price yet.",
  hw_cap="Island Crew hardware concept (not an available product).",
  st_h="Features and status", st_cols="| Feature | Status |\n|---|---|", st_leg="✅ available · 🟡 partial · 🔜 in development / planned",
- st=[("Call reception (internal)", "✅"), ("AI agent Maya (ES / EN)", "✅"), ("German in a real call", "🟡 tested only with synthetic voices"), ("Reports and traceability (call log, daily reports)", "🟡"), ("GDPR compliance (recording notices, retention)", "🟡 legal review pending"), ("Automatic emails with the call summary", "🔜"), ("Schedules and appointments", "🔜"), ("Calls from external phones (SIM / SIP)", "🔜"), ("Cloud sync", "🔜"), ("Island Crew hardware", "🔜 concept")],
- road=["✅ Now|Office · 53 agents · internal PBX · Maya ES/EN · Mac and Windows installers", "🔜 Next|Maya emails and appointments · SIP number for external calls", "🔜 Hardware|Island Crew box with SIM/SIP", "🔜 Later|GDPR review · cloud sync · business edition"],
+ st=[("Call reception (internal)", "✅"), ("AI agent Maya (ES / EN)", "✅"), ("German in a real call", "🟡 tested only with synthetic voices"), ("Reports and traceability (call log, daily reports)", "🟡"), ("GDPR compliance (recording notices, retention)", "🟡 legal review pending"), ("Emails with the call summary", "🟡 ready; sending needs your SMTP mailbox configured"), ("Schedule and appointments (.ics invitations)", "🟡 booked after the call ends"), ("Calls from external phones (SIM / SIP)", "🔜"), ("Cloud sync", "🔜"), ("Island Crew hardware", "🔜 concept")],
+ road=["✅ Now|Office · 53 agents · internal PBX · Maya ES/EN · Mac and Windows installers", "🔜 Next|Live appointments during the call · SIP number for external calls", "🔜 Hardware|Island Crew box with SIM/SIP", "🔜 Later|GDPR review · cloud sync · business edition"],
  shh="Screenshots", shcap=["Crew Command: the control panel", "Knowledge: documents agents cite", "CEO: chat that creates and assigns projects", "System monitor: CPU, RAM, models and services", "Security: emergency stop and permissions", "Virtual office: departments and agents"],
- dl_h="Downloads", dl_t="Version **1.2.0**. The repository is private: you need access to download.", dl_mac="Mac (Apple silicon)", dl_win="Windows 10/11",
+ dl_h="Downloads", dl_t="Version **1.3.0**. The repository is private: you need access to download.", dl_mac="Mac (Apple silicon)", dl_win="Windows 10/11",
  dl_w="⚠️ **Windows is untested on a real PC** and does not include the PBX. Installers are unsigned: macOS and Windows may warn about an \"unverified developer\".",
  pbx_h="How the PBX is built",
  pbx="Asterisk **does not run natively or reliably on macOS**, so it lives in a **lightweight Linux VM (Colima, 2 CPU · 2 GB)** on the same Mac. The office (FastAPI) runs on the Mac and Asterisk talks to it over HTTP (registration and routing) and **AudioSocket** (real-time audio).",
@@ -105,10 +105,10 @@ T = {
  hw="Wir entwerfen eine **Island Crew AI Call Center Box**: ein dediziertes, immer eingeschaltetes Gerät, das die Telefonanlage und Maya betreibt, ohne von deinem Computer abzuhängen, mit **SIM- und SIP**-Anschluss für Anrufe von externen Telefonen. Sie befindet sich in der **Entwurfsphase**: Das Bild ist ein Konzept, es gibt noch keine Geräte und keinen Preis.",
  hw_cap="Hardware-Konzept von Island Crew (noch kein verfügbares Produkt).",
  st_h="Funktionen und Status", st_cols="| Funktion | Status |\n|---|---|", st_leg="✅ verfügbar · 🟡 teilweise · 🔜 in Entwicklung / geplant",
- st=[("Anrufannahme (intern)", "✅"), ("KI-Agentin Maya (ES / EN)", "✅"), ("Deutsch im echten Anruf", "🟡 nur mit synthetischen Stimmen getestet"), ("Berichte und Nachverfolgung (Anrufprotokoll, Tagesberichte)", "🟡"), ("DSGVO-Konformität (Aufzeichnungshinweise, Aufbewahrung)", "🟡 rechtliche Prüfung offen"), ("Automatische E-Mails mit der Gesprächszusammenfassung", "🔜"), ("Terminplanung", "🔜"), ("Anrufe von externen Telefonen (SIM / SIP)", "🔜"), ("Cloud-Synchronisierung", "🔜"), ("Island-Crew-Hardware", "🔜 Konzept")],
- road=["✅ Jetzt|Büro · 53 Agenten · interne Telefonanlage · Maya ES/EN · Installer für Mac und Windows", "🔜 Als Nächstes|E-Mails und Termine für Maya · SIP-Nummer für externe Anrufe", "🔜 Hardware|Island-Crew-Box mit SIM/SIP", "🔜 Später|DSGVO-Prüfung · Cloud-Sync · Business-Edition"],
+ st=[("Anrufannahme (intern)", "✅"), ("KI-Agentin Maya (ES / EN)", "✅"), ("Deutsch im echten Anruf", "🟡 nur mit synthetischen Stimmen getestet"), ("Berichte und Nachverfolgung (Anrufprotokoll, Tagesberichte)", "🟡"), ("DSGVO-Konformität (Aufzeichnungshinweise, Aufbewahrung)", "🟡 rechtliche Prüfung offen"), ("E-Mails mit der Gesprächszusammenfassung", "🟡 bereit; Versand erfordert dein SMTP-Postfach"), ("Terminplanung (.ics-Einladungen)", "🟡 wird nach dem Anruf gebucht"), ("Anrufe von externen Telefonen (SIM / SIP)", "🔜"), ("Cloud-Synchronisierung", "🔜"), ("Island-Crew-Hardware", "🔜 Konzept")],
+ road=["✅ Jetzt|Büro · 53 Agenten · interne Telefonanlage · Maya ES/EN · Installer für Mac und Windows", "🔜 Als Nächstes|Termine live im Gespräch · SIP-Nummer für externe Anrufe", "🔜 Hardware|Island-Crew-Box mit SIM/SIP", "🔜 Später|DSGVO-Prüfung · Cloud-Sync · Business-Edition"],
  shh="Screenshots", shcap=["Crew Command: das Kontrollzentrum", "Wissen: Dokumente, die die Agenten zitieren", "CEO: Chat, der Projekte anlegt und verteilt", "Systemmonitor: CPU, RAM, Modelle und Dienste", "Sicherheit: Notfall-Stopp und Berechtigungen", "Virtuelles Büro: Abteilungen und Agenten"],
- dl_h="Downloads", dl_t="Version **1.2.0**. Das Repository ist privat: Zum Herunterladen brauchst du Zugriff.", dl_mac="Mac (Apple Silicon)", dl_win="Windows 10/11",
+ dl_h="Downloads", dl_t="Version **1.3.0**. Das Repository ist privat: Zum Herunterladen brauchst du Zugriff.", dl_mac="Mac (Apple Silicon)", dl_win="Windows 10/11",
  dl_w="⚠️ **Windows wurde auf keinem echten PC getestet** und enthält keine Telefonanlage. Die Installer sind nicht signiert: macOS und Windows können vor einem „nicht verifizierten Entwickler“ warnen.",
  pbx_h="So ist die Telefonanlage aufgebaut",
  pbx="Asterisk **läuft unter macOS nicht nativ und zuverlässig**, deshalb lebt es in einer **schlanken Linux-VM (Colima, 2 CPU · 2 GB)** auf demselben Mac. Das Büro (FastAPI) läuft auf dem Mac, und Asterisk spricht per HTTP (Registrierung und Routing) und per **AudioSocket** (Echtzeit-Audio) mit ihm.",
@@ -151,7 +151,7 @@ def render(L):
     o += " · ".join(f"[{n}](#{a})" for n, a in zip(t["nav"], anchors)) + "\n\n"
     o += f"[![Mac](https://img.shields.io/badge/⬇-{t['dl_mac'].replace(' ', '_').replace('(', '').replace(')', '')}-000000?style=for-the-badge&logo=apple&logoColor=white)]({REL}) "
     o += f"[![Windows](https://img.shields.io/badge/⬇-{t['dl_win'].replace(' ', '_').replace('/', '%2F')}-0078D4?style=for-the-badge&logo=windows&logoColor=white)]({REL})\n\n"
-    o += "![Python](https://img.shields.io/badge/Python-FastAPI-3776AB?logo=python&logoColor=white) ![Asterisk](https://img.shields.io/badge/Asterisk-PBX-F68F1E) ![Ollama](https://img.shields.io/badge/Ollama-local%20AI-000000) ![Voice](https://img.shields.io/badge/voice-ES%20%7C%20EN%20%7C%20DE-success) ![Version](https://img.shields.io/badge/version-1.2.0-blue)\n\n</div>\n\n---\n\n"
+    o += "![Python](https://img.shields.io/badge/Python-FastAPI-3776AB?logo=python&logoColor=white) ![Asterisk](https://img.shields.io/badge/Asterisk-PBX-F68F1E) ![Ollama](https://img.shields.io/badge/Ollama-local%20AI-000000) ![Voice](https://img.shields.io/badge/voice-ES%20%7C%20EN%20%7C%20DE-success) ![Version](https://img.shields.io/badge/version-1.3.0-blue)\n\n</div>\n\n---\n\n"
     # Qué es
     o += f'<a id="a-what"></a>\n\n## ✨ {t["what_h"]}\n\n{t["what"]}\n\n{bullets(t["hi"])}\n\n'
     o += f'<div align="center">\n\n<img src="docs/assets/equipo.jpg" alt="Island Crew agents" width="900">\n\n</div>\n\n---\n\n'
@@ -186,7 +186,7 @@ sequenceDiagram
         o += "<tr>\n" + "".join(f'<td width="50%"><img src="docs/assets/{SHOTS[j]}.jpg" alt="{t["shcap"][j]}"><br><sub><b>{t["shcap"][j]}</b></sub></td>\n' for j in (r, r + 1)) + "</tr>\n"
     o += "</table>\n\n---\n\n"
     # Descargas
-    o += f'<a id="a-dl"></a>\n\n## ⬇️ {t["dl_h"]}\n\n{t["dl_t"]}\n\n| | |\n|---|---|\n| 🍎 **{t["dl_mac"]}** | [Island-Crew-AI-Office-1.2.0.dmg]({DIR}Island-Crew-AI-Office-1.2.0.dmg) |\n| 🪟 **{t["dl_win"]}** | [Island-Crew-AI-Office-Setup-1.2.0.exe]({DIR}Island-Crew-AI-Office-Setup-1.2.0.exe) |\n| 🔐 SHA-256 | [SHA256.txt]({DIR}SHA256.txt) |\n\n[➡️ Releases / v1.2.0]({REL})\n\n> {t["dl_w"]}\n\n---\n\n'
+    o += f'<a id="a-dl"></a>\n\n## ⬇️ {t["dl_h"]}\n\n{t["dl_t"]}\n\n| | |\n|---|---|\n| 🍎 **{t["dl_mac"]}** | [Island-Crew-AI-Office-1.3.0.dmg]({DIR}Island-Crew-AI-Office-1.3.0.dmg) |\n| 🪟 **{t["dl_win"]}** | [Island-Crew-AI-Office-Setup-1.3.0.exe]({DIR}Island-Crew-AI-Office-Setup-1.3.0.exe) |\n| 🔐 SHA-256 | [SHA256.txt]({DIR}SHA256.txt) |\n\n[➡️ Releases / v1.3.0]({REL})\n\n> {t["dl_w"]}\n\n---\n\n'
     # Centralita
     m = t["mer"]
     o += f'<a id="a-pbx"></a>\n\n## 🏗️ {t["pbx_h"]}\n\n{t["pbx"]}\n\n'

@@ -5,7 +5,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ROOT="$(pwd)"
-VERSION="${1:-1.2.0}"
+VERSION="${1:-1.3.0}"
 NAME="Island Crew AI Office"
 INSTALLER="Instalar $NAME"
 WORK="$(mktemp -d)"

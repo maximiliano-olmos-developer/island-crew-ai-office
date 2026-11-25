@@ -14,9 +14,9 @@
 
 [Was ist das](#a-what) · [So funktioniert es](#a-how) · [Hardware](#a-hw) · [Screenshots](#a-shots) · [Downloads](#a-dl) · [Telefonanlage](#a-pbx) · [Status](#a-status)
 
-[![Mac](https://img.shields.io/badge/⬇-Mac_Apple_Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MAXIMILIANOGROSS/island-crew-ai-office/releases/tag/v1.2.0) [![Windows](https://img.shields.io/badge/⬇-Windows_10%2F11-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MAXIMILIANOGROSS/island-crew-ai-office/releases/tag/v1.2.0)
+[![Mac](https://img.shields.io/badge/⬇-Mac_Apple_Silicon-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MAXIMILIANOGROSS/island-crew-ai-office/releases/tag/v1.3.0) [![Windows](https://img.shields.io/badge/⬇-Windows_10%2F11-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MAXIMILIANOGROSS/island-crew-ai-office/releases/tag/v1.3.0)
 
-![Python](https://img.shields.io/badge/Python-FastAPI-3776AB?logo=python&logoColor=white) ![Asterisk](https://img.shields.io/badge/Asterisk-PBX-F68F1E) ![Ollama](https://img.shields.io/badge/Ollama-local%20AI-000000) ![Voice](https://img.shields.io/badge/voice-ES%20%7C%20EN%20%7C%20DE-success) ![Version](https://img.shields.io/badge/version-1.2.0-blue)
+![Python](https://img.shields.io/badge/Python-FastAPI-3776AB?logo=python&logoColor=white) ![Asterisk](https://img.shields.io/badge/Asterisk-PBX-F68F1E) ![Ollama](https://img.shields.io/badge/Ollama-local%20AI-000000) ![Voice](https://img.shields.io/badge/voice-ES%20%7C%20EN%20%7C%20DE-success) ![Version](https://img.shields.io/badge/version-1.3.0-blue)
 
 </div>
 
@@ -93,8 +93,8 @@ Wir entwerfen eine **Island Crew AI Call Center Box**: ein dediziertes, immer ei
 | Deutsch im echten Anruf | 🟡 nur mit synthetischen Stimmen getestet |
 | Berichte und Nachverfolgung (Anrufprotokoll, Tagesberichte) | 🟡 |
 | DSGVO-Konformität (Aufzeichnungshinweise, Aufbewahrung) | 🟡 rechtliche Prüfung offen |
-| Automatische E-Mails mit der Gesprächszusammenfassung | 🔜 |
-| Terminplanung | 🔜 |
+| E-Mails mit der Gesprächszusammenfassung | 🟡 bereit; Versand erfordert dein SMTP-Postfach |
+| Terminplanung (.ics-Einladungen) | 🟡 wird nach dem Anruf gebucht |
 | Anrufe von externen Telefonen (SIM / SIP) | 🔜 |
 | Cloud-Synchronisierung | 🔜 |
 | Island-Crew-Hardware | 🔜 Konzept |
@@ -104,7 +104,7 @@ Wir entwerfen eine **Island Crew AI Call Center Box**: ein dediziertes, immer ei
 ```mermaid
 flowchart LR
   n0["<b>✅ Jetzt</b><br/>Büro · 53 Agenten · interne Telefonanlage · Maya ES/EN · Installer für Mac und Windows"]
-  n1["<b>🔜 Als Nächstes</b><br/>E-Mails und Termine für Maya · SIP-Nummer für externe Anrufe"]
+  n1["<b>🔜 Als Nächstes</b><br/>Termine live im Gespräch · SIP-Nummer für externe Anrufe"]
   n2["<b>🔜 Hardware</b><br/>Island-Crew-Box mit SIM/SIP"]
   n3["<b>🔜 Später</b><br/>DSGVO-Prüfung · Cloud-Sync · Business-Edition"]
   n0 --> n1 --> n2 --> n3
@@ -141,15 +141,15 @@ flowchart LR
 
 ## ⬇️ Downloads
 
-Version **1.2.0**. Das Repository ist privat: Zum Herunterladen brauchst du Zugriff.
+Version **1.3.0**. Das Repository ist privat: Zum Herunterladen brauchst du Zugriff.
 
 | | |
 |---|---|
-| 🍎 **Mac (Apple Silicon)** | [Island-Crew-AI-Office-1.2.0.dmg](https://github.com/MAXIMILIANOGROSS/island-crew-ai-office/releases/download/v1.2.0/Island-Crew-AI-Office-1.2.0.dmg) |
-| 🪟 **Windows 10/11** | [Island-Crew-AI-Office-Setup-1.2.0.exe](https://github.com/MAXIMILIANOGROSS/island-crew-ai-office/releases/download/v1.2.0/Island-Crew-AI-Office-Setup-1.2.0.exe) |
-| 🔐 SHA-256 | [SHA256.txt](https://github.com/MAXIMILIANOGROSS/island-crew-ai-office/releases/download/v1.2.0/SHA256.txt) |
+| 🍎 **Mac (Apple Silicon)** | [Island-Crew-AI-Office-1.3.0.dmg](https://github.com/MAXIMILIANOGROSS/island-crew-ai-office/releases/download/v1.3.0/Island-Crew-AI-Office-1.3.0.dmg) |
+| 🪟 **Windows 10/11** | [Island-Crew-AI-Office-Setup-1.3.0.exe](https://github.com/MAXIMILIANOGROSS/island-crew-ai-office/releases/download/v1.3.0/Island-Crew-AI-Office-Setup-1.3.0.exe) |
+| 🔐 SHA-256 | [SHA256.txt](https://github.com/MAXIMILIANOGROSS/island-crew-ai-office/releases/download/v1.3.0/SHA256.txt) |
 
-[➡️ Releases / v1.2.0](https://github.com/MAXIMILIANOGROSS/island-crew-ai-office/releases/tag/v1.2.0)
+[➡️ Releases / v1.3.0](https://github.com/MAXIMILIANOGROSS/island-crew-ai-office/releases/tag/v1.3.0)
 
 > ⚠️ **Windows wurde auf keinem echten PC getestet** und enthält keine Telefonanlage. Die Installer sind nicht signiert: macOS und Windows können vor einem „nicht verifizierten Entwickler“ warnen.
 

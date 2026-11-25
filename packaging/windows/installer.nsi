@@ -4,7 +4,7 @@ Unicode true
 !include "LogicLib.nsh"
 
 !define APPNAME "Island Crew AI Office"
-!define VERSION "1.2.0"
+!define VERSION "1.3.0"
 Name "${APPNAME}"
 OutFile "Island-Crew-AI-Office-Setup-${VERSION}.exe"
 InstallDir "$LOCALAPPDATA\IslandCrewAIOffice"
