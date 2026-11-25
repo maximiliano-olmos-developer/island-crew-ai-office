@@ -34,8 +34,6 @@ Una CEO IA y un orquestador reciben tus instrucciones, las reparten entre **16 d
 <details>
 <summary><b>🧑‍💼 Los 53 agentes por departamento</b></summary>
 
-<div align="center"><img src="docs/assets/equipo.jpg" alt="Equipo de agentes" width="800"></div>
-
 | Ext. | Departamento | Agentes |
 |---|---|---|
 | 100 | 📞 Recepción | 1 |
@@ -58,6 +56,12 @@ Una CEO IA y un orquestador reciben tus instrucciones, las reparten entre **16 d
 Total: 53 agentes. Maya (ext. 100) es la recepcionista y los transfiere con contexto.
 
 </details>
+
+<div align="center">
+
+<img src="docs/assets/equipo.jpg" alt="Equipo de agentes de Island Crew" width="900">
+
+</div>
 
 <details>
 <summary><b>🚀 Instalación</b></summary>
