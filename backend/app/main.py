@@ -1807,3 +1807,49 @@ async def brand_logo(file: UploadFile = File(...)):
 @app.get("/api/brand/logo")
 async def brand_logo_get():
     return FileResponse(str(brand.logo_path()))
+
+
+# ---- Correo y citas de Maya (notify.py) ----
+from . import notify  # noqa: E402
+
+
+@app.get("/api/mail/outbox")
+def api_mail_outbox():
+    return {"smtp": notify.smtp_configured(), "from": notify.FROM(), "items": notify.outbox()}
+
+
+@app.post("/api/mail/{oid}/approve")
+def api_mail_approve(oid: int):
+    return notify.approve(oid)
+
+
+@app.post("/api/mail/{oid}/reject")
+def api_mail_reject(oid: int):
+    notify.reject(oid)
+    return {"ok": True}
+
+
+@app.post("/api/mail/retry")
+def api_mail_retry():
+    return {"sent": notify.retry_pending()}
+
+
+@app.post("/api/mail/draft")
+def api_mail_draft(payload: dict):
+    return {"id": notify.draft_client_mail(payload["to"], payload["subject"], payload["body"], payload.get("call_id"))}
+
+
+@app.post("/api/mail/followup")
+def api_mail_followup():
+    return {"id": notify.daily_followup()}
+
+
+@app.get("/api/agenda/slots")
+def api_agenda_slots():
+    return {"slots": [__import__("datetime").datetime.fromtimestamp(t).isoformat() for t in notify.free_slots()]}
+
+
+@app.post("/api/agenda/book")
+def api_agenda_book(payload: dict):
+    return notify.book(float(payload["start_ts"]), payload.get("name", ""), payload.get("phone", ""), payload.get("email", ""),
+                       payload.get("topic", ""), payload.get("call_id"))

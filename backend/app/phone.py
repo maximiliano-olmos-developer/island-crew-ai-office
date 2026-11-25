@@ -839,6 +839,11 @@ async def summarize(call_id: str) -> None:
         await crm.record_call(call_id)
     except Exception as e:  # noqa: BLE001
         events.emit("crm.error", details={"call": call_id, "error": str(e)[:200]}, outcome="warning")
+    try:
+        from . import notify
+        notify.call_summary_mail(call_id)
+    except Exception as e:  # noqa: BLE001
+        events.emit("mail.error", details={"call": call_id, "error": str(e)[:200]}, outcome="warning")
 
 
 # ---------------- Devoluciones de llamada ----------------
