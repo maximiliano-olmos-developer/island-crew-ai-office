@@ -23,7 +23,33 @@
 
 ## ✨ What is it?
 
-An AI CEO and an orchestrator take your instructions, split them across **11 departments (48 agents)**, the agents work with AI, ask each other for help, their deliverables are verified and everything is logged. It also includes a **real Asterisk PBX** with **Maya**, a voice receptionist that answers calls.
+An AI CEO and an orchestrator take your instructions, split them across **16 departments and 53 agents**, the agents work with AI, ask each other for help, their deliverables are verified and everything is logged. It also includes a **real Asterisk PBX** with **Maya**, a voice receptionist that picks up first. **All 53 agents have their own extension, personality and voice**; Maya is just the front door.
+
+<details>
+<summary><b>🧑‍💼 The 53 agents by department</b></summary>
+
+| Ext. | Department | Agents |
+|---|---|---|
+| 100 | 📞 Reception | 1 |
+| 101 | 🏛️ Management | 2 |
+| 200 | 📈 Sales | 5 |
+| 300 | 🛟 Support | 5 |
+| 400 | 📣 Marketing | 7 |
+| 410 | 📱 Social | 1 |
+| 420 | 🎯 Ads | 1 |
+| 430 | 🎨 Design | 1 |
+| 440 | 🎬 Video | 1 |
+| 500 | 💻 Dev | 7 |
+| 510 | 🌐 Web | 1 |
+| 600 | 🔬 Research | 5 |
+| 700 | 📋 Admin | 4 |
+| 800 | 👥 HR | 4 |
+| 900 | 💰 Finance | 4 |
+| 950 | ⚙️ Operations | 4 |
+
+Total: 53 agents. Maya (ext. 100) is the receptionist and transfers calls with context.
+
+</details>
 
 <details>
 <summary><b>🚀 Installation</b></summary>

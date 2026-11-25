@@ -23,7 +23,33 @@
 
 ## ✨ ¿Qué es?
 
-Una CEO IA y un orquestador reciben tus instrucciones, las reparten entre **11 departamentos (48 agentes)**, los agentes trabajan con IA, se piden ayuda entre ellos, sus entregables se verifican y todo queda registrado. Además incluye una **centralita Asterisk real** con **Maya**, una recepcionista de voz que atiende llamadas.
+Una CEO IA y un orquestador reciben tus instrucciones, las reparten entre **16 departamentos y 53 agentes**, los agentes trabajan con IA, se piden ayuda entre ellos, sus entregables se verifican y todo queda registrado. Además incluye una **centralita Asterisk real** con **Maya**, una recepcionista de voz que atiende primero. **Cada uno de los 53 agentes tiene su propia extensión, personalidad y voz**; Maya solo es la puerta de entrada.
+
+<details>
+<summary><b>🧑‍💼 Los 53 agentes por departamento</b></summary>
+
+| Ext. | Departamento | Agentes |
+|---|---|---|
+| 100 | 📞 Recepción | 1 |
+| 101 | 🏛️ Dirección | 2 |
+| 200 | 📈 Ventas | 5 |
+| 300 | 🛟 Atención al cliente | 5 |
+| 400 | 📣 Marketing | 7 |
+| 410 | 📱 Redes sociales | 1 |
+| 420 | 🎯 Publicidad | 1 |
+| 430 | 🎨 Diseño y marca | 1 |
+| 440 | 🎬 Vídeo | 1 |
+| 500 | 💻 Desarrollo | 7 |
+| 510 | 🌐 Web y soluciones digitales | 1 |
+| 600 | 🔬 Investigación | 5 |
+| 700 | 📋 Administración | 4 |
+| 800 | 👥 Recursos humanos | 4 |
+| 900 | 💰 Finanzas | 4 |
+| 950 | ⚙️ Operaciones | 4 |
+
+Total: 53 agentes. Maya (ext. 100) es la recepcionista y los transfiere con contexto.
+
+</details>
 
 <details>
 <summary><b>🚀 Instalación</b></summary>
