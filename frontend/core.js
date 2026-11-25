@@ -211,8 +211,8 @@ function uiZoom(d) { let z = parseFloat(document.body.style.zoom || "1"); try { 
   try { localStorage.setItem("ico_zoom", String(z)); } catch (e) { /* sin almacenamiento */ } document.body.style.zoom = z; toast(`Tamaño de la interfaz: ${Math.round(z * 100)} %`); }
 try { const z = parseFloat(localStorage.getItem("ico_zoom") || "1"); if (z && z !== 1) document.body.style.zoom = z; } catch (e) { /* nada */ }
 async function route() {
-  const [v, ...rest] = (location.hash.slice(1) || "crew").split("/");
-  const view = VIEWS[v] ? v : "crew";
+  const [v, ...rest] = (location.hash.slice(1) || "centralita").split("/");
+  const view = VIEWS[v] ? v : "centralita";
   S.view = view; S.arg = rest.length ? decodeURIComponent(rest.join("/")) : null;
   $$("#nav a").forEach(a => a.classList.toggle("on", a.dataset.v === view));
   const V = VIEWS[view];

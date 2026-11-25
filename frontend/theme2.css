@@ -1,0 +1,45 @@
+/* Diseño "Centralita tropical" (según la imagen de referencia del dueño): fondo de isla, cristal azul, neón cian. Se carga la última. */
+html, body { background: radial-gradient(900px 420px at 88% -8%, rgba(255,150,70,.20), transparent 60%), radial-gradient(1100px 600px at 10% 0%, rgba(39,140,255,.28), transparent 62%), linear-gradient(180deg, #071a3d 0%, #050f26 55%, #040a1a 100%) fixed; }
+.app { position: relative; z-index: 1; }
+.side { background: linear-gradient(180deg, #0b2146, #07132b); border: 1px solid rgba(39,140,255,.35); border-radius: 22px; margin: 10px 0 10px 10px; box-shadow: 0 0 26px rgba(0,140,255,.18), inset 0 0 30px rgba(0,213,255,.05); }
+.main { margin: 10px 10px 10px 0; }
+.top { background: #0a1a38; z-index: 5; border: 1px solid rgba(39,140,255,.35); border-radius: 22px; margin: 0 0 10px 10px; box-shadow: 0 0 24px rgba(0,140,255,.16); }
+.content { padding-left: 10px; }
+.navitems a { border-radius: 14px; margin: 2px 8px; padding: 10px 12px; font-size: 14.5px; border-left: 0; }
+.navitems a .ic { font-size: 19px; width: 26px; filter: drop-shadow(0 0 6px rgba(0,213,255,.45)); }
+.navitems a.on { background: linear-gradient(90deg, rgba(39,140,255,.6), rgba(0,120,255,.25)); color: #fff; box-shadow: 0 0 18px rgba(39,140,255,.45), inset 0 0 0 1px rgba(110,190,255,.5); }
+.navgroup > button { letter-spacing: .12em; }
+.card { background: linear-gradient(180deg, rgba(14,34,70,.92), rgba(9,24,52,.94)); border: 1px solid rgba(39,140,255,.38); border-radius: 20px; box-shadow: 0 0 22px rgba(0,140,255,.14), inset 0 0 24px rgba(0,213,255,.04); }
+.card h3 { font-size: 17px; }
+/* Pestañas en píldora con brillo */
+.tabs { gap: 10px; border-bottom: 0; padding: 8px; background: rgba(8,22,48,.55); border: 1px solid rgba(39,140,255,.3); border-radius: 22px; margin-bottom: 14px; }
+.tabs button { position: relative; border: 1px solid rgba(39,140,255,.35); border-radius: 16px; padding: 11px 18px; background: rgba(16,36,72,.7); color: #dbe8ff; font-size: 14.5px; }
+.tabs button:hover { border-color: var(--cyan); box-shadow: 0 0 14px rgba(0,213,255,.3); }
+.tabs button.on { background: linear-gradient(180deg, #2f95ff, #1260d8); color: #fff; border-color: #6ec3ff; box-shadow: 0 0 20px rgba(39,140,255,.7); text-shadow: none; }
+.tabs .tabbadge { position: absolute; top: -7px; right: -5px; min-width: 20px; height: 20px; border-radius: 10px; background: #ff3b4e; color: #fff; font: 700 11px/20px system-ui; text-align: center; box-shadow: 0 0 10px rgba(255,59,78,.7); }
+/* Escena de conversación */
+.cv { grid-template-columns: minmax(280px, 33%) minmax(380px, 1fr) 300px; }
+.cv-hero { border-radius: 24px; border: 1px solid rgba(110,190,255,.6); box-shadow: 0 0 28px rgba(39,140,255,.45); background: #0a2147; }
+.cv-hero img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; transform: none; left: 0; object-fit: cover; object-position: 50% 30%; filter: none; }
+.cv-name { background: rgba(7,18,37,.7); backdrop-filter: blur(8px); }
+.cv-main > .card h3 { font-size: 16px; }
+.transcript { background: transparent; }
+.ring-wrap { display: flex; align-items: center; gap: 14px; }
+.ring-pct { width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; flex: none; font: 800 20px system-ui; color: #fff;
+  background: radial-gradient(closest-side, #0a1a38 72%, transparent 74% 100%), conic-gradient(#20e0c0 calc(var(--p) * 1%), rgba(255,255,255,.12) 0); box-shadow: 0 0 16px rgba(32,224,192,.4); }
+.cv-side .row.small b.right { color: #8de9ff; }
+/* Barra de acciones inferior */
+.cv-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; padding: 10px; background: rgba(8,22,48,.65); backdrop-filter: blur(12px); border: 1px solid rgba(39,140,255,.35); border-radius: 22px; }
+.cv-actions button { flex: 1 1 140px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 10px; border-radius: 16px; border: 1px solid rgba(39,140,255,.4); background: rgba(16,36,72,.75); color: #fff; font: 600 13.5px system-ui; cursor: pointer; }
+.cv-actions button:hover { border-color: var(--cyan); box-shadow: 0 0 16px rgba(0,213,255,.35); }
+.cv-actions button .i { font-size: 22px; }
+.cv-actions button.ai { background: linear-gradient(90deg, #6a3df0, #3b5bff); border-color: #9d8cff; box-shadow: 0 0 22px rgba(120,90,255,.55); flex-basis: 220px; }
+.brandfoot { margin-top: 12px; border-radius: 20px; overflow: hidden; border: 1px solid rgba(39,140,255,.3); opacity: .95; }
+.brandfoot img { display: block; width: 100%; height: 72px; object-fit: cover; object-position: 50% 60%; }
+.stop { border-radius: 16px; padding: 11px 18px; box-shadow: 0 0 22px rgba(255,59,78,.55); }
+@media (max-width: 1100px) { .cv { grid-template-columns: 1fr; } }
+
+.tabsmore { position: relative; } .tabsmore summary { list-style: none; cursor: pointer; border: 1px solid rgba(39,140,255,.35); border-radius: 16px; padding: 11px 18px; background: rgba(16,36,72,.7); color: #dbe8ff; font-size: 14.5px; }
+.tabsmore summary::-webkit-details-marker { display: none; } .tabsmore summary.on { background: linear-gradient(180deg, #2f95ff, #1260d8); color: #fff; box-shadow: 0 0 20px rgba(39,140,255,.7); }
+.tabsmore > div { position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; min-width: 210px; display: flex; flex-direction: column; gap: 6px; padding: 8px; background: #0a1a38; border: 1px solid rgba(39,140,255,.5); border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+.tabsmore > div button { text-align: left; }

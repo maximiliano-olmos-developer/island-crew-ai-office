@@ -14,9 +14,14 @@ VIEWS.centralita = { title: "Centralita", crumb: "Centralita real con Asterisk y
     if (arg && /^\d+$/.test(arg)) ccTab = "extensiones";
     clearInterval(ccPoll);
     const body = await ({ panel: ccPanel, extensiones: ccExt, llamadas: ccCalls, devoluciones: ccCallbacks, bitacora: ccBitacora, conversacion: ccConversacion, clientes: ccClientes, softphones: ccSoft, pruebas: ccTests, ajustes: ccSettings, agentesvoz: ccVoiceAgents, equipo: ccStaff }[ccTab])(arg);
-    return `<div class="tabs">${CC_TABS.map(([k, l]) => `<button class="${k === ccTab ? "on" : ""}" data-cctab="${k}">${l}</button>`).join("")}</div><div id="cc">${body}</div>`;
+    // Pestañas principales como en el diseño (Conversación, Llamadas, Contactos, Historial, Panel); el resto, en «Más»
+    const MAIN = [["conversacion", "💬 Conversación"], ["llamadas", "📞 Llamadas"], ["clientes", "👥 Contactos"], ["bitacora", "🕘 Historial"], ["panel", "📊 Panel"]];
+    const mainKeys = MAIN.map(x => x[0]); const more = CC_TABS.filter(([k]) => !mainKeys.includes(k));
+    return `<div class="tabs">${MAIN.map(([k, l]) => `<button class="${k === ccTab ? "on" : ""}" data-cctab="${k}">${l}</button>`).join("")}
+      <details class="tabsmore"><summary class="${mainKeys.includes(ccTab) ? "" : "on"}">⋯ Más</summary><div>${more.map(([k, l]) => `<button class="${k === ccTab ? "on" : ""}" data-cctab="${k}">${l}</button>`).join("")}</div></details></div><div id="cc">${body}</div>`;
   },
   after(el, arg) {
+    ccTabBadge(el);
     $$("[data-cctab]", el).forEach(b => b.onclick = () => { ccTab = b.dataset.cctab; render(); });
     if (ccTab === "panel") ccPoll = setInterval(() => { if (S.view === "centralita" && ccTab === "panel" && !$("#modal")) refreshPanel(); else clearInterval(ccPoll); }, 4000);
     if ((ccTab === "extensiones" || ccTab === "conversacion") && activeCall) callPanel(activeCall);
@@ -160,9 +165,14 @@ async function ccConversacion() {
     <div class="card"><h3>Estado de la oficina</h3><div class="row"><span class="dot ${stop ? "bad" : st.state === "CONNECTED" ? "ok" : "warn"}"></span><b style="font-size:20px">${stop ? "Detenida" : st.state === "CONNECTED" ? "Operativa" : "Centralita parada"}</b></div>
       <div class="small muted" style="margin-top:6px">${queued} llamadas en cola · ${st.office_calls.filter(c => c.status === "ACTIVE").length} en curso</div></div>
     <div class="card"><h3>Departamentos</h3>${exts.map(x => `<div class="row small" style="margin-bottom:7px"><span>${x.emoji}</span><span>${esc(x.name)}</span><span class="right dot ${x.active_calls.length ? "work" : x.available ? "ok" : "bad"}"></span><span class="dim">${x.active_calls.length ? x.active_calls.length + " en llamada" : x.available ? "En línea" : "No disponible"}</span></div>`).join("")}</div>
-    <div class="card"><h3>Resumen de 24 h</h3><div class="small"><div class="row" style="margin-bottom:5px">Llamadas atendidas <b class="right">${stats.total || 0}</b></div><div class="row" style="margin-bottom:5px">Perdidas <b class="right">${stats.missed || 0}</b></div><div class="row">Transferidas <b class="right">${stats.transferred || 0}</b></div></div></div></aside>`;
-  return `<div class="cv"><div class="cv-hero"><img src="/static/assets/goat_thumbs.png" alt="Island Crew"><div class="cv-name" id="cv-name"></div></div>
-    <div class="cv-main"><div class="card" id="callpanel">${activeCall ? '<div class="empty">Cargando la llamada…</div>' : start}</div></div>${side}</div>`;
+    <div class="card"><h3>Resumen de hoy</h3><div class="ring-wrap"><div class="ring-pct" style="--p:${stats.total ? Math.round(100 * (stats.total - (stats.missed || 0)) / stats.total) : 100}">${stats.total ? Math.round(100 * (stats.total - (stats.missed || 0)) / stats.total) : 100}%</div><div class="small dim">atendidas</div></div><div class="small" style="margin-top:8px"><div class="row" style="margin-bottom:5px">Llamadas atendidas <b class="right">${stats.total || 0}</b></div><div class="row" style="margin-bottom:5px">Perdidas <b class="right">${stats.missed || 0}</b></div><div class="row">Transferidas <b class="right">${stats.transferred || 0}</b></div></div></div></aside>`;
+  return `<div class="cv"><div class="cv-hero"><img src="/static/assets/hero_goat.jpg" alt="Island Crew"><div class="cv-name" id="cv-name"></div></div>
+    <div class="cv-main"><div class="card" id="callpanel">${activeCall ? '<div class="empty">Cargando la llamada…</div>' : start}</div></div>${side}</div>
+    <div class="cv-actions"><button onclick="activeCall=null;render()"><span class="i">📞</span>Nueva llamada</button>
+      <button onclick="cvAction('transfer')"><span class="i">⇄</span>Transferir llamada</button>
+      <button onclick="cvAction('transfer')"><span class="i">📨</span>Enviar a departamento</button>
+      <button class="ai" onclick="cvResume(this)"><span class="i">🤖</span>Activar agentes IA</button></div>
+    <div class="brandfoot"><img src="/static/assets/footer_brand.jpg" alt="Island Crew · Tu isla. Tu flujo de trabajo. Tu crew."></div>`;
 }
 setInterval(() => { document.querySelectorAll("[data-t0]").forEach(el => { const s = Math.max(0, Math.floor(Date.now() / 1000 - Number(el.dataset.t0)));
   el.textContent = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(n => String(n).padStart(2, "0")).join(":"); }); }, 1000);
@@ -332,4 +342,20 @@ async function micPicker() {
       $("#miclvl", m).style.width = Math.min(100, Math.round(t.peak / 30)) + "%";
       $("#micres", m).innerHTML = t.voice_detected ? `✅ <b>${esc(t.device)}</b> te oye bien (nivel ${t.peak}).` : t.silent ? `❌ <b>${esc(t.device)}</b> no recibe sonido (nivel ${t.peak}). Revisa el permiso de micrófono o elige otro.` : `⚠️ <b>${esc(t.device)}</b> te oye muy bajo (nivel ${t.peak}, hace falta 400). Acércate o elige otro.`;
     } catch (er) { $("#micres", m).textContent = "❌ " + er.message; } finally { e.target.textContent = "🎙️ Probar (3 s)"; } };
+}
+
+// Acciones de la barra inferior (las dos de transferir abren el menú real de la llamada en curso)
+function cvAction(kind) {
+  const box = $("#callpanel"); const btn = box && [...box.querySelectorAll("button")].find(b => /Transferir/.test(b.textContent));
+  if (!btn) return toast("Primero inicia o abre una llamada en curso", "warn");
+  btn.click();
+}
+async function cvResume(b) {
+  if (!S.stop) return toast("Los agentes IA ya están activos", "ok");
+  const r = await act(b, () => POST("/api/security/emergency", { on: false }), "Agentes IA activados"); S.stop = r.emergency_stop; pills();
+}
+// Insignia con las llamadas en curso/en cola en la pestaña «Llamadas»
+async function ccTabBadge(el) {
+  try { const st = await GET("/api/pbx/status"); const n = st.office_calls.filter(c => c.status === "ACTIVE" || c.status === "QUEUED").length;
+    const b = $('[data-cctab="llamadas"]', el); if (b && n) b.insertAdjacentHTML("beforeend", `<span class="tabbadge">${n}</span>`); } catch (e) { /* sin datos */ }
 }
