@@ -172,7 +172,45 @@ def mic_test(seconds: float = 3.0) -> Dict[str, Any]:
             "silent": peak < 30, "threshold": 400}
 
 
+IS_WIN = platform.system() == "Windows"
+
+_WIN_PS = r"""
+Add-Type -AssemblyName System.Speech
+$s = New-Object System.Speech.Synthesis.SpeechSynthesizer
+$lang = $env:ICO_LANG
+$v = $s.GetInstalledVoices() | Where-Object { $_.Enabled -and $_.VoiceInfo.Culture.TwoLetterISOLanguageName -eq $lang } | Select-Object -First 1
+if ($v) { $s.SelectVoice($v.VoiceInfo.Name) }
+$s.Rate = [int]$env:ICO_WRATE
+$fmt = New-Object System.Speech.AudioFormat.SpeechAudioFormatInfo([int]$env:ICO_RATE, [System.Speech.AudioFormat.AudioBitsPerSample]::Sixteen, [System.Speech.AudioFormat.AudioChannel]::Mono)
+$s.SetOutputToWaveFile($env:ICO_OUT, $fmt)
+$s.Speak($env:ICO_TEXT)
+$s.Dispose()
+"""
+
+
+def _win_wav(text: str, path: Path, rate: int = 22050, lang: str = "es", wpm: Optional[int] = None) -> Path:
+    """Windows: voz del sistema (SAPI) mediante PowerShell. Sin dependencias extra."""
+    import tempfile
+    ps = Path(tempfile.gettempdir()) / "ico_sapi.ps1"
+    ps.write_text(_WIN_PS, encoding="utf-8")
+    wrate = 0 if not wpm else max(-10, min(10, round((wpm - 175) / 25)))
+    env = dict(os.environ, ICO_TEXT=text, ICO_OUT=str(path), ICO_LANG=(lang or "es")[:2], ICO_RATE=str(rate), ICO_WRATE=str(wrate))
+    subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", str(ps)],
+                   env=env, timeout=60, check=True, capture_output=True)
+    return path
+
+
+def _play_cmd(p) -> list:
+    """Orden para reproducir un WAV en este sistema (macOS: afplay; Windows: SoundPlayer)."""
+    if IS_WIN:
+        return ["powershell", "-NoProfile", "-NonInteractive", "-Command",
+                f"(New-Object System.Media.SoundPlayer '{p}').PlaySync()"]
+    return ["afplay", str(p)]
+
+
 def tts_available() -> bool:
+    if IS_WIN:
+        return shutil.which("powershell") is not None
     return platform.system() == "Darwin" and shutil.which("say") is not None
 
 
@@ -189,7 +227,7 @@ _VOICES_CACHE: Dict[str, Any] = {"at": 0.0, "list": []}
 
 def voices() -> List[Dict[str, str]]:
     """Voces instaladas (se consulta a macOS como mucho una vez por minuto: así cada frase no espera a `say -v ?`)."""
-    if not tts_available():
+    if IS_WIN or not tts_available():
         return []
     import time as _t
     if _VOICES_CACHE["list"] and _t.time() - _VOICES_CACHE["at"] < 60:
@@ -291,13 +329,21 @@ def speak(text: str, voice: Optional[str] = None, out_path: Optional[Path] = Non
             synth_wav(text, p, rate=24000, lang=lang, voice=voice)
             if not _from_queue:
                 stop_speaking()
-            _play["proc"] = subprocess.Popen(["afplay", str(p)])
+            _play["proc"] = subprocess.Popen(_play_cmd(p))
             return {"latency_s": round(time.time() - t0, 2), "engine": "neural"}
         except Exception:  # noqa: BLE001
             pass
     if not tts_available():
         raise RuntimeError("Síntesis de voz disponible solo en macOS (comando say)")
     t0 = time.time()
+    if IS_WIN:
+        import tempfile
+        p = Path(out_path) if out_path else Path(tempfile.gettempdir()) / f"ico_tts_{int(time.time() * 1000)}.wav"
+        _win_wav(text, p, 22050, lang, parse_spec(voice)[1])
+        if not _from_queue:
+            stop_speaking()
+        _play["proc"] = subprocess.Popen(_play_cmd(p))
+        return {"latency_s": round(time.time() - t0, 2), "engine": "windows"}
     import unicodedata
     norm = lambda x: "".join(c for c in unicodedata.normalize("NFKD", x.lower()) if not unicodedata.combining(c))
     args = ["say"]
@@ -495,7 +541,9 @@ def synth_wav(text: str, path: Path, rate: int = 8000, lang: str = "es", voice: 
         except Exception:  # noqa: BLE001 — si falla la voz neuronal, habla la de macOS
             pass
     if not tts_available():
-        raise RuntimeError("Síntesis de voz disponible solo en macOS (comando say)")
+        raise RuntimeError("Síntesis de voz no disponible en este sistema")
+    if IS_WIN:
+        return _win_wav(text, path, rate, lang, parse_spec(voice)[1])
     args = ["say"]
     v = pick_voice(lang, voice)
     if v:

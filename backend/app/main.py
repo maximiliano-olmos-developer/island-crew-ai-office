@@ -4,6 +4,7 @@ import os
 import secrets
 import shutil
 import subprocess
+import sys
 import time
 from collections import defaultdict, deque
 from contextlib import asynccontextmanager
@@ -938,7 +939,7 @@ async def model_action(action: str, body: ModelIn):
 
 @app.post("/api/ollama/start")
 async def ollama_start():
-    exe = shutil.which("ollama") or ("/Applications/Ollama.app/Contents/Resources/ollama" if os.path.exists("/Applications/Ollama.app/Contents/Resources/ollama") else None)
+    exe = shutil.which("ollama") or ("/Applications/Ollama.app/Contents/Resources/ollama" if os.path.exists("/Applications/Ollama.app/Contents/Resources/ollama") else None) or (os.path.join(os.environ.get("LOCALAPPDATA", ""), "Programs", "Ollama", "ollama.exe") if sys.platform == "win32" and os.path.exists(os.path.join(os.environ.get("LOCALAPPDATA", ""), "Programs", "Ollama", "ollama.exe")) else None)
     if not exe:
         raise HTTPException(400, "Ollama no está instalado. Ejecuta scripts/install.sh")
     if (await llm.status())["online"]:
@@ -1468,7 +1469,7 @@ async def crm_excel():
 @app.post("/api/crm/excel/open")
 async def crm_excel_open():
     p = crm.export_excel()
-    subprocess.Popen(["open", str(p)])
+    (os.startfile(str(p)) if sys.platform == "win32" else subprocess.Popen(["open", str(p)]))
     return {"ok": True, "path": str(p)}
 
 

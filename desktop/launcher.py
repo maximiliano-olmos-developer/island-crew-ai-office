@@ -43,6 +43,11 @@ def start_ollama() -> None:
     if ollama_up():
         return
     exe = shutil.which("ollama")
+    if not exe and sys.platform == "win32":
+        for cand in (os.path.join(os.environ.get("LOCALAPPDATA", ""), "Programs", "Ollama", "ollama.exe"),
+                     r"C:\Program Files\Ollama\ollama.exe"):
+            if os.path.exists(cand):
+                exe = cand
     for cand in ("/Applications/Ollama.app/Contents/Resources/ollama", str(Path.home() / "Applications/Ollama.app/Contents/Resources/ollama"),
                  "/opt/homebrew/bin/ollama", "/usr/local/bin/ollama"):
         if not exe and os.path.exists(cand):
@@ -54,7 +59,7 @@ def start_ollama() -> None:
     if os.environ.get("OLLAMA_MODELS"):
         Path(os.environ["OLLAMA_MODELS"]).mkdir(parents=True, exist_ok=True)
     subprocess.Popen([exe, "serve"], stdout=open(config.LOG_DIR / "ollama.log", "a"), stderr=subprocess.STDOUT,
-                     env=env, start_new_session=True)
+                     env=env, **({"creationflags": 0x08000000} if sys.platform == "win32" else {"start_new_session": True}))
     for _ in range(30):
         if ollama_up():
             return
@@ -76,7 +81,7 @@ def kill_stale() -> None:
     if old == os.getpid():
         return
     try:
-        os.kill(old, signal.SIGKILL)
+        os.kill(old, getattr(signal, "SIGKILL", signal.SIGTERM))
         time.sleep(0.5)
     except (ProcessLookupError, PermissionError):
         pass
@@ -138,7 +143,7 @@ def main() -> None:
             PID.unlink()
         except FileNotFoundError:
             pass
-        os.kill(os.getpid(), signal.SIGTERM)
+        os._exit(0) if sys.platform == "win32" else os.kill(os.getpid(), signal.SIGTERM)
 
 
 if __name__ == "__main__":
