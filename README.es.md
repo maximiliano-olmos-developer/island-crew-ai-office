@@ -15,10 +15,6 @@
 ![Plataforma](https://img.shields.io/badge/macOS-Apple%20Silicon-lightgrey?logo=apple)
 ![Idiomas](https://img.shields.io/badge/voz-ES%20%7C%20EN%20%7C%20DE-success)
 
-<img src="docs/assets/centralita.jpg" alt="Interfaz de Island Crew AI Office" width="900">
-
-<sub>Imagen conceptual de la interfaz de la centralita. Las cifras mostradas son ilustrativas.</sub>
-
 </div>
 
 ---
@@ -26,6 +22,14 @@
 ## ✨ ¿Qué es?
 
 Una CEO IA y un orquestador reciben tus instrucciones, las reparten entre **16 departamentos y 53 agentes**, los agentes trabajan con IA, se piden ayuda entre ellos, sus entregables se verifican y todo queda registrado. Además incluye una **centralita Asterisk real** con **Maya**, una recepcionista de voz que atiende primero. **Cada uno de los 53 agentes tiene su propia extensión, personalidad y voz**; Maya solo es la puerta de entrada.
+
+<div align="center">
+
+<img src="docs/assets/centralita.jpg" alt="Interfaz de Island Crew AI Office" width="900">
+
+<sub>Imagen conceptual de la interfaz de la centralita. Las cifras mostradas son ilustrativas.</sub>
+
+</div>
 
 <details>
 <summary><b>🧑‍💼 Los 53 agentes por departamento</b></summary>

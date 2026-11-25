@@ -15,10 +15,6 @@
 ![Platform](https://img.shields.io/badge/macOS-Apple%20Silicon-lightgrey?logo=apple)
 ![Languages](https://img.shields.io/badge/voice-ES%20%7C%20EN%20%7C%20DE-success)
 
-<img src="docs/assets/centralita.jpg" alt="Island Crew AI Office interface" width="900">
-
-<sub>Concept image of the switchboard interface. Figures shown are illustrative.</sub>
-
 </div>
 
 ---
@@ -26,6 +22,14 @@
 ## ✨ What is it?
 
 An AI CEO and an orchestrator take your instructions, split them across **16 departments and 53 agents**, the agents work with AI, ask each other for help, their deliverables are verified and everything is logged. It also includes a **real Asterisk PBX** with **Maya**, a voice receptionist that picks up first. **All 53 agents have their own extension, personality and voice**; Maya is just the front door.
+
+<div align="center">
+
+<img src="docs/assets/centralita.jpg" alt="Island Crew AI Office interface" width="900">
+
+<sub>Concept image of the switchboard interface. Figures shown are illustrative.</sub>
+
+</div>
 
 <details>
 <summary><b>🧑‍💼 The 53 agents by department</b></summary>
