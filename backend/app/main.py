@@ -85,6 +85,8 @@ async def lifespan(app: FastAPI):
     if os.environ.get("ICO_NO_WORKERS") != "1":
         _bg.append(asyncio.create_task(engine.worker_loop()))
         _bg.append(asyncio.create_task(automations.loop()))
+        from . import notify as _n
+        _bg.append(asyncio.create_task(_n.loop()))
         _bg.append(asyncio.create_task(_metrics_loop()))
         _bg.append(asyncio.create_task(_warm_voice_model()))
     if os.environ.get("ICO_NO_AUDIOSOCKET") != "1":

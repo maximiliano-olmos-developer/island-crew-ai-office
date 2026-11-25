@@ -841,6 +841,7 @@ async def summarize(call_id: str) -> None:
         events.emit("crm.error", details={"call": call_id, "error": str(e)[:200]}, outcome="warning")
     try:
         from . import notify
+        await notify.appointment_from_call(call_id)
         notify.call_summary_mail(call_id)
     except Exception as e:  # noqa: BLE001
         events.emit("mail.error", details={"call": call_id, "error": str(e)[:200]}, outcome="warning")

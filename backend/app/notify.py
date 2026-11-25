@@ -196,3 +196,56 @@ def daily_followup() -> Optional[int]:
     if pend:
         lines += ["\nCorreos a clientes esperando tu aprobación (Oficina → Correo):"] + [f"- #{x['id']} a {x['to_addr']}: {x['subject']}" for x in pend]
     return queue("daily_followup", OWNER(), "[Maya] Pendientes de hoy", "\n".join(lines))
+
+
+# ---- Citas pedidas durante la llamada: se extraen al colgar y solo se reservan si el hueco está libre ----
+async def appointment_from_call(call_id: str) -> Optional[Dict[str, Any]]:
+    from . import llm
+    ensure()
+    c = db.one("SELECT * FROM calls WHERE id=?", (call_id,))
+    if not c or db.one("SELECT id FROM appointments WHERE call_id=?", (call_id,)):
+        return None
+    import json as _j
+    lines = [x for x in (_j.loads(c["transcript"]) if isinstance(c.get("transcript"), str) else (c.get("transcript") or [])) if x.get("who") == "caller"]
+    if not lines:
+        return None
+    now = datetime.now().strftime("%Y-%m-%d %H:%M (%A)")
+    conv = "\n".join(x["text"] for x in lines[-20:])
+    try:
+        out = await llm.chat_json([{"role": "user", "content": (
+            f"Ahora es {now}. Del cliente en esta llamada, ¿pidió o aceptó una reunión/cita con fecha y hora CONCRETAS? "
+            'Responde SOLO JSON {"when": "YYYY-MM-DD HH:MM" o null, "name": string|null, "email": string|null, "topic": string|null}. '
+            "No inventes: si no hay fecha y hora dichas por el cliente, when=null.\n\n" + conv)}], temperature=0.0, timeout=60, yield_to_calls_=True)
+        when = out.get("when")
+        if not when:
+            return None
+        ts = datetime.strptime(str(when)[:16], "%Y-%m-%d %H:%M").timestamp()
+    except Exception:  # noqa: BLE001
+        return None
+    if ts < time.time():
+        return None
+    name = str(out.get("name") or c.get("caller_name") or "cliente")[:80]
+    res = book(ts, name, c.get("caller_number") or "", str(out.get("email") or ""), str(out.get("topic") or ""), call_id)
+    if not res.get("ok"):
+        queue("appointment_conflict", OWNER(), f"[Maya] {name} pidió una cita en un hueco ocupado",
+              f"{name} ({c.get('caller_number')}) pidió {when}, pero ya está ocupado. Propón otro hueco.", call_id)
+    return res
+
+
+async def loop() -> None:
+    """Cada 10 min reintenta correos pendientes; a las 09:00 envía el seguimiento diario (una vez al día)."""
+    import asyncio
+    last_day = ""
+    while True:
+        try:
+            await asyncio.sleep(600)
+            retry_pending()
+            n = datetime.now()
+            if n.hour >= 9 and last_day != n.strftime("%Y-%m-%d"):
+                last_day = n.strftime("%Y-%m-%d")
+                if not db.one("SELECT id FROM outbox WHERE kind='daily_followup' AND created_at>?", (time.time() - 20 * 3600,)):
+                    daily_followup()
+        except asyncio.CancelledError:
+            raise
+        except Exception as e:  # noqa: BLE001
+            events.emit("mail.error", details={"error": str(e)[:200]}, outcome="warning")
