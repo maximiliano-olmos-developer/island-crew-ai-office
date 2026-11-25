@@ -34,6 +34,8 @@ An AI CEO and an orchestrator take your instructions, split them across **16 dep
 <details>
 <summary><b>🧑‍💼 The 53 agents by department</b></summary>
 
+<div align="center"><img src="docs/assets/equipo.jpg" alt="Agent crew" width="800"></div>
+
 | Ext. | Department | Agents |
 |---|---|---|
 | 100 | 📞 Reception | 1 |
@@ -111,6 +113,8 @@ Local address: `http://127.0.0.1:8765` (reachable only from this Mac).
 <details>
 <summary><b>📞 Maya: the voice receptionist</b></summary>
 
+<img src="docs/assets/mascota.png" align="right" width="260" alt="Maya / Island Crew">
+
 Call flow:
 
 ```
@@ -151,3 +155,11 @@ Software €0; electricity only. The cloud (Groq) uses its free tier with limits
 `docs/ARQUITECTURA.md` · `docs/GUIA.md` · `docs/TELEFONIA.md` · `ESTADO.md`
 
 </details>
+
+<div align="center">
+
+<img src="docs/assets/mascota.png" width="160" alt="Island Crew">
+
+<sub>Your island. Your workflow. Your crew.</sub>
+
+</div>

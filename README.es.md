@@ -34,6 +34,8 @@ Una CEO IA y un orquestador reciben tus instrucciones, las reparten entre **16 d
 <details>
 <summary><b>🧑‍💼 Los 53 agentes por departamento</b></summary>
 
+<div align="center"><img src="docs/assets/equipo.jpg" alt="Equipo de agentes" width="800"></div>
+
 | Ext. | Departamento | Agentes |
 |---|---|---|
 | 100 | 📞 Recepción | 1 |
@@ -111,6 +113,8 @@ Dirección local: `http://127.0.0.1:8765` (solo accesible desde este Mac).
 <details>
 <summary><b>📞 Maya: la recepcionista de voz</b></summary>
 
+<img src="docs/assets/mascota.png" align="right" width="260" alt="Maya / Island Crew">
+
 Flujo de una llamada:
 
 ```
@@ -151,3 +155,11 @@ Software 0 €; solo electricidad. La nube (Groq) usa su plan gratuito con lími
 `docs/ARQUITECTURA.md` · `docs/GUIA.md` · `docs/TELEFONIA.md` · `ESTADO.md`
 
 </details>
+
+<div align="center">
+
+<img src="docs/assets/mascota.png" width="160" alt="Island Crew">
+
+<sub>Tu isla. Tu oficina. Tu crew.</sub>
+
+</div>
