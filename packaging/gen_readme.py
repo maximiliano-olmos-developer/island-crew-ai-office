@@ -1,5 +1,6 @@
 # Genera README.md (EN), README.es.md (ES) y README.de.md (DE). Uso: python3 packaging/gen_readme.py
 REL = "https://github.com/MAXIMILIANOGROSS/island-crew-ai-office/releases/tag/v1.2.0"
+DIR = "https://github.com/MAXIMILIANOGROSS/island-crew-ai-office/releases/download/v1.2.0/"
 FILES = {"en": "README.md", "es": "README.es.md", "de": "README.de.md"}
 ROWS = [("📞", "Recepción", "Reception", "Empfang", 100, 1), ("🏛️", "Dirección", "Management", "Geschäftsleitung", 101, 2),
         ("📈", "Ventas", "Sales", "Vertrieb", 200, 5), ("🛟", "Atención al cliente", "Support", "Kundenservice", 300, 5),
@@ -185,7 +186,7 @@ sequenceDiagram
         o += "<tr>\n" + "".join(f'<td width="50%"><img src="docs/assets/{SHOTS[j]}.jpg" alt="{t["shcap"][j]}"><br><sub><b>{t["shcap"][j]}</b></sub></td>\n' for j in (r, r + 1)) + "</tr>\n"
     o += "</table>\n\n---\n\n"
     # Descargas
-    o += f'<a id="a-dl"></a>\n\n## ⬇️ {t["dl_h"]}\n\n{t["dl_t"]}\n\n| | |\n|---|---|\n| 🍎 **{t["dl_mac"]}** | `Island-Crew-AI-Office-1.2.0.dmg` |\n| 🪟 **{t["dl_win"]}** | `Island-Crew-AI-Office-Setup-1.2.0.exe` |\n\n[➡️ Releases / v1.2.0]({REL})\n\n> {t["dl_w"]}\n\n---\n\n'
+    o += f'<a id="a-dl"></a>\n\n## ⬇️ {t["dl_h"]}\n\n{t["dl_t"]}\n\n| | |\n|---|---|\n| 🍎 **{t["dl_mac"]}** | [Island-Crew-AI-Office-1.2.0.dmg]({DIR}Island-Crew-AI-Office-1.2.0.dmg) |\n| 🪟 **{t["dl_win"]}** | [Island-Crew-AI-Office-Setup-1.2.0.exe]({DIR}Island-Crew-AI-Office-Setup-1.2.0.exe) |\n| 🔐 SHA-256 | [SHA256.txt]({DIR}SHA256.txt) |\n\n[➡️ Releases / v1.2.0]({REL})\n\n> {t["dl_w"]}\n\n---\n\n'
     # Centralita
     m = t["mer"]
     o += f'<a id="a-pbx"></a>\n\n## 🏗️ {t["pbx_h"]}\n\n{t["pbx"]}\n\n'

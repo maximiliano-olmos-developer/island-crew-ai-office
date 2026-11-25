@@ -145,8 +145,9 @@ Version **1.2.0**. The repository is private: you need access to download.
 
 | | |
 |---|---|
-| 🍎 **Mac (Apple silicon)** | `Island-Crew-AI-Office-1.2.0.dmg` |
-| 🪟 **Windows 10/11** | `Island-Crew-AI-Office-Setup-1.2.0.exe` |
+| 🍎 **Mac (Apple silicon)** | [Island-Crew-AI-Office-1.2.0.dmg](https://github.com/MAXIMILIANOGROSS/island-crew-ai-office/releases/download/v1.2.0/Island-Crew-AI-Office-1.2.0.dmg) |
+| 🪟 **Windows 10/11** | [Island-Crew-AI-Office-Setup-1.2.0.exe](https://github.com/MAXIMILIANOGROSS/island-crew-ai-office/releases/download/v1.2.0/Island-Crew-AI-Office-Setup-1.2.0.exe) |
+| 🔐 SHA-256 | [SHA256.txt](https://github.com/MAXIMILIANOGROSS/island-crew-ai-office/releases/download/v1.2.0/SHA256.txt) |
 
 [➡️ Releases / v1.2.0](https://github.com/MAXIMILIANOGROSS/island-crew-ai-office/releases/tag/v1.2.0)
 
