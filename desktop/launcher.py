@@ -31,6 +31,31 @@ def healthy() -> bool:
         return False
 
 
+def is_ours() -> bool:
+    """¿El servidor que responde en el puerto es de ESTA copia? (su llave de acceso lo reconoce)"""
+    try:
+        from app.main import owner_token
+        req = urllib.request.Request(URL + "/api/agents", headers={"x-owner-token": owner_token()})
+        with urllib.request.urlopen(req, timeout=3) as r:
+            return r.status == 200
+    except Exception:
+        return False
+
+
+def alert(msg: str) -> None:
+    """Aviso visible para quien no usa Terminal."""
+    print(msg)
+    try:
+        if sys.platform == "darwin":
+            subprocess.run(["osascript", "-e", f'display dialog "{msg}" with title "Island Crew AI Office" buttons {{"OK"}} with icon caution'],
+                           timeout=120)
+        elif sys.platform == "win32":
+            import ctypes
+            ctypes.windll.user32.MessageBoxW(0, msg, "Island Crew AI Office", 0x30)
+    except Exception:  # noqa: BLE001
+        pass
+
+
 def ollama_up() -> bool:
     try:
         with urllib.request.urlopen(config.OLLAMA_URL + "/api/version", timeout=1.5) as r:
@@ -90,6 +115,10 @@ def kill_stale() -> None:
 def main() -> None:
     headless = "--sin-ventana" in sys.argv
     already = healthy()
+    if already and not is_ours():
+        alert(f"El puerto {config.PORT} ya lo usa otra copia de Island Crew AI Office (u otro programa). "
+              "Ciérrala antes de abrir esta, o abre solo una a la vez.")
+        sys.exit(1)
     if not already:
         kill_stale()
     if not already:
