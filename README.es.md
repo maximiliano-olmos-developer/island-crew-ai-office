@@ -4,7 +4,7 @@
 
 **Tu oficina virtual de IA y centralita telefónica con recepcionista de voz — corriendo en tu propio Mac.**
 
-[🇬🇧 English](README.md) &nbsp;|&nbsp; **🇪🇸 Español**
+[![English](https://img.shields.io/badge/🇬🇧_English-CAMBIAR-555?style=for-the-badge)](README.md) [![Español](https://img.shields.io/badge/🇪🇸_Español-ACTIVO-c8102e?style=for-the-badge)](README.es.md)
 
 ![Python](https://img.shields.io/badge/Python-FastAPI-3776AB?logo=python&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-local-003B57?logo=sqlite&logoColor=white)
