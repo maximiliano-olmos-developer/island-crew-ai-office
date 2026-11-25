@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/assets/logo.png" alt="Island Crew AI Office" width="220">
+
 # 🏝️ ISLAND CREW AI OFFICE
 
 **Tu oficina virtual de IA y centralita telefónica con recepcionista de voz — corriendo en tu propio Mac.**
