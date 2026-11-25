@@ -15,3 +15,4 @@ scripts/*.antes_*
 *.pid
 *.wav
 *.mp3
+dist/
