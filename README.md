@@ -1,56 +1,121 @@
-# ISLAND CREW AI OFFICE
+<div align="center">
 
-Oficina virtual de IA que funciona **en tu Mac, sin suscripciones ni claves de pago**. Una CEO IA y un orquestador reciben tus instrucciones, las reparten entre 11 departamentos (48 agentes), los agentes trabajan con una IA local, se piden ayuda entre ellos, sus entregables se verifican y todo queda registrado.
+# 🏝️ ISLAND CREW AI OFFICE
 
-## Instalación (una sola vez)
+**Your AI virtual office and phone switchboard with a voice receptionist — running on your own Mac.**
 
-Abre **Terminal** y pega:
+**🇬🇧 English** &nbsp;|&nbsp; [🇪🇸 Español](README.es.md)
+
+![Python](https://img.shields.io/badge/Python-FastAPI-3776AB?logo=python&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-local-003B57?logo=sqlite&logoColor=white)
+![Asterisk](https://img.shields.io/badge/Asterisk-PBX-F68F1E)
+![Ollama](https://img.shields.io/badge/Ollama-local%20AI-000000)
+![Platform](https://img.shields.io/badge/macOS-Apple%20Silicon-lightgrey?logo=apple)
+![Languages](https://img.shields.io/badge/voice-ES%20%7C%20EN%20%7C%20DE-success)
+
+<img src="docs/assets/centralita.jpg" alt="Island Crew AI Office interface" width="900">
+
+<sub>Concept image of the switchboard interface. Figures shown are illustrative.</sub>
+
+</div>
+
+---
+
+## ✨ What is it?
+
+An AI CEO and an orchestrator take your instructions, split them across **11 departments (48 agents)**, the agents work with AI, ask each other for help, their deliverables are verified and everything is logged. It also includes a **real Asterisk PBX** with **Maya**, a voice receptionist that answers calls.
+
+<details>
+<summary><b>🚀 Installation</b></summary>
+
+Open **Terminal** and paste:
 
 ```bash
 cd ~/callcenter/ISLAND_CREW_AI_OFFICE && bash scripts/install.sh
 ```
 
-El instalador: revisa tu Mac (guarda el informe en `docs/HARDWARE.md`), crea un entorno Python aislado dentro de la carpeta, instala Ollama si no lo tienes (gratis, sin sudo), descarga el modelo `qwen2.5:3b` (≈ 1,9 GB; va al disco **T5** si está conectado) y crea la aplicación **Island Crew AI Office** en Aplicaciones con acceso directo en el Escritorio.
+The installer checks your Mac, creates an isolated Python environment, installs Ollama if missing, downloads the local model and creates the **Island Crew AI Office** app.
 
-Voz de viva voz (opcional): `bash scripts/install_voice.sh`
+- Voice (optional): `bash scripts/install_voice.sh`
+- PBX (Asterisk): `bash scripts/install_telephony.sh` — see `docs/TELEFONIA.md`
 
-**Centralita telefónica real (Asterisk):** `bash scripts/install_telephony.sh` — ver `docs/TELEFONIA.md`.
+</details>
 
-## Uso diario
+<details>
+<summary><b>🖥️ Daily use</b></summary>
 
-**Doble clic en el icono «Island Crew AI Office».** Arranca la IA local, la oficina y abre su propia ventana. Al cerrar la ventana, la oficina se apaga de forma ordenada.
+Double-click the **Island Crew AI Office** icon. Closing the window shuts the office down cleanly.
 
-| Acción | Comando |
+| Action | Command |
 |---|---|
-| Arrancar (con ventana) | `scripts/start.sh` |
-| Arrancar como servicio 24/7 (sin ventana) | `scripts/start.sh --sin-ventana` |
-| Apagar | `scripts/stop.sh` (añade `--ia` para apagar también Ollama) |
-| Estado / salud | `scripts/status.sh` |
-| Copia de seguridad | `scripts/backup.sh` |
-| Restaurar (pide escribir RESTAURAR) | `scripts/restore.sh <nombre>` |
-| Pruebas automáticas | `scripts/test.sh` |
-| Pruebas reales de la centralita (A–I) | `scripts/test_telephony.sh` |
-| Apagar también la centralita | `scripts/stop.sh --centralita` |
+| Start (with window) | `scripts/start.sh` |
+| Run as 24/7 service | `scripts/start.sh --sin-ventana` |
+| Stop | `scripts/stop.sh` (`--ia` also stops Ollama) |
+| Status / health | `scripts/status.sh` |
+| Backup | `scripts/backup.sh` |
+| Automated tests | `scripts/test.sh` |
+| Real PBX tests | `scripts/test_telephony.sh` |
 
-- Dirección local (solo accesible desde este Mac): `http://127.0.0.1:8765` (requiere la clave privada de `data/owner.token`; el icono la usa automáticamente).
-- Datos: `data/office.db` (SQLite), entregables en `data/deliverables/`, documentos en `data/knowledge/`, transcripciones en `data/calls/`.
-- Copias: `data/backups/` o, si el T5 está conectado, `/Volumes/<T5>/IslandCrew/AI_OFFICE_backups/`.
+Local address: `http://127.0.0.1:8765` (reachable only from this Mac).
 
-## Qué hay dentro
+</details>
 
-- **Sede**: estado real (tareas, agentes, llamadas, aprobaciones, salud) y actividad en directo.
-- **CEO / Orquestador**: das objetivos; se planifican en pasos por departamento con dependencias; al final la CEO redacta el informe.
-- **Agentes / Departamentos / Oficina virtual**: plantilla editable (crear, editar con versión, clonar, pausar, desactivar, borrar con confirmación), herramientas y permisos por agente, estados reales.
-- **Tareas**: tablero por estados, creación con validación, reasignación, cancelación, reintento, verificación, aprobaciones (al aprobar aparece la siguiente).
-- **Proyectos**: objetivo, hitos, cronograma, mensajes entre departamentos, memoria e informe final.
-- **Chat interno**: con la empresa (@Departamento), la CEO, un departamento o un agente concreto.
-- **Centralita**: Asterisk real con extensiones 100–950, softphones SIP, agentes de voz IA (AudioSocket + Whisper + Ollama + voces de macOS), transferencias en vivo con contexto, colas, buzón, devoluciones, grabación opcional, panel en vivo y pruebas A–I.
-- **Conocimiento**: PDF/DOCX/TXT/MD, búsqueda (y semántica real si instalas `nomic-embed-text`), permisos por departamento, versiones; los agentes citan las fuentes.
-- **Memoria**: empresa, departamento, agente, cliente, proyecto y tarea; detección de contradicciones; caducidad; revisable y borrable.
-- **Automatizaciones**: briefing, informes diario y semanal, alertas de bloqueos y errores, salud, copias, limpieza de memoria, análisis de rendimiento con propuestas de mejora que tú apruebas.
-- **Seguridad**: parada de emergencia real, límites anti-caos, matriz de permisos, cola de aprobaciones y auditoría.
-- **Modelos IA, Monitor, Analítica, Registro, Copias, Ajustes**.
+<details>
+<summary><b>📦 What's inside</b></summary>
 
-Documentación: `docs/ARQUITECTURA.md`, `docs/GUIA.md`, `docs/TELEFONIA.md`, estado del proyecto en `ESTADO.md`.
+- **HQ**: real status of tasks, agents, calls, approvals and health.
+- **CEO / Orchestrator**: goals planned per department with dependencies and a final report.
+- **Agents & Departments**: editable roster, tools and permissions per agent.
+- **Tasks & Projects**: status board, milestones, approvals and memory.
+- **Internal chat**: with the company, the CEO, a department or a single agent.
+- **Switchboard**: extensions 100–950, SIP softphones, AI voice agents, context-aware transfers, queues, voicemail and a live panel.
+- **Knowledge**: PDF/DOCX/TXT/MD with search and source citations.
+- **Memory**: per company, agent, client and project, with contradiction detection.
+- **Automations** and daily/weekly **reports**.
+- **Security**: emergency stop, limits, permissions, approvals and audit log.
 
-Costes: software 0 €. Solo la electricidad del Mac. Un número de teléfono público (SIP externo) tendría coste del operador y no es necesario.
+</details>
+
+<details>
+<summary><b>📞 Maya: the voice receptionist</b></summary>
+
+Call flow:
+
+```
+Phone → Asterisk → AudioSocket (8 kHz PCM) → VAD → STT → LLM (streaming) → TTS → caller
+```
+
+- **STT**: Whisper (Groq cloud, with local MLX / faster-whisper fallback), automatic ES/EN/DE detection.
+- **Brain**: cloud models with rotation and a local Ollama fallback.
+- **Voice**: Kokoro / macOS voices; first sentence streamed to cut waiting time.
+- **Robustness**: hum filtering, end-of-turn detection, warm model cache.
+- Maya knows the website (islandcrew.es) and explains how to upload a CV.
+
+</details>
+
+<details>
+<summary><b>🧭 Honest status & roadmap</b></summary>
+
+**Works:** the office, the internal PBX with softphone, Maya answering internal calls in Spanish and English.
+
+**Pending / limitations:**
+
+- Calls from external phones require a paid SIP provider and a number (see `docs/TELEFONIA.md`); not configured.
+- German is only tested with synthetic voices; real-call validation is pending.
+- Maya does not yet perform external actions: emailing a call summary, sending proposals to clients, transferring or scheduling appointments.
+
+</details>
+
+<details>
+<summary><b>💶 Costs</b></summary>
+
+Software €0; electricity only. The cloud (Groq) uses its free tier with limits. A public phone number would carry carrier costs.
+
+</details>
+
+<details>
+<summary><b>📚 Documentation</b></summary>
+
+`docs/ARQUITECTURA.md` · `docs/GUIA.md` · `docs/TELEFONIA.md` · `ESTADO.md`
+
+</details>
