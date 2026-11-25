@@ -6,7 +6,8 @@ from typing import Any, Dict, List, Optional
 
 from . import config, db, events, org_data
 
-AGENT_STATES = ["IDLE", "THINKING", "WORKING", "COMMUNICATING", "ON_CALL", "REVIEWING", "WAITING", "ERROR", "OFFLINE"]
+AGENT_STATES = ["IDLE", "THINKING", "WORKING", "COMMUNICATING", "CONSULTING", "ON_CALL", "TRANSFERRING", "REVIEWING", "WAITING",
+                "ERROR", "OFFLINE"]
 
 # Registro de herramientas. level: 0 lectura · 2 crear borradores/tareas · 4 externa (aprobación) · 5 prohibida
 TOOLS: Dict[str, Dict[str, Any]] = {
@@ -15,7 +16,8 @@ TOOLS: Dict[str, Dict[str, Any]] = {
     "crear_tarea": {"level": 2, "desc": "Crear tareas internas"},
     "pedir_ayuda_departamento": {"level": 2, "desc": "Solicitar colaboración a otro departamento"},
     "guardar_memoria": {"level": 2, "desc": "Proponer un dato duradero para la memoria"},
-    "transferir_llamada": {"level": 3, "desc": "Transferir una llamada a otra extensión"},
+    "transferir_llamada": {"level": 3, "desc": "Transferir una llamada entrante a otro agente o a una persona configurada"},
+    "consultar_especialista": {"level": 2, "desc": "Consultar internamente a otro especialista durante una llamada"},
     "publicar_externo": {"level": 4, "desc": "Publicar en redes o webs (solo con aprobación humana)"},
     "enviar_email_real": {"level": 4, "desc": "Enviar emails reales (solo con aprobación humana)"},
     "contactar_cliente": {"level": 4, "desc": "Contactar a clientes en nombre del propietario (aprobación)"},
@@ -106,8 +108,18 @@ def resolve_department(text: str) -> Optional[str]:
                "admin": "ADMIN", "administracion": "ADMIN", "development": "DEVELOPMENT", "desarrollo": "DEVELOPMENT",
                "operations": "OPERATIONS", "operaciones": "OPERATIONS", "finance": "FINANCE", "finanzas": "FINANCE",
                "sales": "SALES", "ventas": "SALES", "marketing": "MARKETING", "investigacion": "RESEARCH",
-               "reception": "RECEPTION", "recursos": "HR"}
+               "reception": "RECEPTION", "recursos": "HR", "web": "WEB", "webs": "WEB", "pagina": "WEB", "website": "WEB",
+               "video": "VIDEO", "videos": "VIDEO", "reels": "VIDEO", "audiovisual": "VIDEO", "diseno": "DESIGN",
+               "design": "DESIGN", "logo": "DESIGN", "marca": "DESIGN", "branding": "DESIGN", "publicidad": "ADS",
+               "anuncios": "ADS", "ads": "ADS", "advertising": "ADS", "redes": "SOCIAL", "social": "SOCIAL",
+               "instagram": "SOCIAL", "tiktok": "SOCIAL", "empleo": "HR", "trabajo": "HR",
+               "seleccion": "HR", "factura": "ADMIN", "facturas": "ADMIN"}
     return aliases.get(t.split()[0])
+
+
+def department_of_ext(ext: str) -> Optional[str]:
+    r = db.one("SELECT code FROM departments WHERE extension=?", (str(ext),))
+    return r["code"] if r else None
 
 
 def _norm(s: str) -> str:

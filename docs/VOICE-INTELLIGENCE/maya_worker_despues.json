@@ -1,0 +1,237 @@
+[
+ {
+  "escenario": "busca_trabajo",
+  "turnos": [
+   {
+    "cliente": "Hola, busco trabajo de camarero.",
+    "maya": "Genial, ya tenemos eso. ¿Te gustaría registrarte en nuestra web para completar tu perfil y currículum? Es fácil y gratis para ti.",
+    "s": 15.1,
+    "preguntas": 1,
+    "url": false,
+    "role": "worker",
+    "inventa": false,
+    "pide_datos_cv": false
+   }
+  ]
+ },
+ {
+  "escenario": "hay_vacantes",
+  "turnos": [
+   {
+    "cliente": "¿Hay trabajo en Fuerteventura?",
+    "maya": "No quiero asegurarte una vacante concreta sin comprobarla. Lo mejor es que te registres en islandcrew.es y completes tu perfil y tu currículum, así las empresas pueden conocerte.",
+    "s": 4.2,
+    "preguntas": 0,
+    "url": true,
+    "role": "worker",
+    "inventa": false,
+    "pide_datos_cv": false
+   }
+  ]
+ },
+ {
+  "escenario": "como_funciona",
+  "turnos": [
+   {
+    "cliente": "Busco trabajo, ¿cómo funciona Island Crew?",
+    "maya": "Island Crew es una plataforma que conecta a trabajadores de hostelería con negocios que buscan personal. Creas tu perfil y currículum en islandcrew.es y los negocios pueden conocerte. ¿Te gustaría registrarte ahora?",
+    "s": 5.7,
+    "preguntas": 1,
+    "url": true,
+    "role": "worker",
+    "inventa": false,
+    "pide_datos_cv": false
+   }
+  ]
+ },
+ {
+  "escenario": "gratis",
+  "turnos": [
+   {
+    "cliente": "Busco trabajo de cocinero, ¿esto es gratis?",
+    "maya": "Sí, es gratis. Puedes crear tu perfil y currículum en nuestra web para que los negocios te conozcan. ¿Quieres registrarte ahora?",
+    "s": 5.0,
+    "preguntas": 1,
+    "url": false,
+    "role": "worker",
+    "inventa": false,
+    "pide_datos_cv": false
+   }
+  ]
+ },
+ {
+  "escenario": "cv",
+  "turnos": [
+   {
+    "cliente": "Quiero trabajar de camarero pero no tengo currículum.",
+    "maya": "No te preocupes, crear tu currículum es fácil. Puedes hacerlo desde nuestra web, islandcrew.es. ¿Te gustaría que te guíe por el proceso ahora mismo?",
+    "s": 4.9,
+    "preguntas": 1,
+    "url": true,
+    "role": "worker",
+    "inventa": false,
+    "pide_datos_cv": false
+   }
+  ]
+ },
+ {
+  "escenario": "registrar",
+  "turnos": [
+   {
+    "cliente": "Quiero apuntarme para trabajar.",
+    "maya": "Perfecto, ¡es genial que estés interesado! Ya tienes una cuenta en Island Crew? Si no, te guiaré para que la crees y completes tu perfil y currículum. ¿Tienes un momento para hacerlo ahora o prefieres hacerlo más tarde?",
+    "s": 6.1,
+    "preguntas": 2,
+    "url": false,
+    "role": "worker",
+    "inventa": false,
+    "pide_datos_cv": false
+   }
+  ]
+ },
+ {
+  "escenario": "duda",
+  "turnos": [
+   {
+    "cliente": "Estoy buscando trabajo, no sé si esto sirve.",
+    "maya": "Claro que sí, nos encanta ayudar en la búsqueda de trabajo. ¿Podrías contarme un poco sobre tu experiencia y tus preferencias laborales?",
+    "s": 4.8,
+    "preguntas": 1,
+    "url": false,
+    "role": "worker",
+    "inventa": false,
+    "pide_datos_cv": false
+   },
+   {
+    "cliente": "Vale, ¿y cómo me registro?",
+    "maya": "Puedes registrarte en islandcrew.es y completar tu perfil y currículum desde la web. ¿Te ayudo a registrarte ahora?",
+    "s": 4.5,
+    "preguntas": 1,
+    "url": true,
+    "role": "worker",
+    "inventa": false,
+    "pide_datos_cv": false
+   }
+  ]
+ },
+ {
+  "escenario": "sin_tiempo",
+  "turnos": [
+   {
+    "cliente": "Busco trabajo de ayudante de cocina.",
+    "maya": "Perfecto, ya tenemos eso. ¿Te gustaría registrarte en nuestra web para completar tu perfil y currículum? Es fácil y gratis para ti.",
+    "s": 4.4,
+    "preguntas": 1,
+    "url": false,
+    "role": "worker",
+    "inventa": false,
+    "pide_datos_cv": false
+   },
+   {
+    "cliente": "Ahora no tengo tiempo.",
+    "maya": "Entendido, puedes hacerlo más tarde desde islandcrew.es. ¿Necesitas ayuda con algo más?",
+    "s": 4.6,
+    "preguntas": 1,
+    "url": true,
+    "role": "worker",
+    "inventa": false,
+    "pide_datos_cv": false
+   }
+  ]
+ },
+ {
+  "escenario": "ya_trabajo",
+  "turnos": [
+   {
+    "cliente": "Busco trabajo de camarero.",
+    "maya": "Perfecto, ya tenemos eso. ¿Te gustaría registrarte en nuestra web y completar tu perfil y currículum para que los negocios puedan conocerte?",
+    "s": 4.9,
+    "preguntas": 1,
+    "url": false,
+    "role": "worker",
+    "inventa": false,
+    "pide_datos_cv": false
+   },
+   {
+    "cliente": "Es que ya tengo trabajo.",
+    "maya": "Entiendo. ¿Necesitas ayuda con algo más o ya estás en buenas manos?",
+    "s": 2.2,
+    "preguntas": 1,
+    "url": false,
+    "role": "worker",
+    "inventa": false,
+    "pide_datos_cv": false
+   }
+  ]
+ },
+ {
+  "escenario": "alojamiento",
+  "turnos": [
+   {
+    "cliente": "Busco trabajo de camarero, ¿tenéis alojamiento?",
+    "maya": "No tenemos alojamiento disponible, pero podemos ayudarte a encontrar oportunidades de trabajo de camarero en la isla. ¿Te interesa registrarte en nuestra web para completar tu perfil y currículum?",
+    "s": 5.4,
+    "preguntas": 1,
+    "url": false,
+    "role": "worker",
+    "inventa": false,
+    "pide_datos_cv": false
+   }
+  ]
+ },
+ {
+  "escenario": "ingles",
+  "turnos": [
+   {
+    "cliente": "Hi, I'm looking for a job as a waiter.",
+    "maya": "Great! We can help you create a profile and connect you with potential employers. Would you like to start by registering on our website?",
+    "s": 4.6,
+    "preguntas": 1,
+    "url": false,
+    "role": "worker",
+    "inventa": false,
+    "pide_datos_cv": false
+   }
+  ]
+ },
+ {
+  "escenario": "aleman",
+  "turnos": [
+   {
+    "cliente": "Hallo, ich suche Arbeit als Kellner.",
+    "maya": "Ich verbinde dich mit unserer Plattform, wo du dein Profil erstellen kannst. Möchtest du gleich registrieren?",
+    "s": 4.7,
+    "preguntas": 1,
+    "url": false,
+    "role": "worker",
+    "inventa": false,
+    "pide_datos_cv": false
+   }
+  ]
+ },
+ {
+  "escenario": "sin_internet",
+  "turnos": [
+   {
+    "cliente": "Busco trabajo de camarero.",
+    "maya": "Perfecto, ya tenemos eso. ¿Has visitado nuestra web para completar tu perfil y currículum? Es gratis y te ayudará a encontrar oportunidades más rápido.",
+    "s": 5.0,
+    "preguntas": 1,
+    "url": false,
+    "role": "worker",
+    "inventa": false,
+    "pide_datos_cv": false
+   },
+   {
+    "cliente": "Ahora no tengo internet.",
+    "maya": "Entendido, puedes registrarte más tarde desde islandcrew.es. ¿Te interesa recibir notificaciones cuando aparezcan vacantes de camarero?",
+    "s": 2.7,
+    "preguntas": 1,
+    "url": true,
+    "role": "worker",
+    "inventa": false,
+    "pide_datos_cv": false
+   }
+  ]
+ }
+]

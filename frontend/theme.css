@@ -1,0 +1,71 @@
+/* Island Crew AI Office — tema "oficina tropical tecnológica": azul marino, azul eléctrico, cian y toques cálidos.
+   Se carga después de styles.css y solo redefine tokens y superficies (no toca la lógica). */
+:root {
+  --bg: #071225; --bg2: #0b1730; --panel: #101e38; --panel2: #172844; --line: #1d3358; --line2: #2a4a7c;
+  --text: #e8f0ff; --muted: #9db2d6; --dim: #6b82ab;
+  --blue: #278cff; --blue2: #1677f8; --blue-soft: rgba(39,140,255,.16);
+  --cyan: #00d5ff; --aqua: #45e5e8; --violet: #8b5cf6; --gold: #ffc928; --gold-soft: rgba(255,201,40,.13);
+  --glow: 0 0 0 1px rgba(39,140,255,.35), 0 0 22px rgba(0,213,255,.12);
+}
+html, body { background: radial-gradient(1200px 500px at 85% -10%, rgba(39,140,255,.16), transparent 60%),
+  radial-gradient(900px 500px at -5% 105%, rgba(0,213,255,.09), transparent 60%), var(--bg); }
+.side { background: linear-gradient(180deg, #0a1a35, #071225); border-right: 1px solid var(--line); }
+.brand .logo-img { width: 44px; height: 44px; border-radius: 12px; box-shadow: 0 0 18px rgba(0,213,255,.35); }
+.brand .tag { display: block; font: italic 11px/1.25 "Snell Roundhand", "Brush Script MT", cursive; color: var(--gold); margin-top: 2px; font-style: normal; }
+.navitems a.on { background: linear-gradient(90deg, rgba(39,140,255,.28), rgba(39,140,255,.04)); border-left-color: var(--cyan); box-shadow: inset 0 0 18px rgba(0,213,255,.08); }
+.navitems a:hover { background: rgba(39,140,255,.08); }
+.top { background: rgba(7,18,37,.88); border-bottom: 1px solid var(--line2); }
+.card { background: linear-gradient(180deg, rgba(23,40,68,.85), rgba(16,30,56,.9)); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 8px 28px rgba(0,0,0,.35); }
+.card:hover { border-color: rgba(39,140,255,.45); }
+.btn { border-radius: 12px; background: rgba(23,40,68,.9); border-color: var(--line2); }
+.btn:hover { border-color: var(--cyan); box-shadow: 0 0 14px rgba(0,213,255,.2); }
+.btn.primary { background: linear-gradient(180deg, #2f95ff, #1677f8); box-shadow: 0 4px 16px rgba(39,140,255,.4); }
+.stop { border-radius: 12px; background: linear-gradient(180deg, #ff4d5e, #d92b3d); box-shadow: 0 4px 18px rgba(255,77,94,.4); }
+.tabs button.on { border-bottom-color: var(--cyan); color: #fff; text-shadow: 0 0 12px rgba(0,213,255,.5); }
+.pill { border-radius: 999px; }
+.langsel { width: 104px; flex: none; background: var(--panel2); color: var(--text); border: 1px solid var(--line2); border-radius: 10px; padding: 6px 8px; font: inherit; cursor: pointer; }
+/* Cabras */
+.av.goat { background: radial-gradient(circle at 50% 30%, #1d4a8f, #0b1730); overflow: hidden; border: 1px solid rgba(0,213,255,.45); }
+.av.goat img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; transform: scale(1.35); transform-origin: 50% 20%; }
+.av.goat.lg { width: 64px; height: 64px; box-shadow: 0 0 16px rgba(0,213,255,.3); }
+.hero { display: flex; align-items: center; gap: 18px; padding: 8px 18px 8px 8px; margin-bottom: 16px; border-radius: 18px; overflow: hidden;
+  background: linear-gradient(100deg, rgba(39,140,255,.28), rgba(16,30,56,.85) 55%);
+  border: 1px solid var(--line2); box-shadow: var(--glow); }
+.hero-goat { height: 132px; width: auto; flex: none; filter: drop-shadow(0 6px 14px rgba(0,0,0,.45)); }
+.hero h2 { margin: 0 0 4px; font-size: 20px; } .hero p { margin: 0; max-width: 520px; }
+@media (max-width: 900px) { .hero-goat { height: 90px; } .brand .tag { display: none; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+.stop { white-space: nowrap; flex: none; padding: 8px 14px; font-size: 12px; }
+.brand .tag { white-space: nowrap; font-size: 9.5px; letter-spacing: .02em; overflow: hidden; text-overflow: ellipsis; max-width: 170px; }
+.top .pill { white-space: nowrap; }
+.av.goat { width: 34px; height: 34px; }
+.av.goat.lg { width: 72px; height: 72px; }
+/* ---- Consola de conversación (como el diseño de referencia) ---- */
+.cv { display: grid; grid-template-columns: minmax(260px, 31%) minmax(380px, 1fr) 290px; gap: 14px; align-items: stretch; }
+.cv-hero { position: relative; border-radius: 20px; overflow: hidden; min-height: 520px; border: 1px solid var(--line2); box-shadow: var(--glow);
+  background: radial-gradient(circle at 70% 20%, rgba(255,201,40,.22), transparent 40%), linear-gradient(180deg, #0f3a78 0%, #0a2147 55%, #071225 100%); }
+.cv-hero img { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); height: 96%; max-width: 135%; filter: drop-shadow(0 10px 24px rgba(0,0,0,.5)); }
+.cv-name { position: absolute; left: 14px; bottom: 14px; padding: 8px 14px; border-radius: 12px; background: rgba(7,18,37,.78); border: 1px solid var(--line2); display: flex; flex-direction: column; font-size: 13px; }
+.cv-name:empty { display: none; } .cv-name span { color: var(--muted); font-size: 11.5px; }
+.cv-main > .card { height: 100%; display: flex; flex-direction: column; }
+.cv-side { display: flex; flex-direction: column; gap: 12px; } .cv-side .card h3 { margin-top: 0; }
+.cv-exts { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.cv-ext { padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: rgba(16,30,56,.7); }
+#callpanel > h3 { display: flex; align-items: center; gap: 10px; padding: 10px 14px; margin: -2px -2px 10px; border-radius: 14px; background: rgba(7,18,37,.7); border: 1px solid var(--line2); font-size: 15px; }
+#callpanel .transcript { flex: 1; min-height: 260px; max-height: 52vh; overflow-y: auto; padding: 4px; }
+#callpanel .msg .bub { background: rgba(39,140,255,.16); border: 1px solid rgba(39,140,255,.35); border-radius: 16px; padding: 10px 14px; box-shadow: 0 2px 12px rgba(0,0,0,.25); }
+#callpanel .msg.me .bub { background: rgba(23,40,68,.95); border-color: var(--line2); }
+#callpanel .composer { display: flex; gap: 8px; margin-top: 10px; } #callpanel .composer input { flex: 1; border-radius: 999px; padding: 11px 16px; background: rgba(7,18,37,.8); border: 1px solid var(--line2); color: var(--text); }
+#callpanel .composer .btn { border-radius: 999px; }
+#callpanel #hang { border-radius: 999px; padding: 9px 22px; background: linear-gradient(180deg, #ff4d5e, #d92b3d); border: 0; color: #fff; box-shadow: 0 4px 16px rgba(255,77,94,.4); }
+@media (max-width: 1100px) { .cv { grid-template-columns: 1fr; } .cv-hero { min-height: 260px; } .cv-hero img { height: 100%; } }
+.cv { align-items: start; }
+.cv-hero { height: min(78vh, 680px); min-height: 420px; position: sticky; top: 0; }
+.cv-main > .card { min-height: min(78vh, 680px); }
+.cv-exts { max-height: 62vh; overflow-y: auto; padding-right: 4px; }
+.cv-ext { display: flex; flex-direction: column; justify-content: space-between; min-height: 112px; }
+.top h1 { white-space: nowrap; }
+.top .ttl { flex: 0 0 auto; max-width: 260px; }
+
+input[type=color] { height: 42px; padding: 3px; cursor: pointer; }

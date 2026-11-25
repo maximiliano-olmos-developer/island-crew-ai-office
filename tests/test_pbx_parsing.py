@@ -56,3 +56,11 @@ def test_route_and_generated_config(client, tmp_path):
     g = (pbx.CONF_DIR / "globals.conf").read_text()
     assert "ICO_AS=192.168.5.2:" in g and "ICO_TOKEN=TOKEN" in g
     db.set_setting("human_hours", "1-5 09:00-18:00")
+
+
+def test_pbx_routes_not_shadowed(client):
+    """Las rutas concretas (pruebas, cuentas) no las captura la ruta de control."""
+    r = client.post("/api/pbx/accounts", json={"username": "1009", "label": "Prueba rutas", "departments": []})
+    assert r.status_code == 200 and r.json()["username"] == "1009"
+    assert client.get("/api/pbx/tests").json()["tests"][0]["id"] == "A"
+    assert client.post("/api/pbx/control/nada").status_code == 400

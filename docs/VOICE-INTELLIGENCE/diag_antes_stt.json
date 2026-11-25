@@ -1,0 +1,684 @@
+{
+ "stt": [
+  {
+   "grupo": "identidad",
+   "ref": "Soy Maximiliano.",
+   "voz": "Paulina@175",
+   "stt": "Soy Maximiliano.",
+   "wer": 0.0,
+   "stt_s": 0.9,
+   "dur_s": 1.26,
+   "nombre_ok": true
+  },
+  {
+   "grupo": "identidad",
+   "ref": "Soy Maximiliano.",
+   "voz": "Mónica@235",
+   "stt": "Soy Maximiliano.",
+   "wer": 0.0,
+   "stt_s": 0.89,
+   "dur_s": 0.86,
+   "nombre_ok": true
+  },
+  {
+   "grupo": "identidad",
+   "ref": "Me llamo Maximiliano.",
+   "voz": "Paulina@175",
+   "stt": "Me llamo Maximiliano.",
+   "wer": 0.0,
+   "stt_s": 0.94,
+   "dur_s": 1.41,
+   "nombre_ok": true
+  },
+  {
+   "grupo": "identidad",
+   "ref": "Me llamo Maximiliano.",
+   "voz": "Mónica@235",
+   "stt": "Me llamo Maximiliano.",
+   "wer": 0.0,
+   "stt_s": 0.94,
+   "dur_s": 1.0,
+   "nombre_ok": true
+  },
+  {
+   "grupo": "identidad",
+   "ref": "Maximiliano Olmos, encantado.",
+   "voz": "Paulina@175",
+   "stt": "Maximiliano Olmos, Encantado.",
+   "wer": 0.0,
+   "stt_s": 0.97,
+   "dur_s": 2.41,
+   "nombre_ok": true
+  },
+  {
+   "grupo": "identidad",
+   "ref": "Maximiliano Olmos, encantado.",
+   "voz": "Mónica@235",
+   "stt": "Maximiliano Olmos, he cantado.",
+   "wer": 0.67,
+   "stt_s": 0.97,
+   "dur_s": 1.54,
+   "nombre_ok": true
+  },
+  {
+   "grupo": "identidad",
+   "ref": "Sí, soy yo, Maximiliano.",
+   "voz": "Paulina@175",
+   "stt": "Sí, soy yo, Maximiliano.",
+   "wer": 0.0,
+   "stt_s": 0.97,
+   "dur_s": 2.31,
+   "nombre_ok": true
+  },
+  {
+   "grupo": "identidad",
+   "ref": "Sí, soy yo, Maximiliano.",
+   "voz": "Mónica@235",
+   "stt": "Sí, soy yo, Maximiliano.",
+   "wer": 0.0,
+   "stt_s": 0.97,
+   "dur_s": 1.59,
+   "nombre_ok": true
+  },
+  {
+   "grupo": "identidad",
+   "ref": "Maximiliano Olmos Sánchez.",
+   "voz": "Paulina@175",
+   "stt": "Maximiliano Olmos Sanchez",
+   "wer": 0.0,
+   "stt_s": 0.92,
+   "dur_s": 1.93,
+   "nombre_ok": true
+  },
+  {
+   "grupo": "identidad",
+   "ref": "Maximiliano Olmos Sánchez.",
+   "voz": "Mónica@235",
+   "stt": "Maximiliano Almosantis",
+   "wer": 0.67,
+   "stt_s": 0.95,
+   "dur_s": 1.31,
+   "nombre_ok": true
+  },
+  {
+   "grupo": "identidad",
+   "ref": "Mi nombre es Maximiliano Olmos.",
+   "voz": "Paulina@175",
+   "stt": "Mi nombre es Maximiliano Olmos.",
+   "wer": 0.0,
+   "stt_s": 0.95,
+   "dur_s": 2.13,
+   "nombre_ok": true
+  },
+  {
+   "grupo": "identidad",
+   "ref": "Mi nombre es Maximiliano Olmos.",
+   "voz": "Mónica@235",
+   "stt": "Mi nombre es Maximiliano Olmos.",
+   "wer": 0.0,
+   "stt_s": 0.95,
+   "dur_s": 1.33,
+   "nombre_ok": true
+  },
+  {
+   "grupo": "identidad",
+   "ref": "Puedes llamarme Maximiliano.",
+   "voz": "Paulina@175",
+   "stt": "Puedes llamarme Maximiliano",
+   "wer": 0.0,
+   "stt_s": 0.94,
+   "dur_s": 1.88,
+   "nombre_ok": true
+  },
+  {
+   "grupo": "identidad",
+   "ref": "Puedes llamarme Maximiliano.",
+   "voz": "Mónica@235",
+   "stt": "Puedes llamarme Maximiliano.",
+   "wer": 0.0,
+   "stt_s": 1.0,
+   "dur_s": 1.19,
+   "nombre_ok": true
+  },
+  {
+   "grupo": "identidad",
+   "ref": "Maximiliano, sí.",
+   "voz": "Paulina@175",
+   "stt": "Maximiliano, si.",
+   "wer": 0.0,
+   "stt_s": 0.91,
+   "dur_s": 1.54,
+   "nombre_ok": true
+  },
+  {
+   "grupo": "identidad",
+   "ref": "Maximiliano, sí.",
+   "voz": "Mónica@235",
+   "stt": "Maximiliano, sí.",
+   "wer": 0.0,
+   "stt_s": 0.92,
+   "dur_s": 1.03,
+   "nombre_ok": true
+  },
+  {
+   "grupo": "respuesta_corta",
+   "ref": "Tres.",
+   "voz": "Paulina@175",
+   "stt": "3",
+   "wer": 1.0,
+   "stt_s": 0.97,
+   "dur_s": 0.46,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "respuesta_corta",
+   "ref": "Tres.",
+   "voz": "Mónica@235",
+   "stt": "",
+   "wer": 1.0,
+   "stt_s": 0.93,
+   "dur_s": 0.24,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "respuesta_corta",
+   "ref": "En Fuerteventura.",
+   "voz": "Paulina@175",
+   "stt": "en Fueste Ventura.",
+   "wer": 1.0,
+   "stt_s": 0.93,
+   "dur_s": 1.1,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "respuesta_corta",
+   "ref": "En Fuerteventura.",
+   "voz": "Mónica@235",
+   "stt": "en Fuerte Ventura.",
+   "wer": 1.0,
+   "stt_s": 0.9,
+   "dur_s": 0.75,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "respuesta_corta",
+   "ref": "Por la mañana.",
+   "voz": "Paulina@175",
+   "stt": "por la mañana.",
+   "wer": 0.0,
+   "stt_s": 0.87,
+   "dur_s": 0.93,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "respuesta_corta",
+   "ref": "Por la mañana.",
+   "voz": "Mónica@235",
+   "stt": "por la mañana.",
+   "wer": 0.0,
+   "stt_s": 0.87,
+   "dur_s": 0.57,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "respuesta_corta",
+   "ref": "El segundo.",
+   "voz": "Paulina@175",
+   "stt": "el segundo.",
+   "wer": 0.0,
+   "stt_s": 0.86,
+   "dur_s": 0.82,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "respuesta_corta",
+   "ref": "El segundo.",
+   "voz": "Mónica@235",
+   "stt": "el segundo.",
+   "wer": 0.0,
+   "stt_s": 0.87,
+   "dur_s": 0.51,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "respuesta_corta",
+   "ref": "Sí.",
+   "voz": "Paulina@175",
+   "stt": "si",
+   "wer": 0.0,
+   "stt_s": 0.87,
+   "dur_s": 0.39,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "respuesta_corta",
+   "ref": "Sí.",
+   "voz": "Mónica@235",
+   "stt": "¡Sí!",
+   "wer": 0.0,
+   "stt_s": 0.88,
+   "dur_s": 0.22,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "respuesta_corta",
+   "ref": "No.",
+   "voz": "Paulina@175",
+   "stt": "No.",
+   "wer": 0.0,
+   "stt_s": 0.86,
+   "dur_s": 0.33,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "respuesta_corta",
+   "ref": "No.",
+   "voz": "Mónica@235",
+   "stt": "No.",
+   "wer": 0.0,
+   "stt_s": 0.84,
+   "dur_s": 0.17,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "respuesta_corta",
+   "ref": "El martes, creo.",
+   "voz": "Paulina@175",
+   "stt": "El martes, creo.",
+   "wer": 0.0,
+   "stt_s": 0.9,
+   "dur_s": 1.48,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "respuesta_corta",
+   "ref": "El martes, creo.",
+   "voz": "Mónica@235",
+   "stt": "El martes, creo.",
+   "wer": 0.0,
+   "stt_s": 0.91,
+   "dur_s": 0.85,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "respuesta_corta",
+   "ref": "No estoy seguro.",
+   "voz": "Paulina@175",
+   "stt": "No estoy seguro.",
+   "wer": 0.0,
+   "stt_s": 0.88,
+   "dur_s": 1.17,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "respuesta_corta",
+   "ref": "No estoy seguro.",
+   "voz": "Mónica@235",
+   "stt": "No estoy seguro.",
+   "wer": 0.0,
+   "stt_s": 0.89,
+   "dur_s": 0.7,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "correccion",
+   "ref": "Somos cuatro.",
+   "voz": "Paulina@175",
+   "stt": "Somos cuatro.",
+   "wer": 0.0,
+   "stt_s": 0.87,
+   "dur_s": 0.97,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "correccion",
+   "ref": "Somos cuatro.",
+   "voz": "Mónica@235",
+   "stt": "Somos 4.",
+   "wer": 0.5,
+   "stt_s": 0.94,
+   "dur_s": 0.65,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "correccion",
+   "ref": "No, perdona, somos tres.",
+   "voz": "Paulina@175",
+   "stt": "No, perdona, somos tres.",
+   "wer": 0.0,
+   "stt_s": 0.95,
+   "dur_s": 2.29,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "correccion",
+   "ref": "No, perdona, somos tres.",
+   "voz": "Mónica@235",
+   "stt": "No, perdona, somos tres.",
+   "wer": 0.0,
+   "stt_s": 0.95,
+   "dur_s": 1.39,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "correccion",
+   "ref": "Dos camareros y un cocinero.",
+   "voz": "Paulina@175",
+   "stt": "Dos camareros y un cocinero.",
+   "wer": 0.0,
+   "stt_s": 0.96,
+   "dur_s": 1.87,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "correccion",
+   "ref": "Dos camareros y un cocinero.",
+   "voz": "Mónica@235",
+   "stt": "dos camareros y un cocinero.",
+   "wer": 0.0,
+   "stt_s": 0.95,
+   "dur_s": 1.11,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "correccion",
+   "ref": "Mejor tres camareros y dos cocineros.",
+   "voz": "Paulina@175",
+   "stt": "Mejor tres camareros y dos cocineros.",
+   "wer": 0.0,
+   "stt_s": 1.03,
+   "dur_s": 2.49,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "correccion",
+   "ref": "Mejor tres camareros y dos cocineros.",
+   "voz": "Mónica@235",
+   "stt": "Mejor tres camareros y dos cocineros.",
+   "wer": 0.0,
+   "stt_s": 0.99,
+   "dur_s": 1.54,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "correccion",
+   "ref": "No, cambia el último por un recepcionista.",
+   "voz": "Paulina@175",
+   "stt": "no, cambia el último por un recepcionista.",
+   "wer": 0.0,
+   "stt_s": 1.03,
+   "dur_s": 2.84,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "correccion",
+   "ref": "No, cambia el último por un recepcionista.",
+   "voz": "Mónica@235",
+   "stt": "No, cambia el ultimo por un recepcionista.",
+   "wer": 0.0,
+   "stt_s": 1.03,
+   "dur_s": 1.78,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "pregunta",
+   "ref": "¿Qué empresa es?",
+   "voz": "Paulina@175",
+   "stt": "¿Qué empresa es?",
+   "wer": 0.0,
+   "stt_s": 0.89,
+   "dur_s": 1.07,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "pregunta",
+   "ref": "¿Qué empresa es?",
+   "voz": "Mónica@235",
+   "stt": "¿Qué empresa es?",
+   "wer": 0.0,
+   "stt_s": 0.89,
+   "dur_s": 0.59,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "pregunta",
+   "ref": "¿Quién me está llamando?",
+   "voz": "Paulina@175",
+   "stt": "¿Quién me está llamando?",
+   "wer": 0.0,
+   "stt_s": 0.95,
+   "dur_s": 1.27,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "pregunta",
+   "ref": "¿Quién me está llamando?",
+   "voz": "Mónica@235",
+   "stt": "Bien me está llamando.",
+   "wer": 0.25,
+   "stt_s": 0.9,
+   "dur_s": 0.79,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "pregunta",
+   "ref": "¿Y dónde está el puesto?",
+   "voz": "Paulina@175",
+   "stt": "¿Y dónde está el puesto?",
+   "wer": 0.0,
+   "stt_s": 0.92,
+   "dur_s": 1.53,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "pregunta",
+   "ref": "¿Y dónde está el puesto?",
+   "voz": "Mónica@235",
+   "stt": "¿Y dónde está el puesto?",
+   "wer": 0.0,
+   "stt_s": 0.93,
+   "dur_s": 0.78,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "pregunta",
+   "ref": "¿Cuánto se cobra?",
+   "voz": "Paulina@175",
+   "stt": "cuánto se cobra.",
+   "wer": 0.0,
+   "stt_s": 0.9,
+   "dur_s": 0.98,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "pregunta",
+   "ref": "¿Cuánto se cobra?",
+   "voz": "Mónica@235",
+   "stt": "¿Cuánto se cobra?",
+   "wer": 0.0,
+   "stt_s": 0.92,
+   "dur_s": 0.64,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "pregunta",
+   "ref": "¿Es presencial?",
+   "voz": "Paulina@175",
+   "stt": "es presencial.",
+   "wer": 0.0,
+   "stt_s": 0.89,
+   "dur_s": 1.03,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "pregunta",
+   "ref": "¿Es presencial?",
+   "voz": "Mónica@235",
+   "stt": "¿Es presencial?",
+   "wer": 0.0,
+   "stt_s": 0.89,
+   "dur_s": 0.69,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "pregunta",
+   "ref": "¿Qué horario tienen?",
+   "voz": "Paulina@175",
+   "stt": "qué horario tienen.",
+   "wer": 0.0,
+   "stt_s": 0.91,
+   "dur_s": 1.07,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "pregunta",
+   "ref": "¿Qué horario tienen?",
+   "voz": "Mónica@235",
+   "stt": "¿Qué odio tienen?",
+   "wer": 0.33,
+   "stt_s": 0.93,
+   "dur_s": 0.69,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "pregunta",
+   "ref": "¿Qué tendría que hacer?",
+   "voz": "Paulina@175",
+   "stt": "que tendría que hacer.",
+   "wer": 0.0,
+   "stt_s": 0.92,
+   "dur_s": 1.33,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "pregunta",
+   "ref": "¿Qué tendría que hacer?",
+   "voz": "Mónica@235",
+   "stt": "¿Qué tendría que hacer?",
+   "wer": 0.0,
+   "stt_s": 0.97,
+   "dur_s": 0.75,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "pregunta",
+   "ref": "¿Por qué han pensado en mí?",
+   "voz": "Paulina@175",
+   "stt": "¿Por qué han pensado en mí?",
+   "wer": 0.0,
+   "stt_s": 1.02,
+   "dur_s": 1.6,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "pregunta",
+   "ref": "¿Por qué han pensado en mí?",
+   "voz": "Mónica@235",
+   "stt": "¿Por qué han pensado en mí?",
+   "wer": 0.0,
+   "stt_s": 1.07,
+   "dur_s": 0.82,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "pregunta",
+   "ref": "¿Y si no tengo experiencia en eso?",
+   "voz": "Paulina@175",
+   "stt": "¿Y si no tengo experiencia en eso?",
+   "wer": 0.0,
+   "stt_s": 1.11,
+   "dur_s": 2.16,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "pregunta",
+   "ref": "¿Y si no tengo experiencia en eso?",
+   "voz": "Mónica@235",
+   "stt": "¿Y si no tengo experiencia en eso?",
+   "wer": 0.0,
+   "stt_s": 1.07,
+   "dur_s": 1.22,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "pregunta",
+   "ref": "¿Me puedes explicar un poco más?",
+   "voz": "Paulina@175",
+   "stt": "¿Me puedes explicar un poco más?",
+   "wer": 0.0,
+   "stt_s": 1.08,
+   "dur_s": 2.05,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "pregunta",
+   "ref": "¿Me puedes explicar un poco más?",
+   "voz": "Mónica@235",
+   "stt": "¿Me puedes explicar un poco más?",
+   "wer": 0.0,
+   "stt_s": 1.03,
+   "dur_s": 1.3,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "intencion",
+   "ref": "Me han llamado porque quieren ofrecerme un puesto de trabajo.",
+   "voz": "Paulina@175",
+   "stt": "me han llamado porque quieren ofrecerme un puesto de trabajo.",
+   "wer": 0.0,
+   "stt_s": 1.1,
+   "dur_s": 3.48,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "intencion",
+   "ref": "Me han llamado porque quieren ofrecerme un puesto de trabajo.",
+   "voz": "Mónica@235",
+   "stt": "Me han llamado porque quieren ofrecerme un puesto de trabajo.",
+   "wer": 0.0,
+   "stt_s": 1.08,
+   "dur_s": 2.18,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "intencion",
+   "ref": "Llamo de parte de una empresa que quiere hablar con Maximiliano para ofrecerle trabajo.",
+   "voz": "Paulina@175",
+   "stt": "Llamo de parte de una empresa que quiere hablar con Maximiliano para ofrecerle trabajo.",
+   "wer": 0.0,
+   "stt_s": 1.19,
+   "dur_s": 5.16,
+   "nombre_ok": true
+  },
+  {
+   "grupo": "intencion",
+   "ref": "Llamo de parte de una empresa que quiere hablar con Maximiliano para ofrecerle trabajo.",
+   "voz": "Mónica@235",
+   "stt": "Llamo de parte de una empresa que quiere hablar con Maximiliano para ofrecerle trabajo.",
+   "wer": 0.0,
+   "stt_s": 1.2,
+   "dur_s": 3.2,
+   "nombre_ok": true
+  },
+  {
+   "grupo": "intencion",
+   "ref": "Oye, que tenemos una vacante y nos gustaría que se pasara por aquí.",
+   "voz": "Paulina@175",
+   "stt": "Oye, que tenemos una vacante y nos gustaría que se pasara por aquí.",
+   "wer": 0.0,
+   "stt_s": 1.12,
+   "dur_s": 4.3,
+   "nombre_ok": null
+  },
+  {
+   "grupo": "intencion",
+   "ref": "Oye, que tenemos una vacante y nos gustaría que se pasara por aquí.",
+   "voz": "Mónica@235",
+   "stt": "Oye, que tenemos una vacante y nos gustaría que se pasara por aquí.",
+   "wer": 0.0,
+   "stt_s": 1.11,
+   "dur_s": 2.64,
+   "nombre_ok": null
+  }
+ ]
+}

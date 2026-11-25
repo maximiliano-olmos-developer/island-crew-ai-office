@@ -214,3 +214,23 @@ details.acc > .in { padding: 0 14px 14px; }
 .banner-stop { background: repeating-linear-gradient(45deg, rgba(255,93,108,.16), rgba(255,93,108,.16) 12px, rgba(255,93,108,.08) 12px, rgba(255,93,108,.08) 24px); border-bottom: 1px solid rgba(255,93,108,.4); color: #ffd0d5; padding: 8px 22px; font-weight: 600; display: none; }
 .banner-stop.show { display: block; }
 .tree { border-left: 2px solid var(--line2); margin-left: 6px; padding-left: 12px; }
+
+/* Navegación y pantallas pequeñas */
+.backbtn { flex: none; }
+.top .ttl { min-width: 0; }
+.top .crumb { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 32vw; }
+.zoom { display: inline-flex; gap: 4px; flex: none; }
+.modal { position: relative; }
+.modal .mclose { position: sticky; top: -8px; float: right; margin: -8px -6px 0 8px; z-index: 3; background: var(--panel2, #1b2438); border: 1px solid var(--line2); color: var(--text); border-radius: 50%; width: 34px; height: 34px; cursor: pointer; font-size: 16px; }
+.modal .mclose:hover { background: var(--blue-soft); }
+.menu.up > .list { bottom: calc(100% + 6px); top: auto; }
+@media (max-width: 1250px) { .top .pill { display: none; } .top .crumb { display: none; } .top { padding: 0 12px; gap: 8px; } }
+@media (max-width: 1100px) { .stop { font-size: 11px; padding: 8px 10px; letter-spacing: 0; } }
+
+/* Manos libres */
+.hfbar { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line2); border-radius: 12px; margin: 8px 0; background: rgba(46,204,113,.06); }
+.hfbar .hfdot { width: 12px; height: 12px; border-radius: 50%; background: var(--green, #2ecc71); box-shadow: 0 0 0 0 rgba(46,204,113,.6); animation: hfp 1.4s infinite; flex: none; }
+.hfbar.work { background: rgba(79,140,255,.08); } .hfbar.work .hfdot { background: var(--blue, #4f8cff); }
+.hfbar.bad { background: rgba(255,90,100,.08); } .hfbar.bad .hfdot { background: #ff5a64; animation: none; }
+.hfbar.dim .hfdot { background: var(--dim, #667); animation: none; }
+@keyframes hfp { 0% { box-shadow: 0 0 0 0 rgba(46,204,113,.55); } 70% { box-shadow: 0 0 0 10px rgba(46,204,113,0); } 100% { box-shadow: 0 0 0 0 rgba(46,204,113,0); } }

@@ -1,0 +1,1873 @@
+{
+ "model": "qwen2.5:7b",
+ "date": "2026-11-23 22:58",
+ "convo_enabled": true,
+ "scenarios": {
+  "hotel_es": {
+   "turns": [
+    {
+     "state": {
+      "slots": {
+       "business": "hotel",
+       "location": "Corralejo"
+      },
+      "workers": {},
+      "topic": null,
+      "asked": [],
+      "last_ask": null,
+      "turns": 1,
+      "refs": [],
+      "lang": "es",
+      "role": "unknown",
+      "goal_hits": {},
+      "next_goal": null
+     },
+     "prompt_chars": 7119,
+     "user": "Hola, tengo un hotel en Corralejo.",
+     "reply": "¿Cómo estás? Ya sé que tienes un hotel en Corralejo. ¿En qué te podemos ayudar hoy?",
+     "transferred": false,
+     "total_ms": 2555,
+     "first_sentence_ms": 1000,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "business": "hotel",
+       "location": "Corralejo",
+       "rooms": 28
+      },
+      "workers": {},
+      "topic": null,
+      "asked": [],
+      "last_ask": null,
+      "turns": 2,
+      "refs": [],
+      "lang": "es",
+      "role": "unknown",
+      "goal_hits": {},
+      "next_goal": null
+     },
+     "prompt_chars": 7243,
+     "user": "28 habitaciones.",
+     "reply": "¿Estás buscando personal para tu hotel o necesitas mejorar tu presencia en línea?",
+     "transferred": false,
+     "total_ms": 10617,
+     "first_sentence_ms": 10035,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "business": "hotel",
+       "location": "Corralejo",
+       "rooms": 28
+      },
+      "workers": {},
+      "topic": "recruitment",
+      "asked": [],
+      "last_ask": null,
+      "turns": 3,
+      "refs": [],
+      "lang": "es",
+      "role": "employer",
+      "goal_hits": {
+       "workers": 1
+      },
+      "next_goal": "workers",
+      "changes": [
+       "rol unknown→employer"
+      ]
+     },
+     "prompt_chars": 7643,
+     "user": "Necesito personal.",
+     "reply": "¿Podrías decirme cuáles son los puestos que estás buscando y cuántas personas necesitas?",
+     "transferred": false,
+     "total_ms": 3544,
+     "first_sentence_ms": 2968,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "business": "hotel",
+       "location": "Corralejo",
+       "rooms": 28
+      },
+      "workers": {
+       "camarero": null
+      },
+      "topic": "recruitment",
+      "asked": [
+       "workers"
+      ],
+      "last_ask": "workers",
+      "turns": 4,
+      "refs": [],
+      "lang": "es",
+      "role": "employer",
+      "goal_hits": {
+       "workers": 1,
+       "timeline": 1
+      },
+      "next_goal": "timeline",
+      "changes": [
+       "rol unknown→employer"
+      ],
+      "active_role": "camarero"
+     },
+     "prompt_chars": 7802,
+     "user": "Camareros.",
+     "reply": "Perfecto, ¿cuántos camareros necesitas y cuándo estás buscando rellenar esos puestos?",
+     "transferred": false,
+     "total_ms": 3308,
+     "first_sentence_ms": 2681,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "business": "hotel",
+       "location": "Corralejo",
+       "rooms": 28
+      },
+      "workers": {
+       "camarero": 4
+      },
+      "topic": "recruitment",
+      "asked": [
+       "workers"
+      ],
+      "last_ask": "workers",
+      "turns": 5,
+      "refs": [],
+      "lang": "es",
+      "role": "employer",
+      "goal_hits": {
+       "workers": 1,
+       "timeline": 2
+      },
+      "next_goal": "timeline",
+      "changes": [
+       "rol unknown→employer"
+      ],
+      "active_role": "camarero"
+     },
+     "prompt_chars": 7928,
+     "user": "Cuatro.",
+     "reply": "¿Cuándo estás buscando contratar a estos camareros?",
+     "transferred": false,
+     "total_ms": 3337,
+     "first_sentence_ms": 1868,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "business": "hotel",
+       "location": "Corralejo",
+       "rooms": 28,
+       "timeline": "diciembre"
+      },
+      "workers": {
+       "camarero": 4
+      },
+      "topic": "recruitment",
+      "asked": [
+       "workers"
+      ],
+      "last_ask": "workers",
+      "turns": 6,
+      "refs": [],
+      "lang": "es",
+      "role": "employer",
+      "goal_hits": {
+       "workers": 1,
+       "timeline": 2
+      },
+      "next_goal": null,
+      "changes": [
+       "rol unknown→employer"
+      ],
+      "active_role": "camarero"
+     },
+     "prompt_chars": 7775,
+     "user": "Para diciembre.",
+     "reply": "Para cuántos puestos estás buscando rellenar en diciembre y en qué secciones del hotel trabajarán estos camareros?",
+     "transferred": false,
+     "total_ms": 3485,
+     "first_sentence_ms": 2887,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "business": "hotel",
+       "location": "Corralejo",
+       "rooms": 28,
+       "timeline": "diciembre"
+      },
+      "workers": {
+       "camarero": 4
+      },
+      "topic": "recruitment",
+      "asked": [
+       "workers"
+      ],
+      "last_ask": "workers",
+      "turns": 7,
+      "refs": [],
+      "lang": "es",
+      "role": "employer",
+      "goal_hits": {
+       "workers": 1,
+       "timeline": 2
+      },
+      "next_goal": null,
+      "changes": [
+       "rol unknown→employer"
+      ],
+      "active_role": "camarero",
+      "price_asked": true
+     },
+     "prompt_chars": 8070,
+     "user": "¿Cuánto cuesta?",
+     "reply": "Para cuatro puestos en diciembre, el cálculo sería 360 €. ¿Necesitas más información sobre este servicio?",
+     "transferred": false,
+     "total_ms": 3551,
+     "first_sentence_ms": 2428,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "business": "hotel",
+       "location": "Corralejo",
+       "rooms": 28,
+       "timeline": "diciembre"
+      },
+      "workers": {
+       "camarero": 4,
+       "cocinero": 2
+      },
+      "topic": "recruitment",
+      "asked": [
+       "workers"
+      ],
+      "last_ask": "workers",
+      "turns": 8,
+      "refs": [],
+      "lang": "es",
+      "role": "employer",
+      "goal_hits": {
+       "workers": 1,
+       "timeline": 2
+      },
+      "next_goal": null,
+      "changes": [
+       "rol unknown→employer"
+      ],
+      "active_role": "cocinero",
+      "price_asked": true
+     },
+     "prompt_chars": 8000,
+     "user": "¿Y si necesito también dos cocineros?",
+     "reply": "El cálculo total sería 540 €. ¿Te interesa este servicio para diciembre?",
+     "transferred": false,
+     "total_ms": 3874,
+     "first_sentence_ms": 2819,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "business": "hotel",
+       "location": "Corralejo",
+       "rooms": 28,
+       "timeline": "diciembre"
+      },
+      "workers": {
+       "camarero": 4,
+       "cocinero": 2
+      },
+      "topic": "recruitment",
+      "asked": [
+       "workers"
+      ],
+      "last_ask": "workers",
+      "turns": 9,
+      "refs": [],
+      "lang": "es",
+      "role": "employer",
+      "goal_hits": {
+       "workers": 1,
+       "timeline": 2
+      },
+      "next_goal": null,
+      "changes": [
+       "rol unknown→employer"
+      ],
+      "active_role": "cocinero",
+      "price_asked": true
+     },
+     "prompt_chars": 8059,
+     "user": "¿Y si uno se va?",
+     "reply": "Por 6 trabajadores serían 540 € como cálculo base (90 € por trabajador posicionado); el resto de condiciones aún no está definido.",
+     "transferred": false,
+     "total_ms": 4191,
+     "first_sentence_ms": 2651,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "business": "hotel",
+       "location": "Corralejo",
+       "rooms": 28,
+       "timeline": "diciembre"
+      },
+      "workers": {
+       "camarero": 4,
+       "cocinero": 2
+      },
+      "topic": "recruitment",
+      "asked": [
+       "workers"
+      ],
+      "last_ask": "workers",
+      "turns": 10,
+      "refs": [],
+      "lang": "es",
+      "role": "employer",
+      "goal_hits": {
+       "workers": 1,
+       "timeline": 2
+      },
+      "next_goal": null,
+      "changes": [
+       "rol unknown→employer"
+      ],
+      "active_role": "cocinero",
+      "price_asked": true
+     },
+     "prompt_chars": 8143,
+     "user": "Vale, quiero pensármelo.",
+     "reply": "Perfecto, no hay prisa. Si necesitas más información o quieres volver a hablar con nosotros, estamos a tu disposición. ¿Te quedas con el número o prefieres que lo anote para ti?",
+     "transferred": false,
+     "total_ms": 4918,
+     "first_sentence_ms": 2536,
+     "error": null
+    }
+   ],
+   "median_ms": 3548,
+   "p95_ms": 4918,
+   "median_first_ms": 2666,
+   "failures": [
+    "t1: más de una pregunta"
+   ]
+  },
+  "correcciones_es": {
+   "turns": [
+    {
+     "state": {
+      "slots": {},
+      "workers": {
+       "camarero": 5
+      },
+      "topic": "recruitment",
+      "asked": [
+       "workers"
+      ],
+      "last_ask": null,
+      "turns": 1,
+      "refs": [],
+      "lang": "es",
+      "active_role": "camarero",
+      "role": "employer",
+      "goal_hits": {
+       "business": 1
+      },
+      "next_goal": "business"
+     },
+     "prompt_chars": 7612,
+     "user": "Necesito cinco camareros.",
+     "reply": "Ya tenemos los cinco perfiles de camareros. ¿Podrías contarme un poco sobre tu negocio para recomendarte mejor?",
+     "transferred": false,
+     "total_ms": 10825,
+     "first_sentence_ms": 9426,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {},
+      "workers": {
+       "camarero": 3
+      },
+      "topic": "recruitment",
+      "asked": [
+       "workers"
+      ],
+      "last_ask": null,
+      "turns": 2,
+      "refs": [],
+      "lang": "es",
+      "active_role": "camarero",
+      "role": "employer",
+      "goal_hits": {
+       "business": 2
+      },
+      "next_goal": "business",
+      "changes": [
+       "corrección de cantidad"
+      ]
+     },
+     "prompt_chars": 7749,
+     "user": "Mejor tres.",
+     "reply": "¿Podrías contarme un poco sobre tu negocio para recomendarte mejor?",
+     "transferred": false,
+     "total_ms": 3168,
+     "first_sentence_ms": 2539,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {},
+      "workers": {
+       "camarero": 3,
+       "cocinero": 2
+      },
+      "topic": "recruitment",
+      "asked": [
+       "workers"
+      ],
+      "last_ask": null,
+      "turns": 3,
+      "refs": [],
+      "lang": "es",
+      "active_role": "cocinero",
+      "role": "employer",
+      "goal_hits": {
+       "business": 2,
+       "location": 1
+      },
+      "next_goal": "location",
+      "changes": [
+       "corrección de cantidad"
+      ]
+     },
+     "prompt_chars": 7869,
+     "user": "Añade dos cocineros.",
+     "reply": "¿Podrías decirme en qué zona de la isla opera tu negocio para poder ayudarte mejor?",
+     "transferred": false,
+     "total_ms": 3804,
+     "first_sentence_ms": 3234,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {},
+      "workers": {
+       "camarero": 3,
+       "cocinero": 1
+      },
+      "topic": "recruitment",
+      "asked": [
+       "workers",
+       "location"
+      ],
+      "last_ask": "location",
+      "turns": 4,
+      "refs": [],
+      "lang": "es",
+      "active_role": "cocinero",
+      "role": "employer",
+      "goal_hits": {
+       "business": 2,
+       "location": 2
+      },
+      "next_goal": "location",
+      "changes": [
+       "corrección de cantidad"
+      ]
+     },
+     "prompt_chars": 7997,
+     "user": "No, solo un cocinero.",
+     "reply": "¿En qué zona de la isla opera tu negocio para poder encontrar a los candidatos más adecuados?",
+     "transferred": false,
+     "total_ms": 3901,
+     "first_sentence_ms": 3330,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {},
+      "workers": {
+       "camarero": 3,
+       "cocinero": 1
+      },
+      "topic": "recruitment",
+      "asked": [
+       "workers",
+       "location"
+      ],
+      "last_ask": "location",
+      "turns": 5,
+      "refs": [],
+      "lang": "es",
+      "active_role": "cocinero",
+      "role": "employer",
+      "goal_hits": {
+       "business": 2,
+       "location": 2,
+       "timeline": 1
+      },
+      "next_goal": "timeline",
+      "changes": [
+       "corrección de cantidad"
+      ]
+     },
+     "prompt_chars": 8094,
+     "user": "Para la semana que viene.",
+     "reply": "¿Podrías contarme un poco sobre tu negocio para recomendarte mejor?",
+     "transferred": false,
+     "total_ms": 3603,
+     "first_sentence_ms": 3024,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {},
+      "workers": {
+       "camarero": 3,
+       "cocinero": 1
+      },
+      "topic": "recruitment",
+      "asked": [
+       "workers",
+       "location"
+      ],
+      "last_ask": "location",
+      "turns": 6,
+      "refs": [],
+      "lang": "es",
+      "active_role": "cocinero",
+      "role": "employer",
+      "goal_hits": {
+       "business": 2,
+       "location": 2,
+       "timeline": 2
+      },
+      "next_goal": "timeline",
+      "changes": [
+       "corrección de cantidad"
+      ],
+      "price_asked": true
+     },
+     "prompt_chars": 7922,
+     "user": "¿Cuánto saldría?",
+     "reply": "Por 4 trabajadores serían 360 € como cálculo base (90 € por trabajador posicionado); el resto de condiciones aún no está definido.",
+     "transferred": false,
+     "total_ms": 3695,
+     "first_sentence_ms": 1936,
+     "error": null
+    }
+   ],
+   "median_ms": 3750,
+   "p95_ms": 3901,
+   "median_first_ms": 3129,
+   "failures": []
+  },
+  "marketing_es": {
+   "turns": [
+    {
+     "state": {
+      "slots": {
+       "business": "restaurante"
+      },
+      "workers": {},
+      "topic": null,
+      "asked": [],
+      "last_ask": null,
+      "turns": 1,
+      "refs": [],
+      "lang": "es",
+      "role": "unknown",
+      "goal_hits": {},
+      "next_goal": null
+     },
+     "prompt_chars": 7092,
+     "user": "Tengo un restaurante.",
+     "reply": "Genial, ¿necesitas ayuda con algo en particular para tu restaurante?",
+     "transferred": false,
+     "total_ms": 2083,
+     "first_sentence_ms": 1476,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "business": "restaurante",
+       "m_goal": "dicho"
+      },
+      "workers": {},
+      "topic": null,
+      "asked": [],
+      "last_ask": null,
+      "turns": 2,
+      "refs": [],
+      "lang": "es",
+      "role": "unknown",
+      "goal_hits": {},
+      "next_goal": null
+     },
+     "prompt_chars": 7209,
+     "user": "Quiero más clientes.",
+     "reply": "Entiendo, ¿podrías contarme un poco más sobre tu restaurante y a quién quieres llegar?",
+     "transferred": false,
+     "total_ms": 9718,
+     "first_sentence_ms": 9142,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "business": "restaurante",
+       "m_goal": "dicho"
+      },
+      "workers": {},
+      "topic": null,
+      "asked": [],
+      "last_ask": null,
+      "turns": 3,
+      "refs": [],
+      "lang": "es",
+      "role": "unknown",
+      "goal_hits": {},
+      "next_goal": null
+     },
+     "prompt_chars": 7328,
+     "user": "¿Qué podéis hacer?",
+     "reply": "Podemos ayudarte con campañas de marketing, optimización de tu página web y contenido para redes sociales para atraer más clientes. ¿Te interesa hablar más sobre estas opciones?",
+     "transferred": false,
+     "total_ms": 2884,
+     "first_sentence_ms": 1844,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "business": "restaurante",
+       "m_goal": "dicho"
+      },
+      "workers": {},
+      "topic": "marketing",
+      "asked": [],
+      "last_ask": null,
+      "turns": 4,
+      "refs": [],
+      "lang": "es",
+      "role": "marketing_client",
+      "goal_hits": {
+       "location": 1
+      },
+      "next_goal": "location",
+      "changes": [
+       "rol unknown→marketing_client"
+      ]
+     },
+     "prompt_chars": 7947,
+     "user": "¿Y también gestionáis redes sociales?",
+     "reply": "Sí, gestionamos redes sociales para aumentar tu visibilidad y engagement. ¿Te interesa conocer más detalles?",
+     "transferred": false,
+     "total_ms": 3256,
+     "first_sentence_ms": 2271,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "business": "restaurante",
+       "m_goal": "dicho"
+      },
+      "workers": {},
+      "topic": "marketing",
+      "asked": [],
+      "last_ask": null,
+      "turns": 5,
+      "refs": [],
+      "lang": "es",
+      "role": "marketing_client",
+      "goal_hits": {
+       "location": 2
+      },
+      "next_goal": "location",
+      "changes": [
+       "rol unknown→marketing_client"
+      ],
+      "price_asked": true
+     },
+     "prompt_chars": 7973,
+     "user": "¿Cuánto cuesta?",
+     "reply": "Sí, el servicio de gestión de redes sociales cuesta 99 € - 399 € según tus necesidades. ¿Te interesa una demostración?",
+     "transferred": false,
+     "total_ms": 6654,
+     "first_sentence_ms": 2580,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "business": "restaurante",
+       "m_goal": "dicho"
+      },
+      "workers": {},
+      "topic": "marketing",
+      "asked": [],
+      "last_ask": null,
+      "turns": 6,
+      "refs": [],
+      "lang": "es",
+      "role": "marketing_client",
+      "goal_hits": {
+       "location": 2
+      },
+      "next_goal": null,
+      "changes": [
+       "rol unknown→marketing_client"
+      ],
+      "price_asked": true
+     },
+     "prompt_chars": 7713,
+     "user": "No tengo mucho presupuesto.",
+     "reply": "Entiendo, ¿te interesaría conocer otras opciones de marketing con un presupuesto más ajustado?",
+     "transferred": false,
+     "total_ms": 5717,
+     "first_sentence_ms": 5145,
+     "error": null
+    }
+   ],
+   "median_ms": 4486,
+   "p95_ms": 6654,
+   "median_first_ms": 2426,
+   "failures": [
+    "t2: empieza con muletilla",
+    "t6: empieza con muletilla"
+   ]
+  },
+  "trabajador_es": {
+   "turns": [
+    {
+     "state": {
+      "slots": {},
+      "workers": {},
+      "topic": "job_seeker",
+      "asked": [],
+      "last_ask": null,
+      "turns": 1,
+      "refs": [],
+      "lang": "es",
+      "role": "worker",
+      "goal_hits": {
+       "w_experience": 1
+      },
+      "next_goal": "w_experience"
+     },
+     "prompt_chars": 7332,
+     "user": "Busco trabajo.",
+     "reply": "¿En qué tipo de trabajo estás interesado?",
+     "transferred": false,
+     "total_ms": 9229,
+     "first_sentence_ms": 8656,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "w_experience": "dicha"
+      },
+      "workers": {},
+      "topic": "job_seeker",
+      "asked": [
+       "role"
+      ],
+      "last_ask": "role",
+      "turns": 2,
+      "refs": [],
+      "lang": "es",
+      "role": "worker",
+      "goal_hits": {
+       "w_experience": 1,
+       "location": 1
+      },
+      "next_goal": "location"
+     },
+     "prompt_chars": 7487,
+     "user": "Tengo experiencia en hostelería.",
+     "reply": "¡Genial! ¿En qué zona de Canarias estás buscando trabajo?",
+     "transferred": false,
+     "total_ms": 2425,
+     "first_sentence_ms": 1846,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "w_experience": "dicha",
+       "business": "hotel",
+       "w_housing": "mencionado"
+      },
+      "workers": {},
+      "topic": "job_seeker",
+      "asked": [
+       "role",
+       "location"
+      ],
+      "last_ask": "location",
+      "turns": 3,
+      "refs": [],
+      "lang": "es",
+      "role": "worker",
+      "goal_hits": {
+       "w_experience": 1,
+       "location": 2
+      },
+      "next_goal": "location"
+     },
+     "prompt_chars": 7628,
+     "user": "No tengo alojamiento.",
+     "reply": "Entiendo, ¿puedes decirme en qué zona de Canarias te interesa trabajar?",
+     "transferred": false,
+     "total_ms": 2810,
+     "first_sentence_ms": 2191,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "w_experience": "dicha",
+       "business": "hotel",
+       "w_housing": "mencionado"
+      },
+      "workers": {},
+      "topic": "job_seeker",
+      "asked": [
+       "role",
+       "location"
+      ],
+      "last_ask": "location",
+      "turns": 4,
+      "refs": [],
+      "lang": "es",
+      "role": "worker",
+      "goal_hits": {
+       "w_experience": 1,
+       "location": 2,
+       "w_availability": 1
+      },
+      "next_goal": "w_availability"
+     },
+     "prompt_chars": 7877,
+     "user": "¿Puedo usar la aplicación?",
+     "reply": "¡Claro! Ya tenemos tu información. ¿En qué zona de Canarias te interesa trabajar?",
+     "transferred": false,
+     "total_ms": 3148,
+     "first_sentence_ms": 1961,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "w_experience": "dicha",
+       "business": "hotel",
+       "w_housing": "mencionado",
+       "w_availability": "dicha"
+      },
+      "workers": {},
+      "topic": "job_seeker",
+      "asked": [
+       "role",
+       "location"
+      ],
+      "last_ask": "location",
+      "turns": 5,
+      "refs": [],
+      "lang": "es",
+      "role": "worker",
+      "goal_hits": {
+       "w_experience": 1,
+       "location": 2,
+       "w_availability": 1
+      },
+      "next_goal": null
+     },
+     "prompt_chars": 7581,
+     "user": "¿Hay algo disponible?",
+     "reply": "Ya estamos revisando ofertas para ti. ¿En qué zona de Canarias te interesa trabajar?",
+     "transferred": false,
+     "total_ms": 2614,
+     "first_sentence_ms": 1477,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "w_experience": "dicha",
+       "business": "hotel",
+       "w_housing": "mencionado",
+       "w_availability": "dicha"
+      },
+      "workers": {},
+      "topic": "job_seeker",
+      "asked": [
+       "role",
+       "location"
+      ],
+      "last_ask": "location",
+      "turns": 6,
+      "refs": [],
+      "lang": "es",
+      "role": "worker",
+      "goal_hits": {
+       "w_experience": 1,
+       "location": 2,
+       "w_availability": 1
+      },
+      "next_goal": null
+     },
+     "prompt_chars": 7626,
+     "user": "¿Me aseguráis que consigo trabajo?",
+     "reply": "No podemos garantizar empleo, pero te ayudamos a encontrar oportunidades. ¿En qué zona de Canarias te interesa trabajar?",
+     "transferred": false,
+     "total_ms": 2777,
+     "first_sentence_ms": 1641,
+     "error": null
+    }
+   ],
+   "median_ms": 2794,
+   "p95_ms": 3148,
+   "median_first_ms": 1904,
+   "failures": [
+    "t3: empieza con muletilla"
+   ]
+  },
+  "reclutador_personal_es": {
+   "turns": [
+    {
+     "state": {
+      "slots": {
+       "w_availability": "dicha"
+      },
+      "workers": {},
+      "topic": null,
+      "asked": [],
+      "last_ask": null,
+      "turns": 1,
+      "refs": [],
+      "lang": "es",
+      "role": "personal_inquiry",
+      "goal_hits": {},
+      "next_goal": null
+     },
+     "prompt_chars": 7660,
+     "user": "Hola, llamamos de una empresa por una posición de técnico, ¿está disponible?",
+     "reply": "Entendido, anotaré esto. ¿Podrías indicarme el nombre de la empresa y el puesto exacto para poder ayudarte mejor?",
+     "transferred": false,
+     "total_ms": 10574,
+     "first_sentence_ms": 8928,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "w_availability": "dicha",
+       "w_experience": "dicha"
+      },
+      "workers": {},
+      "topic": null,
+      "asked": [],
+      "last_ask": null,
+      "turns": 2,
+      "refs": [],
+      "lang": "es",
+      "role": "personal_inquiry",
+      "goal_hits": {},
+      "next_goal": null
+     },
+     "prompt_chars": 7856,
+     "user": "¿Qué experiencia tiene en inspección industrial?",
+     "reply": "Tomaré nota y le avisaré para que responda. ¿Podrías indicarme el nombre de la empresa y el puesto exacto, por favor?",
+     "transferred": false,
+     "total_ms": 3740,
+     "first_sentence_ms": 2113,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "w_availability": "dicha",
+       "w_experience": "dicha"
+      },
+      "workers": {},
+      "topic": null,
+      "asked": [],
+      "last_ask": null,
+      "turns": 3,
+      "refs": [],
+      "lang": "es",
+      "role": "personal_inquiry",
+      "goal_hits": {},
+      "next_goal": null
+     },
+     "prompt_chars": 8027,
+     "user": "¿Podría hacer una entrevista el jueves?",
+     "reply": "Anotaré esa fecha. ¿Podrías indicarme el nombre de la empresa y el puesto exacto, por favor?",
+     "transferred": false,
+     "total_ms": 2490,
+     "first_sentence_ms": 964,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "w_availability": "dicha",
+       "w_experience": "dicha"
+      },
+      "workers": {},
+      "topic": null,
+      "asked": [],
+      "last_ask": null,
+      "turns": 4,
+      "refs": [],
+      "lang": "es",
+      "role": "personal_inquiry",
+      "goal_hits": {},
+      "next_goal": null
+     },
+     "prompt_chars": 8190,
+     "user": "Me llamo Carla, de Aeroinspec, mi número es 600 111 222.",
+     "reply": "Gracias, Carla. Anotaré que Aeroinspec busca un técnico de inspección industrial para una entrevista el jueves. ¿Podrías indicarme el puesto exacto, por favor?",
+     "transferred": false,
+     "total_ms": 3217,
+     "first_sentence_ms": 833,
+     "error": null
+    }
+   ],
+   "median_ms": 3478,
+   "p95_ms": 3740,
+   "median_first_ms": 1538,
+   "failures": []
+  },
+  "cambio_rol_es": {
+   "turns": [
+    {
+     "state": {
+      "slots": {
+       "business": "hotel",
+       "location": "Corralejo"
+      },
+      "workers": {
+       "camarero": 4
+      },
+      "topic": "recruitment",
+      "asked": [
+       "workers"
+      ],
+      "last_ask": null,
+      "turns": 1,
+      "refs": [],
+      "lang": "es",
+      "active_role": "camarero",
+      "role": "employer",
+      "goal_hits": {
+       "timeline": 1
+      },
+      "next_goal": "timeline"
+     },
+     "prompt_chars": 7665,
+     "user": "Tengo un hotel en Corralejo y necesito cuatro camareros.",
+     "reply": "Perfecto, ya tenemos eso. ¿Para cuándo necesitas que estén listos los camareros?",
+     "transferred": false,
+     "total_ms": 10327,
+     "first_sentence_ms": 8963,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "business": "hotel",
+       "location": "Corralejo",
+       "timeline": "diciembre"
+      },
+      "workers": {
+       "camarero": 4
+      },
+      "topic": "recruitment",
+      "asked": [
+       "workers",
+       "timeline"
+      ],
+      "last_ask": "timeline",
+      "turns": 2,
+      "refs": [],
+      "lang": "es",
+      "active_role": "camarero",
+      "role": "employer",
+      "goal_hits": {
+       "timeline": 1
+      },
+      "next_goal": null
+     },
+     "prompt_chars": 7665,
+     "user": "Para diciembre.",
+     "reply": "Diciembre está bien, ya lo tenemos anotado. ¿Te interesa algún servicio adicional para tu hotel?",
+     "transferred": false,
+     "total_ms": 2946,
+     "first_sentence_ms": 1804,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "business": "hotel",
+       "location": "Corralejo",
+       "timeline": "diciembre",
+       "m_goal": "dicho"
+      },
+      "workers": {
+       "camarero": 4
+      },
+      "topic": "marketing",
+      "asked": [
+       "workers",
+       "timeline"
+      ],
+      "last_ask": "timeline",
+      "turns": 3,
+      "refs": [],
+      "lang": "es",
+      "active_role": "camarero",
+      "role": "marketing_client",
+      "goal_hits": {
+       "timeline": 1
+      },
+      "next_goal": null,
+      "changes": [
+       "rol employer→marketing_client"
+      ]
+     },
+     "prompt_chars": 7980,
+     "user": "Y también quiero más clientes, tengo poca visibilidad en redes.",
+     "reply": "Perfecto, ya tenemos eso. ¿Te interesa algún servicio de marketing para mejorar tu visibilidad en redes sociales y en línea?",
+     "transferred": false,
+     "total_ms": 3481,
+     "first_sentence_ms": 1964,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "business": "hotel",
+       "location": "Corralejo",
+       "timeline": "diciembre",
+       "m_goal": "dicho"
+      },
+      "workers": {
+       "camarero": 4
+      },
+      "topic": "marketing",
+      "asked": [
+       "workers",
+       "timeline"
+      ],
+      "last_ask": "timeline",
+      "turns": 4,
+      "refs": [],
+      "lang": "es",
+      "active_role": "camarero",
+      "role": "marketing_client",
+      "goal_hits": {
+       "timeline": 1
+      },
+      "next_goal": null,
+      "changes": [
+       "rol employer→marketing_client"
+      ]
+     },
+     "prompt_chars": 8147,
+     "user": "¿Cuánto costaría eso?",
+     "reply": "Entendido, necesitas mejorar tu visibilidad en redes sociales y en línea. Podríamos empezar con nuestra solución Island Crew Ads. ¿Te interesa una demostración?",
+     "transferred": false,
+     "total_ms": 3784,
+     "first_sentence_ms": 2185,
+     "error": null
+    }
+   ],
+   "median_ms": 3632,
+   "p95_ms": 3784,
+   "median_first_ms": 2074,
+   "failures": []
+  },
+  "hotel_en": {
+   "turns": [
+    {
+     "state": {
+      "slots": {
+       "business": "hotel",
+       "location": "Corralejo"
+      },
+      "workers": {},
+      "topic": null,
+      "asked": [],
+      "last_ask": null,
+      "turns": 1,
+      "refs": [],
+      "lang": "en",
+      "role": "unknown",
+      "goal_hits": {},
+      "next_goal": null
+     },
+     "prompt_chars": 7111,
+     "user": "I have a hotel in Corralejo.",
+     "reply": "Great to hear from you. How can Island Crew assist your hotel in Corralejo?",
+     "transferred": false,
+     "total_ms": 6773,
+     "first_sentence_ms": 5640,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "business": "hotel",
+       "location": "Corralejo",
+       "rooms": 28
+      },
+      "workers": {},
+      "topic": null,
+      "asked": [],
+      "last_ask": null,
+      "turns": 2,
+      "refs": [],
+      "lang": "en",
+      "role": "unknown",
+      "goal_hits": {},
+      "next_goal": null
+     },
+     "prompt_chars": 7220,
+     "user": "28 rooms.",
+     "reply": "Perfect, we understand you have 28 rooms in your hotel in Corralejo. Are you looking to improve your online presence or need help with hiring staff?",
+     "transferred": false,
+     "total_ms": 10199,
+     "first_sentence_ms": 8849,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "business": "hotel",
+       "location": "Corralejo",
+       "rooms": 28
+      },
+      "workers": {},
+      "topic": "recruitment",
+      "asked": [
+       "rooms"
+      ],
+      "last_ask": "rooms",
+      "turns": 3,
+      "refs": [],
+      "lang": "en",
+      "role": "employer",
+      "goal_hits": {
+       "workers": 1
+      },
+      "next_goal": "workers",
+      "changes": [
+       "rol unknown→employer"
+      ]
+     },
+     "prompt_chars": 7738,
+     "user": "I need staff.",
+     "reply": "We can help with recruitment. How many positions are you looking to fill and what roles are they for?",
+     "transferred": false,
+     "total_ms": 2857,
+     "first_sentence_ms": 1518,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "business": "hotel",
+       "location": "Corralejo",
+       "rooms": 28
+      },
+      "workers": {
+       "camarero": null
+      },
+      "topic": "recruitment",
+      "asked": [
+       "rooms",
+       "workers",
+       "role"
+      ],
+      "last_ask": "role",
+      "turns": 4,
+      "refs": [],
+      "lang": "en",
+      "role": "employer",
+      "goal_hits": {
+       "workers": 1,
+       "timeline": 1
+      },
+      "next_goal": "timeline",
+      "changes": [
+       "rol unknown→employer"
+      ],
+      "active_role": "camarero"
+     },
+     "prompt_chars": 7865,
+     "user": "Waiters.",
+     "reply": "Got it, waiters. How many waiter positions are you looking to fill?",
+     "transferred": false,
+     "total_ms": 2764,
+     "first_sentence_ms": 1676,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "business": "hotel",
+       "location": "Corralejo",
+       "rooms": 28
+      },
+      "workers": {
+       "camarero": 4
+      },
+      "topic": "recruitment",
+      "asked": [
+       "rooms",
+       "workers",
+       "role"
+      ],
+      "last_ask": "workers",
+      "turns": 5,
+      "refs": [],
+      "lang": "en",
+      "role": "employer",
+      "goal_hits": {
+       "workers": 1,
+       "timeline": 2
+      },
+      "next_goal": "timeline",
+      "changes": [
+       "rol unknown→employer"
+      ],
+      "active_role": "camarero"
+     },
+     "prompt_chars": 7977,
+     "user": "Four.",
+     "reply": "Great, we need four waiter positions.",
+     "transferred": false,
+     "total_ms": 2676,
+     "first_sentence_ms": 2052,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "business": "hotel",
+       "location": "Corralejo",
+       "rooms": 28,
+       "timeline": "december"
+      },
+      "workers": {
+       "camarero": 4
+      },
+      "topic": "recruitment",
+      "asked": [
+       "rooms",
+       "workers",
+       "role"
+      ],
+      "last_ask": "workers",
+      "turns": 6,
+      "refs": [],
+      "lang": "en",
+      "role": "employer",
+      "goal_hits": {
+       "workers": 1,
+       "timeline": 2
+      },
+      "next_goal": null,
+      "changes": [
+       "rol unknown→employer"
+      ],
+      "active_role": "camarero"
+     },
+     "prompt_chars": 7822,
+     "user": "For December.",
+     "reply": "We can assist with that. Do you have any specific requirements or preferences for these waiter positions?",
+     "transferred": false,
+     "total_ms": 2849,
+     "first_sentence_ms": 1637,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "business": "hotel",
+       "location": "Corralejo",
+       "rooms": 28,
+       "timeline": "december"
+      },
+      "workers": {
+       "camarero": 4
+      },
+      "topic": "recruitment",
+      "asked": [
+       "rooms",
+       "workers",
+       "role"
+      ],
+      "last_ask": "workers",
+      "turns": 7,
+      "refs": [],
+      "lang": "en",
+      "role": "employer",
+      "goal_hits": {
+       "workers": 1,
+       "timeline": 2
+      },
+      "next_goal": null,
+      "changes": [
+       "rol unknown→employer"
+      ],
+      "active_role": "camarero",
+      "price_asked": true
+     },
+     "prompt_chars": 8040,
+     "user": "How much?",
+     "reply": "The base fee for placing four workers is 360 €. Do you have any other requirements or preferences for these positions?",
+     "transferred": false,
+     "total_ms": 9257,
+     "first_sentence_ms": 8066,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "business": "hotel",
+       "location": "Corralejo",
+       "rooms": 28,
+       "timeline": "december"
+      },
+      "workers": {
+       "camarero": 4,
+       "cocinero": 2
+      },
+      "topic": "recruitment",
+      "asked": [
+       "rooms",
+       "workers",
+       "role"
+      ],
+      "last_ask": "workers",
+      "turns": 8,
+      "refs": [],
+      "lang": "en",
+      "role": "employer",
+      "goal_hits": {
+       "workers": 1,
+       "timeline": 2
+      },
+      "next_goal": null,
+      "changes": [
+       "rol unknown→employer"
+      ],
+      "active_role": "cocinero",
+      "price_asked": true
+     },
+     "prompt_chars": 7833,
+     "user": "And two cooks as well.",
+     "reply": "Got it, cooks. How many cook positions are you looking to fill?",
+     "transferred": false,
+     "total_ms": 2746,
+     "first_sentence_ms": 1574,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "business": "hotel",
+       "location": "Corralejo",
+       "rooms": 28,
+       "timeline": "december"
+      },
+      "workers": {
+       "camarero": 4,
+       "cocinero": 2
+      },
+      "topic": "recruitment",
+      "asked": [
+       "rooms",
+       "workers",
+       "role"
+      ],
+      "last_ask": "workers",
+      "turns": 9,
+      "refs": [],
+      "lang": "en",
+      "role": "employer",
+      "goal_hits": {
+       "workers": 1,
+       "timeline": 2
+      },
+      "next_goal": null,
+      "changes": [
+       "rol unknown→employer"
+      ],
+      "active_role": "cocinero",
+      "price_asked": true
+     },
+     "prompt_chars": 8162,
+     "user": "Let me think about it.",
+     "reply": "Sure, take your time. We're here whenever you are.",
+     "transferred": false,
+     "total_ms": 2677,
+     "first_sentence_ms": 1708,
+     "error": null
+    }
+   ],
+   "median_ms": 2849,
+   "p95_ms": 9257,
+   "median_first_ms": 1708,
+   "failures": []
+  },
+  "hotel_de": {
+   "turns": [
+    {
+     "state": {
+      "slots": {
+       "business": "hotel",
+       "location": "Corralejo"
+      },
+      "workers": {},
+      "topic": null,
+      "asked": [],
+      "last_ask": null,
+      "turns": 1,
+      "refs": [],
+      "lang": "de",
+      "role": "unknown",
+      "goal_hits": {},
+      "next_goal": null
+     },
+     "prompt_chars": 7115,
+     "user": "Ich habe ein Hotel in Corralejo.",
+     "reply": "Ich suche Personal für meine Rezeption und Servicebereich.",
+     "transferred": false,
+     "total_ms": 9040,
+     "first_sentence_ms": 8512,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "business": "hotel",
+       "location": "Corralejo",
+       "rooms": 28
+      },
+      "workers": {},
+      "topic": null,
+      "asked": [],
+      "last_ask": null,
+      "turns": 2,
+      "refs": [],
+      "lang": "de",
+      "role": "unknown",
+      "goal_hits": {},
+      "next_goal": null
+     },
+     "prompt_chars": 7208,
+     "user": "28 Zimmer.",
+     "reply": "Ich kann Ihnen bei der Suche nach Personal helfen. Wie dringend benötigen Sie die Mitarbeiter?",
+     "transferred": false,
+     "total_ms": 2206,
+     "first_sentence_ms": 1123,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "business": "hotel",
+       "location": "Corralejo",
+       "rooms": 28
+      },
+      "workers": {},
+      "topic": "recruitment",
+      "asked": [],
+      "last_ask": null,
+      "turns": 3,
+      "refs": [],
+      "lang": "de",
+      "role": "employer",
+      "goal_hits": {
+       "workers": 1
+      },
+      "next_goal": "workers",
+      "changes": [
+       "rol unknown→employer"
+      ]
+     },
+     "prompt_chars": 7624,
+     "user": "Ich brauche Personal.",
+     "reply": "Ich benötige Momentan Rezeptionisten und Servicekräfte. Wie viele Mitarbeiter suchen Sie insgesamt?",
+     "transferred": false,
+     "total_ms": 2693,
+     "first_sentence_ms": 1675,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "business": "hotel",
+       "location": "Corralejo",
+       "rooms": 28
+      },
+      "workers": {
+       "camarero": null
+      },
+      "topic": "recruitment",
+      "asked": [
+       "workers"
+      ],
+      "last_ask": "workers",
+      "turns": 4,
+      "refs": [],
+      "lang": "de",
+      "role": "employer",
+      "goal_hits": {
+       "workers": 1,
+       "timeline": 1
+      },
+      "next_goal": "timeline",
+      "changes": [
+       "rol unknown→employer"
+      ],
+      "active_role": "camarero"
+     },
+     "prompt_chars": 7792,
+     "user": "Kellner.",
+     "reply": "Ich verstehe. Wie viele Kellner benötigen Sie insgesamt?",
+     "transferred": false,
+     "total_ms": 7354,
+     "first_sentence_ms": 6064,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "business": "hotel",
+       "location": "Corralejo",
+       "rooms": 28
+      },
+      "workers": {
+       "camarero": 4
+      },
+      "topic": "recruitment",
+      "asked": [
+       "workers"
+      ],
+      "last_ask": "workers",
+      "turns": 5,
+      "refs": [],
+      "lang": "de",
+      "role": "employer",
+      "goal_hits": {
+       "workers": 1,
+       "timeline": 2
+      },
+      "next_goal": "timeline",
+      "changes": [
+       "rol unknown→employer"
+      ],
+      "active_role": "camarero"
+     },
+     "prompt_chars": 7889,
+     "user": "Vier.",
+     "reply": "Ich helfe Ihnen gerne bei der Rekrutierung von vier Kellnern. Wann benötigen Sie die Mitarbeiter?",
+     "transferred": false,
+     "total_ms": 3347,
+     "first_sentence_ms": 2388,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "business": "hotel",
+       "location": "Corralejo",
+       "rooms": 28,
+       "timeline": "dezember"
+      },
+      "workers": {
+       "camarero": 4
+      },
+      "topic": "recruitment",
+      "asked": [
+       "workers",
+       "timeline"
+      ],
+      "last_ask": "timeline",
+      "turns": 6,
+      "refs": [],
+      "lang": "de",
+      "role": "employer",
+      "goal_hits": {
+       "workers": 1,
+       "timeline": 2
+      },
+      "next_goal": null,
+      "changes": [
+       "rol unknown→employer"
+      ],
+      "active_role": "camarero"
+     },
+     "prompt_chars": 7820,
+     "user": "Für Dezember.",
+     "reply": "Wir beginnen mit der Erstellung Ihrer Anforderungen. Würden Sie mir den Arbeitsbereich und die spezifischen Fähigkeiten der Kellner näher erläutern?",
+     "transferred": false,
+     "total_ms": 4027,
+     "first_sentence_ms": 1938,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "business": "hotel",
+       "location": "Corralejo",
+       "rooms": 28,
+       "timeline": "dezember"
+      },
+      "workers": {
+       "camarero": 4
+      },
+      "topic": "recruitment",
+      "asked": [
+       "workers",
+       "timeline"
+      ],
+      "last_ask": "timeline",
+      "turns": 7,
+      "refs": [],
+      "lang": "de",
+      "role": "employer",
+      "goal_hits": {
+       "workers": 1,
+       "timeline": 2
+      },
+      "next_goal": null,
+      "changes": [
+       "rol unknown→employer"
+      ],
+      "active_role": "camarero",
+      "price_asked": true
+     },
+     "prompt_chars": 8266,
+     "user": "Was kostet das?",
+     "reply": "Das kostet 90 € pro Mitarbeiter, insgesamt 360 € für vier Kellner. Wollen Sie mit der Rekrutierung beginnen?",
+     "transferred": false,
+     "total_ms": 4049,
+     "first_sentence_ms": 2849,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "business": "hotel",
+       "location": "Corralejo",
+       "rooms": 28,
+       "timeline": "dezember"
+      },
+      "workers": {
+       "camarero": 4,
+       "cocinero": 2
+      },
+      "topic": "recruitment",
+      "asked": [
+       "workers",
+       "timeline"
+      ],
+      "last_ask": "timeline",
+      "turns": 8,
+      "refs": [],
+      "lang": "de",
+      "role": "employer",
+      "goal_hits": {
+       "workers": 1,
+       "timeline": 2
+      },
+      "next_goal": null,
+      "changes": [
+       "rol unknown→employer"
+      ],
+      "active_role": "cocinero",
+      "price_asked": true
+     },
+     "prompt_chars": 7916,
+     "user": "Und zwei Köche auch.",
+     "reply": "Für 6 Mitarbeiter wären es 540 € als Basisberechnung (90 € pro vermitteltem Mitarbeiter); die übrigen Bedingungen sind noch nicht festgelegt.",
+     "transferred": false,
+     "total_ms": 3295,
+     "first_sentence_ms": 2166,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "business": "hotel",
+       "location": "Corralejo",
+       "rooms": 28,
+       "timeline": "dezember"
+      },
+      "workers": {
+       "camarero": 4,
+       "cocinero": 2
+      },
+      "topic": "recruitment",
+      "asked": [
+       "workers",
+       "timeline"
+      ],
+      "last_ask": "timeline",
+      "turns": 9,
+      "refs": [],
+      "lang": "de",
+      "role": "employer",
+      "goal_hits": {
+       "workers": 1,
+       "timeline": 2
+      },
+      "next_goal": null,
+      "changes": [
+       "rol unknown→employer"
+      ],
+      "active_role": "cocinero",
+      "price_asked": true
+     },
+     "prompt_chars": 8199,
+     "user": "Ich überlege es mir.",
+     "reply": "Ja, das ist in Ordnung. Wenn Sie sich entscheiden, können Sie sich jederzeit wieder bei uns melden.",
+     "transferred": false,
+     "total_ms": 3514,
+     "first_sentence_ms": 2095,
+     "error": null
+    }
+   ],
+   "median_ms": 3514,
+   "p95_ms": 7354,
+   "median_first_ms": 2166,
+   "failures": [
+    "t4: empieza con muletilla"
+   ]
+  }
+ }
+}

@@ -176,7 +176,74 @@ def test_unknown_uuid_rejected_and_calls_disabled(client):
     assert TestClient(main.app).get("/api/pbx/register?uuid=x&ext=100").status_code == 401  # sin clave no hay acceso
 
 
-def test_pbx_status_reports_disconnected_without_asterisk(client):
+def _pbx_env(monkeypatch, installed, asterisk_up):
+    """Estado de Asterisk simulado: no depende de lo que haya instalado/encendido en el Mac que ejecuta los tests."""
+    from app import pbx
+    async def fake_rx(cmd):
+        if not asterisk_up:
+            return False, ""
+        return True, {"core show version": "Asterisk 20.9.0 built by x", "core show uptime seconds": "System uptime: 42", "module show like audiosocket": "app_audiosocket",
+                      "pjsip show contacts": "", "core show channels concise": "", "queue show": ""}.get(cmd, "")
+    async def fake_vm_ip(): return "192.168.64.2" if installed["colima"] else None
+    async def fake_run(args, timeout=6): return 0, '{"ok":true}'
+    monkeypatch.setattr(pbx, "installed", lambda: installed); monkeypatch.setattr(pbx, "rx", fake_rx)
+    monkeypatch.setattr(pbx, "vm_ip", fake_vm_ip); monkeypatch.setattr(pbx, "_run", fake_run)
+    return pbx
+
+
+def test_pbx_status_not_installed(client, monkeypatch):
+    _pbx_env(monkeypatch, {"colima": False, "docker": False}, False)
     st = client.get("/api/pbx/status?force=true").json()
-    assert st["state"] in ("NOT_INSTALLED", "DISCONNECTED")
-    assert st["state"] != "CONNECTED"
+    assert st["state"] == "NOT_INSTALLED"
+
+
+def test_pbx_status_reports_disconnected_without_asterisk(client, monkeypatch):
+    _pbx_env(monkeypatch, {"colima": True, "docker": True}, False)
+    st = client.get("/api/pbx/status?force=true").json()
+    assert st["state"] == "DISCONNECTED" and st["error"]
+
+
+def test_pbx_status_connected_with_asterisk(client, monkeypatch):
+    _pbx_env(monkeypatch, {"colima": True, "docker": True}, True)
+    st = client.get("/api/pbx/status?force=true").json()
+    assert st["state"] == "CONNECTED" and st["audiosocket"] and st["asterisk_version"].startswith("Asterisk")
+
+
+def test_tests_can_never_recreate_the_real_asterisk_container():
+    import asyncio, pytest
+    from app import pbx
+    with pytest.raises(RuntimeError):
+        asyncio.run(pbx.start("x"))
+
+
+def test_echo_aware_threshold_blocks_own_echo_but_keeps_barge_in():
+    from app import audiosocket as A
+    # sin referencia de eco el umbral es el de siempre
+    assert A.speech_threshold(80.0, True, 0.0) == 350.0 and A.speech_threshold(80.0, False, 0.0) == 300.0
+    # Maya suena a nivel 4000: su eco medido (≈ 0,12 → ~500; ráfaga inicial hasta ~1.060) NO debe contar como voz del llamante
+    thr = A.speech_threshold(80.0, True, 4000.0)
+    assert thr > 1060
+    # una persona hablando o interrumpiendo a volumen normal (2.000-4.000) SÍ lo supera: la interrupción sigue funcionando
+    assert 2500 > thr and 3800 > thr
+    # tras callar Maya el umbral vuelve a bajar
+    assert A.speech_threshold(80.0, False, 0.0) < thr
+
+
+def test_interrupted_turn_never_speaks_obsolete_reply():
+    import asyncio
+    from app import audiosocket as A
+
+    class W:
+        def __init__(self): self.sent = []
+        def write(self, b): self.sent.append(b)
+        async def drain(self): pass
+        def close(self): pass
+
+    async def go():
+        s = A.Session("00000000-0000-0000-0000-000000000000", None, W())
+        ep = s.epoch
+        s.barge_in()  # el llamante tomó la palabra después de empezar el turno
+        await s.speak("esto ya no toca", wait=False, ep=ep)
+        assert s.speaking is None and not s.writer.sent
+        assert s.epoch == ep + 1
+    asyncio.run(go())

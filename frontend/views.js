@@ -215,7 +215,8 @@ async function agentWorkspace(id) {
 function agentAfter() { /* acciones mediante menús */ }
 
 function agentForm(a) {
-  const isEdit = !!a; a = a || { name: "", department: "SALES", position: "", role: "", instructions: "", personality: "", style: "", language: "es", model: "", temperature: 0.4, voice: "", tools: ["buscar_conocimiento", "crear_tarea", "guardar_memoria", "pedir_ayuda_departamento", "redactar_entregable"], memory_access: ["company", "department", "agent", "project"], autonomy: 2, max_concurrent: 1, max_depth: 2, timeout_s: 240 };
+  const isEdit = !!a; a = a || { name: "", department: "SALES", position: "", role: "", instructions: "", personality: "", style: "", language: "es", model: "", temperature: 0.4, voice: "", tools: ["buscar_conocimiento", "crear_tarea", "guardar_memoria", "pedir_ayuda_departamento", "redactar_entregable"], memory_access: ["company", "department", "agent", "project"], autonomy: 2, max_concurrent: 1, max_depth: 2, timeout_s: 240, voice_rate: 0, call_prompt: "", transfer_targets: [] };
+  a.transfer_targets = a.transfer_targets || [];
   const tools = Object.entries(S.boot.tools).sort((x, y) => x[0].localeCompare(y[0]));
   const m = modal(`<form id="af"><h2>${isEdit ? "Editar " + esc(a.name) : "Crear agente"}<span class="sp"></span><button type="button" class="btn sm gold" data-ai="agent:*">✨ Rellenar todo con IA</button></h2>
     <div class="grid g2"><div class="field"><label>Nombre</label><input name="name" value="${esc(a.name)}" required>${aiField("agent", "name")}</div>
@@ -228,7 +229,11 @@ function agentForm(a) {
     <div class="grid g4"><div class="field"><label>Idioma</label><select name="language">${["de", "en", "es", "it"].map(l => `<option ${l === a.language ? "selected" : ""}>${l}</option>`).join("")}</select></div>
     <div class="field"><label>Modelo (vacío = compartido)</label><input name="model" value="${esc(a.model || "")}" placeholder="${esc(S.llm ? S.llm.model : "")}"></div>
     <div class="field"><label>Temperatura</label><input name="temperature" value="${a.temperature}"></div>
-    <div class="field"><label>Voz (macOS)</label><input name="voice" value="${esc(a.voice || "")}" placeholder="Mónica, Jorge…"></div></div>
+    <div class="field"><label>Voces (macOS, por orden de preferencia)</label><input name="voice" value="${esc(a.voice || "")}" placeholder="Jorge,Juan,Mónica"></div></div>
+    <details class="acc" data-key="af-call"><summary><b>📞 Llamadas: rol al teléfono, velocidad de voz y transferencias</b></summary>
+    <div class="grid g4" style="margin-top:10px"><div class="field"><label>Velocidad de voz (palabras/min, 0 = normal)</label><input name="voice_rate" value="${a.voice_rate || 0}"></div></div>
+    <div class="field"><label>Rol al teléfono (prompt de llamada)</label><textarea name="call_prompt" rows="4">${esc(a.call_prompt || "")}</textarea>${aiField("agent", "call_prompt", 1)}</div>
+    <label>Puede transferir a (vacío = a cualquiera)</label><div class="grid g3" style="margin-bottom:12px">${Object.values(S.deps).sort((x, y) => x.name.localeCompare(y.name)).map(d => `<label class="check"><input type="checkbox" name="tt" value="${d.code}" ${a.transfer_targets.includes(d.code) ? "checked" : ""}>${esc(d.name)} (${d.extension})</label>`).join("")}</div></details>
     <div class="grid g4"><div class="field"><label>Autonomía (1-5)</label><input name="autonomy" value="${a.autonomy}"></div><div class="field"><label>Tareas simultáneas</label><input name="max_concurrent" value="${a.max_concurrent}"></div>
     <div class="field"><label>Delegación máx.</label><input name="max_depth" value="${a.max_depth}"></div><div class="field"><label>Tiempo máx. (s)</label><input name="timeout_s" value="${a.timeout_s}"></div></div>
     <label>Herramientas</label><div class="grid g3" style="margin-bottom:12px">${tools.map(([k, t]) => `<label class="check" title="${esc(t.desc)}"><input type="checkbox" name="tool" value="${k}" ${a.tools.includes(k) ? "checked" : ""} ${t.level >= 5 ? "disabled" : ""}>${esc(k)}${t.level >= 5 ? ' <span class="dim small">(solo propietario)</span>' : t.level >= 4 ? ' <span class="small" style="color:var(--amber)">(con aprobación)</span>' : ""}</label>`).join("")}</div>
@@ -240,7 +245,8 @@ function agentForm(a) {
     const body = { name: f.name.value.trim(), department: f.department.value, position: f.position.value.trim(), role: f.role.value.trim(), instructions: f.instructions.value,
       personality: f.personality.value, style: f.style.value, language: f.language.value, model: f.model.value.trim() || null, temperature: parseFloat(f.temperature.value) || 0.4,
       voice: f.voice.value.trim(), tools: $$("[name=tool]:checked", f).map(x => x.value), memory_access: $$("[name=mem]:checked", f).map(x => x.value),
-      autonomy: +f.autonomy.value || 2, max_concurrent: +f.max_concurrent.value || 1, max_depth: +f.max_depth.value || 0, timeout_s: +f.timeout_s.value || 240, manager_id: a.manager_id || null };
+      autonomy: +f.autonomy.value || 2, max_concurrent: +f.max_concurrent.value || 1, max_depth: +f.max_depth.value || 0, timeout_s: +f.timeout_s.value || 240, manager_id: a.manager_id || null,
+      voice_rate: Math.max(0, Math.min(320, +f.voice_rate.value || 0)), call_prompt: f.call_prompt.value, transfer_targets: $$("[name=tt]:checked", f).map(x => x.value) };
     if (body.role.length < 5) return toast("Describe la función (mínimo 5 caracteres)", "warn");
     const r = await act(f.querySelector("button.primary"), () => isEdit ? PUT(`/api/agents/${a.id}`, body) : POST("/api/agents", body), isEdit ? "Configuración guardada" : "Agente creado");
     S.agents[r.id] = r; closeModal(); go("agentes/" + r.id);

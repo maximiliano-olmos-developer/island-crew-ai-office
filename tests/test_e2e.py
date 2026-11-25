@@ -20,8 +20,8 @@ def test_health_and_auth(client):
 
 def test_company_seeded(client):
     b = client.get("/api/bootstrap").json()
-    assert len(b["departments"]) == 11
-    assert len(b["agents"]) == 48
+    assert len(b["departments"]) == 16  # 11 de la oficina + 5 especialistas de voz
+    assert len(b["agents"]) == 53
     codes = {d["code"]: d["extension"] for d in b["departments"]}
     assert codes["RECEPTION"] == "100" and codes["OPERATIONS"] == "950"
 
@@ -95,6 +95,22 @@ def test_e2e_call_transfer(client):
     calls = client.get("/api/phone/calls").json()
     done = next(x for x in calls if x["id"] == cid)
     assert done["status"] == "ENDED" and len(done["transcript"]) >= 4 and done["transfers"]
+
+
+def test_call_unavailable_department_takes_message(client):
+    from app import engine
+    engine.pause_department("MARKETING", True)
+    try:
+        cid = client.post("/api/phone/calls", json={"extension": "100"}).json()["id"]
+        r = client.post(f"/api/phone/calls/{cid}/say", json={"text": "Necesito hablar con marketing para una campaña"}).json()
+        assert r["transferred"] is False and r["extension"] == "100" and not r["transfers"]
+        assert r["task_id"] and "no está disponible" in r["reply"] and "devolverán la llamada" in r["reply"]
+        cbs = client.get("/api/callbacks").json()
+        cbs = cbs.get("callbacks", cbs) if isinstance(cbs, dict) else cbs
+        assert any(cb["call_id"] == cid and cb["department"] == "MARKETING" for cb in cbs)
+        client.post(f"/api/phone/calls/{cid}/end")
+    finally:
+        engine.pause_department("MARKETING", False)
 
 
 # --- E2E 5: fallo, reintentos y escalado ---

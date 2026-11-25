@@ -147,6 +147,19 @@ MIGRATIONS: List[str] = [
         departments TEXT NOT NULL DEFAULT '[]', is_owner INTEGER NOT NULL DEFAULT 0, created_at REAL NOT NULL
     );
     """,
+    # v3 — centro de atención entrante: perfiles de voz por agente, registro de transferencias y equipo humano
+    """
+    ALTER TABLE agents ADD COLUMN voice_rate INTEGER NOT NULL DEFAULT 0;
+    ALTER TABLE agents ADD COLUMN call_prompt TEXT NOT NULL DEFAULT '';
+    ALTER TABLE agents ADD COLUMN agent_code TEXT NOT NULL DEFAULT '';
+    ALTER TABLE agents ADD COLUMN transfer_targets TEXT NOT NULL DEFAULT '[]';
+    ALTER TABLE calls ADD COLUMN intents TEXT NOT NULL DEFAULT '[]';
+    CREATE TABLE IF NOT EXISTS staff (
+        id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, role TEXT NOT NULL DEFAULT '', department TEXT,
+        sip_username TEXT, enabled INTEGER NOT NULL DEFAULT 1, hours TEXT NOT NULL DEFAULT '',
+        can_callback INTEGER NOT NULL DEFAULT 1, created_at REAL NOT NULL, updated_at REAL NOT NULL
+    );
+    """,
 ]
 
 

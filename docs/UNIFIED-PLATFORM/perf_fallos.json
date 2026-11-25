@@ -1,0 +1,45 @@
+{
+ "1_ollama_apagado_stream": {
+  "resultado": "LLMUnavailable",
+  "ms": 21
+ },
+ "1_ollama_apagado_turno_completo": {
+  "ms": 15,
+  "respuesta": "Disculpa, ahora mismo tengo un problema técnico. He tomado nota de tu mensaje y te devolveremos la llamada lo ",
+  "devolucion_de_llamada_creada": true
+ },
+ "2_modelo_inexistente": {
+  "resultado": "LLMUnavailable: El modelo «modelo-que-no-existe:1b» no está descargado. Descárgalo en Modelos IA.",
+  "ms": 12
+ },
+ "3_cuelga_durante_inferencia": {
+  "resultado": "turno terminó sin excepción",
+  "estado_final": "ENDED"
+ },
+ "4_dos_llamadas_simultaneas_ms_por_turno": {
+  "A": [
+   5488,
+   5038,
+   7089
+  ],
+  "B": [
+   2788,
+   5449,
+   4753
+  ]
+ },
+ "5_modelos_cargados": [
+  {
+   "name": "qwen2.5:7b",
+   "size_vram_mb": 4994,
+   "context": 8192,
+   "expires": "2026-11-24T11:27:58.79228Z"
+  },
+  {
+   "name": "nomic-embed-text:latest",
+   "size_vram_mb": 336,
+   "context": 2048,
+   "expires": "2026-11-23T23:32:51.804505Z"
+  }
+ ]
+}

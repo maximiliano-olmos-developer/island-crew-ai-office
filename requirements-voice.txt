@@ -1,4 +1,6 @@
 # Voz local opcional (gratis): reconocimiento de voz y micrófono
 faster-whisper==1.1.0
+requests>=2.31
 sounddevice==0.5.1
 numpy<2.1
+kokoro-onnx==0.6.1

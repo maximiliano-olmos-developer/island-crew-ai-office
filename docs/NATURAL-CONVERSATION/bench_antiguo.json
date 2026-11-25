@@ -1,0 +1,139 @@
+{
+ "model": "qwen2.5:7b",
+ "date": "2026-11-23 15:35",
+ "convo_enabled": false,
+ "scenarios": {
+  "hotel_es": {
+   "turns": [
+    {
+     "user": "Hola, tengo un hotel en Corralejo.",
+     "reply": "¡Genial! ¿Estás buscando personal para tu hotel en Corralejo?",
+     "total_ms": 2214,
+     "first_sentence_ms": 1588,
+     "error": null
+    },
+    {
+     "user": "28 habitaciones.",
+     "reply": "Perfecto, ¿cuántos trabajadores necesitas y qué tipo de personal? Por ejemplo, recepcionistas, camareros o cocina.",
+     "total_ms": 2466,
+     "first_sentence_ms": 1324,
+     "error": null
+    },
+    {
+     "user": "Necesito personal.",
+     "reply": "Entiendo, ¿necesitas personal para áreas específicas como recepción, cocina, camareros o otros departamentos?",
+     "total_ms": 2317,
+     "first_sentence_ms": 1705,
+     "error": null
+    },
+    {
+     "user": "Camareros.",
+     "reply": "Perfecto, ¿necesitas personal para turnos de mañana, tarde o noche, o una combinación?",
+     "total_ms": 2218,
+     "first_sentence_ms": 1602,
+     "error": null
+    },
+    {
+     "user": "Cuatro.",
+     "reply": "Entendido, necesitas personal para camareros en cuatro turnos. ¿Cuál es la urgencia? Podemos empezar a buscar hoy o para una fecha específica.",
+     "total_ms": 3297,
+     "first_sentence_ms": 1659,
+     "error": null
+    },
+    {
+     "user": "Para diciembre.",
+     "reply": "Perfecto, empezaremos a buscar personal para camareros en cuatro turnos para diciembre. ¿Podrías darme tu nombre y el de tu negocio para continuar con el proceso?",
+     "total_ms": 3458,
+     "first_sentence_ms": 1988,
+     "error": null
+    },
+    {
+     "user": "¿Cuánto cuesta?",
+     "reply": "Lo dejo anotado para revisión, ¿te importa darme tu nombre y el de tu negocio?",
+     "total_ms": 2822,
+     "first_sentence_ms": 2204,
+     "error": null
+    },
+    {
+     "user": "¿Y si necesito también dos cocineros?",
+     "reply": "Entendido, también necesitas dos cocineros. ¿Podrías darme tu nombre y el de tu negocio, por favor?",
+     "total_ms": 2971,
+     "first_sentence_ms": 1643,
+     "error": null
+    },
+    {
+     "user": "¿Y si uno se va?",
+     "reply": "Perfecto, también necesitas dos cocineros. Lo dejo anotado para revisión. ¿Podrías darme tu nombre y el de tu negocio, por favor?",
+     "total_ms": 3462,
+     "first_sentence_ms": 1606,
+     "error": null
+    },
+    {
+     "user": "Vale, quiero pensármelo.",
+     "reply": "Entendido, lo dejo anotado para revisión. ¿Podrías darme tu nombre y el de tu negocio, por favor?",
+     "total_ms": 3090,
+     "first_sentence_ms": 1759,
+     "error": null
+    }
+   ],
+   "median_ms": 2896,
+   "p95_ms": 3458,
+   "median_first_ms": 1651,
+   "failures": [
+    "t3: empieza con muletilla",
+    "t7: no calculó 360 € (4×90)",
+    "t8: no calculó 540 € (6×90)"
+   ]
+  },
+  "correcciones_es": {
+   "turns": [
+    {
+     "user": "Necesito cinco camareros.",
+     "reply": "Perfecto, necesitas cinco camareros. ¿Ya estás en la isla y cuándo necesitas que comiencen?",
+     "total_ms": 29543,
+     "first_sentence_ms": 28003,
+     "error": null
+    },
+    {
+     "user": "Mejor tres.",
+     "reply": "Entendido, necesitas tres camareros. ¿Ya estás en la isla y cuándo necesitas que comiencen?",
+     "total_ms": 45187,
+     "first_sentence_ms": 43671,
+     "error": null
+    },
+    {
+     "user": "Añade dos cocineros.",
+     "reply": "Perfecto, necesitas tres camareros y dos cocineros. ¿Ya estás en la isla y cuándo necesitas que comiencen?",
+     "total_ms": 2709,
+     "first_sentence_ms": 1191,
+     "error": null
+    },
+    {
+     "user": "No, solo un cocinero.",
+     "reply": "Entendido, necesitas tres camareros y un cocinero. ¿Ya estás en la isla y cuándo necesitas que comiencen?",
+     "total_ms": 2765,
+     "first_sentence_ms": 1246,
+     "error": null
+    },
+    {
+     "user": "Para la semana que viene.",
+     "reply": "Perfecto, necesitas tres camareros y un cocinero para la semana que viene. ¿Ya estás en la isla?",
+     "total_ms": 2921,
+     "first_sentence_ms": 1973,
+     "error": null
+    },
+    {
+     "user": "¿Cuánto saldría?",
+     "reply": "Entendido, necesitas tres camareros y un cocinero para la semana que viene. ¿Ya estás en la isla?",
+     "total_ms": 3069,
+     "first_sentence_ms": 2075,
+     "error": null
+    }
+   ],
+   "median_ms": 2995,
+   "p95_ms": 29543,
+   "median_first_ms": 2024,
+   "failures": []
+  }
+ }
+}

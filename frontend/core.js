@@ -1,7 +1,7 @@
 /* ISLAND CREW AI OFFICE — núcleo de la interfaz: API, tiempo real, navegación y componentes. */
 "use strict";
 
-const S = { token: "", boot: null, agents: {}, deps: {}, dash: null, view: "sede", arg: null, ws: null, wsOk: false,
+const S = { token: "", boot: null, agents: {}, deps: {}, dash: null, view: "crew", arg: null, ws: null, wsOk: false,
   openAcc: new Set(), running: [], stop: false, llmOnline: false, listeners: [] };
 
 // ---------- Token del propietario ----------
@@ -37,8 +37,20 @@ const working = (st) => ["THINKING", "WORKING", "REVIEWING", "COMMUNICATING", "O
 const dotFor = (st) => working(st) ? "work" : st === "ERROR" ? "bad" : st === "OFFLINE" ? "" : st === "WAITING" ? "warn" : "ok";
 
 const PALETTE = ["#4c8dff", "#a78bfa", "#38c6e0", "#3ccf8e", "#f2b24c", "#ff7a90", "#d6b25e", "#7c9cff", "#5fd3b0", "#ff9f5a"];
+const GOAT_BY_DEP = { SALES: "ventas", SUPPORT: "soporte", DEVELOPMENT: "tecnico", WEB: "tecnico", ADMIN: "administracion", FINANCE: "administracion",
+  MARKETING: "marketing", SOCIAL: "marketing", ADS: "marketing", RESEARCH: "consultoria", EXECUTIVE: "consultoria", RECEPTION: "atencion",
+  OPERATIONS: "operaciones", HR: "hospitalidad", DESIGN: "diseno", VIDEO: "cabra_beat" };
+function goatFor(a) {
+  const t = ((a.position || "") + " " + (a.role || "")).toLowerCase();
+  if (/restaur|cocin|hosteler/.test(t)) return "restaurante";
+  if (/log[ií]st|entrega/.test(t)) return "logistica";
+  if (/ambient|sosten/.test(t)) return "medio_ambiente";
+  if (/m[uú]sic|jingle|beat/.test(t)) return "cabra_beat";
+  return GOAT_BY_DEP[a.department] || "atencion";
+}
 function avatar(a, lg) {
   if (!a) return `<span class="av" style="background:#334">?</span>`;
+  if (a.department || a.position) return `<span class="av goat ${lg ? "lg" : ""}"><img src="/static/assets/agents/${goatFor(a)}.png" alt="${esc(a.name)}" loading="lazy"></span>`;
   let h = 0; for (const c of a.id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
   return `<span class="av ${lg ? "lg" : ""}" style="background:${PALETTE[h % PALETTE.length]}">${esc(a.name[0])}</span>`;
 }
@@ -112,14 +124,20 @@ document.addEventListener("click", (e) => {
   const tg = e.target.closest("[data-mtoggle]");
   const mi = e.target.closest("[data-mi]");
   $$(".menu.open").forEach(m => { if (!m.contains(e.target) || mi) m.classList.remove("open"); });
-  if (tg) { const m = tg.parentElement; $$(".menu.open").forEach(x => x !== m && x.classList.remove("open")); m.classList.toggle("open"); e.stopPropagation(); }
+  if (tg) { const m = tg.parentElement; $$(".menu.open").forEach(x => x !== m && x.classList.remove("open")); m.classList.toggle("open"); e.stopPropagation();
+    // Que el desplegable quede siempre dentro de la ventana (en pantallas pequeñas se salía por los lados)
+    if (m.classList.contains("open")) { const l = m.querySelector(".list"); m.classList.remove("up"); l.style.left = ""; l.style.right = "";
+      const r = l.getBoundingClientRect();
+      if (r.right > window.innerWidth - 8) { l.style.left = "auto"; l.style.right = "0"; }
+      if (l.getBoundingClientRect().left < 8) { l.style.left = "0"; l.style.right = "auto"; }
+      if (r.bottom > window.innerHeight - 8 && m.getBoundingClientRect().top > r.height) m.classList.add("up"); } }
   if (mi) { const m = mi.closest(".menu"); const it = menu.reg[m.dataset.menu][+mi.dataset.mi]; if (it && it.fn) it.fn(m.querySelector("[data-mtoggle]")); }
 });
 
 function modal(html, cls = "") {
   closeModal();
   const bg = document.createElement("div"); bg.className = "modal-bg"; bg.id = "modal";
-  bg.innerHTML = `<div class="modal ${cls}">${html}</div>`;
+  bg.innerHTML = `<div class="modal ${cls}"><button type="button" class="mclose" title="Cerrar y volver" onclick="closeModal()">✕</button>${html}</div>`;
   bg.addEventListener("mousedown", (e) => { if (e.target === bg) closeModal(); });
   document.body.appendChild(bg);
   const f = bg.querySelector("input,textarea,select"); if (f) setTimeout(() => f.focus(), 50);
@@ -165,9 +183,10 @@ const acc = (key, title, body, openDefault) => { const g = key.split("-")[0] + "
 // ---------- Navegación ----------
 const NAV = [
   ["Conocimiento", [["kb", "📚", "Conocimiento"], ["memoria", "🧠", "Memoria"]]],
-  ["Dirección", [["ceo", "🏛️", "CEO"], ["orquestador", "🧭", "Orquestador"], ["sede", "🛰️", "Sede"]]],
+  ["Dirección", [["crew", "🐐", "Crew Command"], ["biz", "💼", "Centro Comercial"], ["ceo", "🏛️", "CEO"], ["orquestador", "🧭", "Orquestador"], ["sede", "🛰️", "Sede"]]],
   ["Empresa", [["agentes", "🤖", "Agentes"], ["departamentos", "🏢", "Departamentos"], ["oficina", "🗺️", "Oficina virtual"]]],
   ["Operación", [["automatizaciones", "⏱️", "Automatizaciones"], ["centralita", "📞", "Centralita"], ["chat", "💬", "Chat interno"], ["proyectos", "📁", "Proyectos"], ["tareas", "✅", "Tareas"]]],
+  ["Profesional (privado)", [["max", "🔒", "Max Professional"]]],
   ["Sistema", [["ajustes", "🛠️", "Ajustes"], ["analitica", "📊", "Analítica"], ["copias", "💾", "Copias de seguridad"], ["modelos", "🧩", "Modelos IA"], ["monitor", "🩺", "Monitor del sistema"], ["registro", "📜", "Registro"], ["seguridad", "🛡️", "Seguridad"]]],
 ];
 const VIEWS = {};
@@ -182,9 +201,18 @@ function renderNav() {
   });
 }
 
+// Volver a la pantalla anterior (botón «← Volver» de la barra superior y tecla Esc dentro de los formularios)
+const navStack = []; let navBack = false;
+function goBack() { if ($("#modal")) return closeModal(); const prev = navStack.pop(); navBack = true; location.hash = prev || "sede"; }
+window.addEventListener("hashchange", (e) => { const from = (e.oldURL.split("#")[1] || "sede");
+  if (!navBack && from !== location.hash.slice(1)) { navStack.push(from); if (navStack.length > 50) navStack.shift(); } navBack = false; });
+// Tamaño de la interfaz (A− / A+), se recuerda en este Mac
+function uiZoom(d) { let z = parseFloat(document.body.style.zoom || "1"); try { z = parseFloat(localStorage.getItem("ico_zoom") || z); } catch (e) { /* sin almacenamiento */ } z = Math.min(1.4, Math.max(0.6, Math.round((z + d * 0.1) * 10) / 10));
+  try { localStorage.setItem("ico_zoom", String(z)); } catch (e) { /* sin almacenamiento */ } document.body.style.zoom = z; toast(`Tamaño de la interfaz: ${Math.round(z * 100)} %`); }
+try { const z = parseFloat(localStorage.getItem("ico_zoom") || "1"); if (z && z !== 1) document.body.style.zoom = z; } catch (e) { /* nada */ }
 async function route() {
-  const [v, ...rest] = (location.hash.slice(1) || "sede").split("/");
-  const view = VIEWS[v] ? v : "sede";
+  const [v, ...rest] = (location.hash.slice(1) || "crew").split("/");
+  const view = VIEWS[v] ? v : "crew";
   S.view = view; S.arg = rest.length ? decodeURIComponent(rest.join("/")) : null;
   $$("#nav a").forEach(a => a.classList.toggle("on", a.dataset.v === view));
   const V = VIEWS[view];
@@ -234,6 +262,7 @@ function onEvent(e) {
   if (e.type === "system.llm") refreshTop();
   if (e.type.startsWith("task.")) { if (["task.in_progress", "task.completed", "task.failed", "task.pending", "task.cancelled", "task.waiting", "task.approval_required"].includes(e.type)) refreshTop(); }
   if (e.type === "system.alert") toast(e.details || "Alerta", e.outcome === "error" ? "bad" : "warn");
+  if (e.type === "voice.mics_changed") { toast("🎙️ " + (e.details || "Cambio de micrófono"), e.outcome === "ok" ? "ok" : "warn"); if (typeof micChip === "function") micChip(); }
   if (e.type === "task.approval_required") toast(`Aprobación necesaria: ${e.task_id}`, "warn");
   if (e.type === "task.completed" && e.task_id) toast(`✅ ${e.task_id} completada`, "ok");
   S.listeners.forEach(fn => { try { fn(e); } catch (x) { /* */ } });

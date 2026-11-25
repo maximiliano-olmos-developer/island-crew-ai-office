@@ -10,12 +10,12 @@ from contextlib import asynccontextmanager
 from typing import Any, Dict, List, Optional
 
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile, WebSocket, WebSocketDisconnect
-from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import (agents, audiosocket, automations, config, db, engine, events, knowledge, llm, org_data, pbx, phone, system,
-               telephony_tests, voice)
+from . import (agents, audiosocket, automations, career, config, crm, db, engine, events, knowledge, llm, org_data, pbx, phone, system,
+               telephony_tests, voice, voicecenter)
 
 TOKEN_FILE = config.DATA_DIR / "owner.token"
 FRONTEND = config.ROOT / "frontend"
@@ -38,6 +38,34 @@ async def _metrics_loop() -> None:
             events.emit("system.metrics", data=system.metrics())
 
 
+async def _warm_voice_model() -> None:
+    """Deja el modelo de conversación ya cargado en memoria al arrancar: la primera llamada responde sin esperar."""
+    try:
+        a = next((agents.get(e["agent_id"]) for e in phone.extensions() if e["department"] == "RECEPTION"), None) or agents.get("reception")
+        def _warm_audio() -> None:  # reconocimiento y voz ya cargados: el primer turno de la primera llamada tardaba 6-11 s
+            try:
+                voice.transcribe_pcm(b"\x00\x00" * 8000, None)
+                voice._whisper_model()  # motor de respaldo ya cargado: si la GPU devuelve vacío, el primer turno no espera 4 s a cargarlo
+                if voice.tts_available():
+                    voice.synth_pcm("Hola, gracias por llamar a Island Crew.", "es", phone.voice_spec(a))
+            except Exception:  # noqa: BLE001
+                pass
+        asyncio.get_running_loop().run_in_executor(None, _warm_audio)
+        phone.prewarm(a, "SIP")  # mismo prefijo que verá la primera llamada (lo que Ollama ya leyó no se vuelve a leer)
+
+        async def _keep_hot() -> None:  # si un trabajo de fondo borró lo leído, se vuelve a leer en reposo (nunca durante una llamada)
+            while True:
+                await asyncio.sleep(40)
+                try:
+                    if not phone._voice_call_active():
+                        phone.prewarm(a, "SIP")
+                except Exception:  # noqa: BLE001
+                    pass
+        asyncio.get_running_loop().create_task(_keep_hot())
+    except Exception:  # noqa: BLE001
+        pass
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     db.connect()
@@ -50,12 +78,14 @@ async def lifespan(app: FastAPI):
         engine.completion_hooks.append(automations.completion_hook)
     knowledge.purge_expired()
     pbx.seed_accounts()
+    voicecenter.sync()
     owner_token()
     events.emit("system.started", details=f"v{config.VERSION} · {recovered} tareas recuperadas", outcome="ok")
     if os.environ.get("ICO_NO_WORKERS") != "1":
         _bg.append(asyncio.create_task(engine.worker_loop()))
         _bg.append(asyncio.create_task(automations.loop()))
         _bg.append(asyncio.create_task(_metrics_loop()))
+        _bg.append(asyncio.create_task(_warm_voice_model()))
     if os.environ.get("ICO_NO_AUDIOSOCKET") != "1":
         try:
             await audiosocket.start_server()
@@ -68,6 +98,19 @@ async def lifespan(app: FastAPI):
             except Exception as e:  # noqa: BLE001
                 events.emit("pbx.error", details=f"La centralita no arrancó sola: {e}", outcome="error")
         _bg.append(asyncio.create_task(_auto()))
+    if os.environ.get("ICO_NO_WORKERS") != "1" and voice.mic_available():
+        async def _mics():
+            """Detecta al momento el micrófono del iPhone (o cualquier otro) cuando macOS lo conecta o lo pierde."""
+            while True:
+                try:
+                    ch = await asyncio.to_thread(voice.watch_mics)
+                    if ch:
+                        txt = ("Micrófono conectado: " + ", ".join(ch["added"])) if ch["added"] else ("Micrófono desconectado: " + ", ".join(ch["removed"]))
+                        events.emit("voice.mics_changed", details=txt, outcome="ok" if ch["added"] else "warning")
+                except Exception:  # noqa: BLE001
+                    pass
+                await asyncio.sleep(5)
+        _bg.append(asyncio.create_task(_mics()))
     yield
     await audiosocket.stop_server()
     for t in _bg:
@@ -113,8 +156,8 @@ def err(e: Exception) -> HTTPException:
 
 def agent_out(a: Dict[str, Any]) -> Dict[str, Any]:
     a = dict(a)
-    for k in ("tools", "permissions", "memory_access"):
-        a[k] = db.jload(a[k], [] if k != "permissions" else {})
+    for k in ("tools", "permissions", "memory_access", "transfer_targets"):
+        a[k] = db.jload(a.get(k), [] if k != "permissions" else {})
     a["model_effective"] = a["model"] or llm.current_model()
     a["queue"] = db.scalar("SELECT COUNT(*) FROM tasks WHERE agent_id=? AND status IN ('PENDING','ASSIGNED','WAITING','IN_PROGRESS','REVIEW')", (a["id"],))
     return a
@@ -168,6 +211,9 @@ class AgentIn(BaseModel):
     model: Optional[str] = None
     temperature: float = Field(0.4, ge=0, le=1.5)
     voice: str = ""
+    voice_rate: int = Field(0, ge=0, le=320)
+    call_prompt: str = Field("", max_length=2500)
+    transfer_targets: List[str] = []
     tools: List[str] = []
     memory_access: List[str] = ["company", "department", "agent", "project"]
     manager_id: Optional[str] = None
@@ -184,6 +230,8 @@ def _validate_agent(body: AgentIn) -> None:
     if bad:
         events.emit("security.blocked", actor="owner", details=f"Herramientas prohibidas para agentes: {bad}", outcome="blocked")
         raise HTTPException(403, f"Herramientas no asignables (reservadas al propietario): {', '.join(bad)}")
+    if any(not agents.department(t) for t in body.transfer_targets):
+        raise HTTPException(400, "Destino de transferencia desconocido")
     bad_mem = [m for m in body.memory_access if m not in knowledge.SCOPES]
     if bad_mem:
         raise HTTPException(400, "Ámbito de memoria no válido")
@@ -220,11 +268,13 @@ async def create_agent(body: AgentIn):
     now = time.time()
     perms = {"read": ["company_knowledge", f"{body.department.lower()}_data"], "write": ["drafts", "tasks"], "restricted": org_data.RESTRICTED}
     db.execute("INSERT INTO agents(id,name,department,position,role,instructions,personality,style,language,model,temperature,voice,tools,"
-               "permissions,memory_access,manager_id,autonomy,max_concurrent,max_depth,timeout_s,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+               "permissions,memory_access,manager_id,autonomy,max_concurrent,max_depth,timeout_s,created_at,updated_at,voice_rate,call_prompt,transfer_targets) "
+               "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                (aid, body.name, body.department, body.position, body.role, body.instructions, body.personality, body.style, body.language,
                 body.model, body.temperature, body.voice, db.jdump(body.tools or org_data.DEFAULT_TOOLS), db.jdump(perms),
                 db.jdump(body.memory_access), body.manager_id or (agents.department(body.department) or {}).get("manager_id"),
-                body.autonomy, body.max_concurrent, body.max_depth, body.timeout_s, now, now))
+                body.autonomy, body.max_concurrent, body.max_depth, body.timeout_s, now, now, body.voice_rate, body.call_prompt,
+                db.jdump(body.transfer_targets)))
     events.emit("agent.created", actor="owner", agent=aid, department=body.department, details=body.position)
     return agent_out(agents.get(aid))
 
@@ -235,10 +285,12 @@ async def update_agent(aid: str, body: AgentIn):
         raise HTTPException(404, "Agente no encontrado")
     _validate_agent(body)
     db.execute("UPDATE agents SET name=?,department=?,position=?,role=?,instructions=?,personality=?,style=?,language=?,model=?,temperature=?,"
-               "voice=?,tools=?,memory_access=?,manager_id=?,autonomy=?,max_concurrent=?,max_depth=?,timeout_s=?,config_version=config_version+1,updated_at=? WHERE id=?",
+               "voice=?,tools=?,memory_access=?,manager_id=?,autonomy=?,max_concurrent=?,max_depth=?,timeout_s=?,voice_rate=?,call_prompt=?,transfer_targets=?,"
+               "config_version=config_version+1,updated_at=? WHERE id=?",
                (body.name, body.department, body.position, body.role, body.instructions, body.personality, body.style, body.language,
                 body.model or None, body.temperature, body.voice, db.jdump(body.tools), db.jdump(body.memory_access), body.manager_id,
-                body.autonomy, body.max_concurrent, body.max_depth, body.timeout_s, time.time(), aid))
+                body.autonomy, body.max_concurrent, body.max_depth, body.timeout_s, body.voice_rate, body.call_prompt,
+                db.jdump(body.transfer_targets), time.time(), aid))
     events.emit("agent.config_changed", actor="owner", agent=aid, department=body.department, details="Configuración actualizada")
     return agent_out(agents.get(aid))
 
@@ -252,7 +304,9 @@ async def clone_agent(aid: str):
                    instructions=a["instructions"], personality=a["personality"] or "", style=a["style"] or "", language=a["language"],
                    model=a["model"], temperature=a["temperature"], voice=a["voice"] or "", tools=db.jload(a["tools"], []),
                    memory_access=db.jload(a["memory_access"], []), manager_id=a["manager_id"], autonomy=a["autonomy"],
-                   max_concurrent=a["max_concurrent"], max_depth=a["max_depth"], timeout_s=a["timeout_s"])
+                   max_concurrent=a["max_concurrent"], max_depth=a["max_depth"], timeout_s=a["timeout_s"],
+                   voice_rate=a.get("voice_rate") or 0, call_prompt=a.get("call_prompt") or "",
+                   transfer_targets=db.jload(a.get("transfer_targets"), []) or [])
     return await create_agent(body)
 
 
@@ -607,6 +661,26 @@ async def phone_say(cid: str, body: SayIn):
         raise err(e)
 
 
+class HandsfreeIn(BaseModel):
+    on: bool = True
+
+
+@app.post("/api/phone/calls/{cid}/handsfree")
+async def phone_handsfree(cid: str, body: HandsfreeIn):
+    try:
+        return phone.handsfree(cid, body.on)
+    except Exception as e:  # noqa: BLE001
+        raise err(e)
+
+
+@app.get("/api/voice/neural")
+async def voice_neural():
+    from . import neuralvoice
+    st = neuralvoice.status()
+    st["voices"] = await asyncio.to_thread(neuralvoice.voices) if st["ready"] else []
+    return st
+
+
 @app.post("/api/phone/calls/{cid}/voice-turn")
 async def phone_voice_turn(cid: str):
     try:
@@ -647,6 +721,38 @@ async def phone_end(cid: str):
 @app.get("/api/voice/status")
 async def voice_status():
     return voice.status()
+
+
+@app.get("/api/voice/mics")
+async def voice_mics():
+    """Micrófonos reales que ve la oficina ahora mismo y cuál está elegido."""
+    try:
+        devs = await asyncio.to_thread(voice.input_devices, True)
+    except Exception as e:  # noqa: BLE001
+        raise err(e)
+    return {"devices": devs, "selected": db.get_setting("mic_device") or ""}
+
+
+class MicIn(BaseModel):
+    name: str = ""
+
+
+@app.put("/api/voice/mic")
+async def voice_mic_set(body: MicIn):
+    devs = await asyncio.to_thread(voice.input_devices, True)
+    if body.name and body.name not in [d["name"] for d in devs]:
+        raise HTTPException(400, "Ese micrófono no está conectado ahora mismo")
+    db.set_setting("mic_device", body.name)
+    events.emit("voice.mic_selected", actor="owner", details={"name": body.name or "predeterminado del sistema"})
+    return {"selected": body.name}
+
+
+@app.post("/api/voice/mic-test")
+async def voice_mic_test():
+    try:
+        return await asyncio.to_thread(voice.mic_test, 3.0)
+    except Exception as e:  # noqa: BLE001
+        raise HTTPException(400, f"No se pudo usar el micrófono: {e}")
 
 
 @app.get("/api/voice/voices")
@@ -1038,6 +1144,68 @@ async def pbx_summary(uuid: str):
     return phone.short_summary(uuid)
 
 
+@app.get("/api/pbx/human_failed", response_class=PlainTextResponse)
+async def pbx_human_failed(uuid: str, ext: str = "", status: str = ""):
+    return phone.human_failed(uuid, ext, status)
+
+
+# ---------------- Centro de atención: registro de transferencias y equipo humano ----------------
+class StaffIn(BaseModel):
+    name: str = Field(min_length=2, max_length=60)
+    role: str = Field("", max_length=80)
+    department: Optional[str] = None
+    sip_username: Optional[str] = None
+    enabled: bool = True
+    hours: str = Field("", max_length=40)
+    can_callback: bool = True
+
+
+@app.get("/api/voicecenter/registry")
+async def vc_registry():
+    reg = voicecenter.registry()
+    for r in reg["ai"]:  # voz que se usará DE VERDAD (la primera de la lista que esté instalada en el Mac)
+        from . import neuralvoice
+        if neuralvoice.is_neural(r["voice"]) and neuralvoice.installed():
+            parts, _fb = neuralvoice.parse(r["voice"])
+            r["voice_effective"] = "Voz neuronal: " + " + ".join(f"{n}" + (f" {round(w * 100)} %" if len(parts) > 1 else "") for n, w in parts)
+        else:
+            r["voice_effective"] = voice.pick_voice("es", r["voice"]) if voice.tts_available() else None
+        r["transfer_targets"] = db.jload(agents.get(r["agent_id"]).get("transfer_targets"), []) or []
+    reg["installed_voices"] = [v["name"] for v in voice.voices() if v["lang"].startswith("es")]
+    return reg
+
+
+@app.get("/api/staff")
+async def staff_list():
+    return voicecenter.registry()["humans"]
+
+
+@app.post("/api/staff")
+async def staff_create(body: StaffIn):
+    try:
+        return voicecenter.save_staff(body.model_dump())
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+
+
+@app.put("/api/staff/{sid}")
+async def staff_update(sid: int, body: StaffIn):
+    if not voicecenter.staff_member(sid):
+        raise HTTPException(404, "Persona no encontrada")
+    try:
+        return voicecenter.save_staff(body.model_dump(), sid)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+
+
+@app.delete("/api/staff/{sid}")
+async def staff_delete(sid: int):
+    if not voicecenter.staff_member(sid):
+        raise HTTPException(404, "Persona no encontrada")
+    voicecenter.delete_staff(sid)
+    return {"ok": True}
+
+
 @app.get("/api/pbx/hangup", response_class=PlainTextResponse)
 async def pbx_hangup(uuid: str, cause: str = ""):
     phone.end_by_uuid(uuid, f"Colgada (causa {cause})")
@@ -1058,7 +1226,7 @@ async def pbx_status(force: bool = False):
             "alerts": db.query("SELECT * FROM events WHERE (type LIKE 'pbx.%' OR type LIKE 'call.%') AND outcome IN ('error','warning') ORDER BY id DESC LIMIT 10")}
 
 
-@app.post("/api/pbx/{action}")
+@app.post("/api/pbx/control/{action}")
 async def pbx_action(action: str):
     try:
         if action == "start":
@@ -1185,7 +1353,8 @@ async def recording_delete(name: str):
 FILL_FIELDS = {
     "task": ["title", "description", "criteria", "expected"],
     "project": ["name", "objective", "milestones"],
-    "agent": ["name", "position", "role", "instructions", "personality", "style"],
+    "agent": ["name", "position", "role", "instructions", "personality", "style", "call_prompt"],
+    "staff": ["name", "role"],
     "memory": ["content"],
     "document": ["title", "text"],
 }
@@ -1239,8 +1408,401 @@ async def ws(websocket: WebSocket):
 # ---------------- Interfaz ----------------
 @app.get("/")
 async def index():
-    return FileResponse(str(FRONTEND / "index.html"))
+    """La interfaz se sirve con la versión de cada archivo en la URL: tras una actualización la ventana carga
+    siempre el código nuevo (antes podía quedarse con el JavaScript antiguo en caché y los botones nuevos no hacían nada)."""
+    import re as _re
+    html = (FRONTEND / "index.html").read_text(encoding="utf-8")
+
+    def _v(m):
+        f = FRONTEND / m.group(1)
+        stamp = int(f.stat().st_mtime) if f.exists() else 0
+        return f'/static/{m.group(1)}?v={config.VERSION}-{stamp}'
+    html = _re.sub(r'/static/([\w./-]+\.(?:js|css))', _v, html)
+    return HTMLResponse(html, headers={"Cache-Control": "no-store"})
+
+
+@app.middleware("http")
+async def _no_stale_assets(request, call_next):
+    resp = await call_next(request)
+    if request.url.path.startswith("/static/"):
+        resp.headers["Cache-Control"] = "no-cache"
+    return resp
 
 
 if FRONTEND.exists():
     app.mount("/static", StaticFiles(directory=str(FRONTEND)), name="static")
+
+# ---------- CRM de la centralita: llamantes, pedidos, bitácora y Excel ----------
+@app.get("/api/crm/contacts")
+async def crm_contacts():
+    return crm.contacts()
+
+
+@app.get("/api/crm/bitacora")
+async def crm_bitacora(day: str = ""):
+    return crm.bitacora(day)
+
+
+@app.get("/api/crm/leads")
+async def crm_leads():
+    crm._init()
+    return db.query("SELECT l.*, k.name, k.phone, k.business, k.whatsapp FROM leads l LEFT JOIN contacts k ON k.id=l.contact_id ORDER BY l.ts DESC LIMIT 500")
+
+
+class LeadIn(BaseModel):
+    status: str
+
+
+@app.put("/api/crm/leads/{lid}")
+async def crm_lead_update(lid: int, body: LeadIn):
+    db.execute("UPDATE leads SET status=? WHERE id=?", (body.status[:20], lid))
+    return {"ok": True}
+
+
+@app.get("/api/crm/excel")
+async def crm_excel():
+    p = crm.export_excel()
+    return FileResponse(str(p), filename=p.name, media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+
+
+@app.post("/api/crm/excel/open")
+async def crm_excel_open():
+    p = crm.export_excel()
+    subprocess.Popen(["open", str(p)])
+    return {"ok": True, "path": str(p)}
+
+
+
+# ---------------------------------------------------------------- MAX PROFESSIONAL (identidad CAREER, vault aislado)
+class CareerStart(BaseModel):
+    position: str = ""
+    context: str = ""
+    explicit: Optional[str] = None
+
+
+class CareerFact(BaseModel):
+    status: Optional[str] = None
+    text: Optional[str] = None
+    profile: Optional[str] = None
+    category: Optional[str] = None
+
+
+def _career(fn, *a, **k):
+    try:
+        return fn(*a, **k)
+    except career.FirewallError as e:
+        raise HTTPException(403, str(e))
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+
+
+@app.post("/api/career/session")
+async def career_session(b: CareerStart):
+    return _career(career.start_session, b.position, b.context, b.explicit)
+
+
+@app.post("/api/career/session/{sid}/switch/{mode}")
+async def career_switch(sid: str, mode: str):
+    return _career(career.switch, sid, mode)
+
+
+@app.delete("/api/career/session/{sid}")
+async def career_end(sid: str):
+    career.end_session(sid)
+    return {"ok": True}
+
+
+@app.get("/api/career/session/{sid}/facts")
+async def career_facts(sid: str, profile: str = ""):
+    return _career(career.list_facts, sid, profile or None)
+
+
+@app.get("/api/career/session/{sid}/retrieve")
+async def career_retrieve(sid: str, q: str):
+    return _career(career.retrieve, sid, q)
+
+
+@app.get("/api/career/session/{sid}/gaps")
+async def career_gaps(sid: str):
+    return {"gaps": _career(career.gaps, sid), "conflicts": _career(career.conflicts, sid)}
+
+
+@app.put("/api/career/session/{sid}/facts/{fid}")
+async def career_fact_update(sid: str, fid: int, b: CareerFact):
+    _career(career.set_status, sid, fid, b.status or "CONFIRMED", b.text)
+    return {"ok": True}
+
+
+@app.post("/api/career/session/{sid}/facts")
+async def career_fact_add(sid: str, b: CareerFact):
+    return {"id": _career(career.add_fact, sid, b.profile or "SHARED", b.category or "otros", b.text or "")}
+
+
+# ---- Max Professional: resolución de discrepancias + simulador de entrevistas
+from . import interview  # noqa: E402
+
+
+class ResolveIn(BaseModel):
+    resolution: str
+    explanation: str = ""
+
+
+class IvStart(BaseModel):
+    kind: str
+    role: str = ""
+    company: str = ""
+    jd: str = ""
+    lang: str = "es"
+    difficulty: str = "professional"
+    feedback: str = "per_answer"
+    minutes: int = 15
+
+
+class IvAnswer(BaseModel):
+    text: str = ""
+
+
+@app.put("/api/career/session/{sid}/conflicts/{tema}")
+async def career_resolve(sid: str, tema: str, b: ResolveIn):
+    _career(career.resolve, sid, tema, b.resolution, b.explanation)
+    return {"ok": True}
+
+
+@app.post("/api/career/session/{sid}/interviews")
+async def iv_start(sid: str, b: IvStart):
+    return _career(interview.start, sid, b.kind, b.role, b.company, b.jd, b.lang, b.difficulty, b.feedback, b.minutes)
+
+
+@app.get("/api/career/session/{sid}/interviews")
+async def iv_history(sid: str):
+    return _career(interview.history, sid)
+
+
+@app.post("/api/career/session/{sid}/interviews/{iid}/question")
+async def iv_question(sid: str, iid: int):
+    try:
+        return await interview.next_question(sid, iid)
+    except career.FirewallError as e:
+        raise HTTPException(403, str(e))
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+
+
+@app.post("/api/career/session/{sid}/interviews/{iid}/answer")
+async def iv_answer(sid: str, iid: int, b: IvAnswer):
+    try:
+        return await interview.answer(sid, iid, b.text)
+    except career.FirewallError as e:
+        raise HTTPException(403, str(e))
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+
+
+@app.post("/api/career/session/{sid}/interviews/{iid}/finish")
+async def iv_finish(sid: str, iid: int):
+    return _career(interview.finish, sid, iid)
+
+
+@app.delete("/api/career/session/{sid}/interviews/{iid}")
+async def iv_delete(sid: str, iid: int):
+    _career(interview.delete, sid, iid)
+    return {"ok": True}
+
+
+# ---- Max Professional: Opportunity Radar (importación manual; sin conectores en vivo)
+from . import radar  # noqa: E402
+
+
+class JobIn(BaseModel):
+    raw: str
+    title: str = ""
+    employer: str = ""
+    country: str = ""
+    city: str = ""
+    url: str = ""
+
+
+class StatusIn(BaseModel):
+    status: str
+    note: str = ""
+
+
+@app.post("/api/career/session/{sid}/radar/import")
+async def radar_import(sid: str, b: JobIn):
+    return _career(radar.import_job, sid, b.raw, title=b.title, employer=b.employer, country=b.country, city=b.city, url=b.url)
+
+
+@app.get("/api/career/session/{sid}/radar")
+async def radar_list(sid: str):
+    return {"items": _career(radar.list_opps, sid), "kpis": _career(radar.kpis, sid)}
+
+
+@app.get("/api/career/session/{sid}/radar/{oid}")
+async def radar_analyze(sid: str, oid: int, profile: str = ""):
+    return _career(radar.analyze, sid, oid, profile or None)
+
+
+@app.put("/api/career/session/{sid}/radar/{oid}/status")
+async def radar_status(sid: str, oid: int, b: StatusIn):
+    _career(radar.set_status, sid, oid, b.status, b.note)
+    return {"ok": True, "timeline": _career(radar.timeline, sid, oid)}
+
+
+# ---------------------------------------------------------------- Business Office (Crew Command)
+from . import biz  # noqa: E402
+
+
+class CmdIn(BaseModel):
+    text: str
+
+
+class BizIn(BaseModel):
+    name: str
+    btype: str = "Other"
+    location: str = ""
+    website: str = ""
+    notes: str = ""
+
+
+class OppIn(BaseModel):
+    business_id: int
+    kind: str
+    position: str = ""
+    workers: int = 0
+    urgency: str = ""
+    objective: str = ""
+    next_step: str = ""
+
+
+def _biz(fn, *a, **k):
+    try:
+        return fn(*a, **k)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+
+
+@app.post("/api/biz/command")
+async def biz_command(b: CmdIn):
+    return _biz(biz.submit, b.text)
+
+
+@app.get("/api/biz/tasks")
+async def biz_tasks():
+    return {"items": biz.tasks()}
+
+
+@app.post("/api/biz/tasks/{tid}/cancel")
+async def biz_cancel(tid: int):
+    return _biz(biz.cancel, tid)
+
+
+@app.get("/api/biz/approvals")
+async def biz_approvals():
+    return {"items": biz.approvals()}
+
+
+@app.post("/api/biz/approvals/{aid}/{decision}")
+async def biz_decide(aid: int, decision: str):
+    if decision not in ("approve", "reject"):
+        raise HTTPException(400, "decisión inválida")
+    return _biz(biz.decide, aid, decision == "approve")
+
+
+@app.get("/api/biz/kpis")
+async def biz_kpis():
+    return biz.kpis()
+
+
+@app.post("/api/biz/businesses")
+async def biz_add_business(b: BizIn):
+    return _biz(biz.add_business, b.name, b.btype, b.location, b.website, "manual", b.notes)
+
+
+@app.post("/api/biz/opportunities")
+async def biz_add_opp(b: OppIn):
+    return _biz(biz.add_opportunity, b.business_id, b.kind, b.position, b.workers, b.urgency, b.objective, b.next_step)
+
+
+@app.get("/api/biz/opportunities")
+async def biz_opps(kind: str = ""):
+    return {"items": biz.list_opps(kind)}
+
+
+@app.put("/api/biz/opportunities/{oid}/status")
+async def biz_opp_status(oid: int, b: StatusIn):
+    _biz(biz.move, oid, b.status, b.note)
+    return {"ok": True, "timeline": biz.timeline(oid)}
+
+
+# ---------------------------------------------------------------- Liberar espacio / disco externo
+from . import housekeeping  # noqa: E402
+
+
+class CleanIn(BaseModel):
+    categories: List[str]
+    days: int = 30
+
+
+class MigrateIn(BaseModel):
+    volume: str
+
+
+@app.get("/api/housekeeping")
+async def hk_scan(days: int = 30):
+    return housekeeping.scan(days)
+
+
+@app.post("/api/housekeeping/clean")
+async def hk_clean(b: CleanIn):
+    try:
+        return housekeeping.clean(b.categories, b.days)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+
+
+@app.post("/api/housekeeping/migrate")
+async def hk_migrate(b: MigrateIn):
+    try:
+        return housekeeping.migrate(b.volume)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+
+
+@app.get("/api/housekeeping/migrate")
+async def hk_job():
+    return housekeeping.JOB
+
+
+@app.post("/api/housekeeping/internal")
+async def hk_internal():
+    return housekeeping.back_to_internal()
+
+
+# ---------------------------------------------------------------- Marca / White Label (por instalación)
+from . import brand  # noqa: E402
+
+
+@app.get("/api/brand")
+async def brand_get():
+    return {**brand.public(), "warnings": brand.readiness()}
+
+
+@app.put("/api/brand")
+async def brand_put(request: Request):
+    try:
+        return {**brand.save(await request.json()), "warnings": brand.readiness()}
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+
+
+@app.post("/api/brand/logo")
+async def brand_logo(file: UploadFile = File(...)):
+    try:
+        return {"ext": brand.set_logo(await file.read(1_000_001))}
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+
+
+@app.get("/api/brand/logo")
+async def brand_logo_get():
+    return FileResponse(str(brand.logo_path()))

@@ -5,3 +5,13 @@ __pycache__/
 data/
 .pytest_cache/
 .DS_Store
+
+*.antes_*
+*.antes
+scripts/*.antes_*
+*.db
+*.db-shm
+*.db-wal
+*.pid
+*.wav
+*.mp3

@@ -5,34 +5,41 @@ const PBX_ST = { CONNECTED: ["ok", "CONECTADA"], DISCONNECTED: ["bad", "DESCONEC
 const CALL_ST = { ACTIVE: "En curso", ENDED: "Finalizada", INTERRUPTED: "Interrumpida", QUEUED: "En cola" };
 const CB_ST = { REQUESTED: "Solicitada", ASSIGNED: "Asignada", IN_PROGRESS: "En curso", COMPLETED: "Completada", FAILED: "Fallida" };
 const OUT = { RESOLVED: "Atendida", TRANSFERRED: "Transferida", MESSAGE: "Mensaje / devolución", ABANDONED: "Colgada sin atender", FAILED: "Error técnico", HUMAN: "Pasada a una persona" };
-const CC_TABS = [["ajustes", "Ajustes"], ["devoluciones", "Devoluciones"], ["extensiones", "Extensiones"], ["llamadas", "Llamadas"], ["panel", "Panel en vivo"], ["pruebas", "Pruebas"], ["softphones", "Softphones"]];
-let ccTab = "panel", ccPoll = null;
+const CC_TABS = [["agentesvoz", "Agentes de voz"], ["ajustes", "Ajustes"], ["bitacora", "Bitácora"], ["conversacion", "Conversación"], ["devoluciones", "Devoluciones"], ["equipo", "Equipo humano"], ["extensiones", "Extensiones"], ["llamadas", "Llamadas"], ["clientes", "Llamantes y pedidos"], ["panel", "Panel en vivo"], ["pruebas", "Pruebas"], ["softphones", "Softphones"]];
+const AG_ST = { IDLE: "Disponible", THINKING: "Pensando", CONSULTING: "Consultando", ON_CALL: "En llamada", TRANSFERRING: "Transfiriendo", WORKING: "Trabajando", WAITING: "Esperando", OFFLINE: "Desconectado", ERROR: "Error", REVIEWING: "Revisando", COMMUNICATING: "Comunicando" };
+let ccTab = "conversacion", ccPoll = null;
 
 VIEWS.centralita = { title: "Centralita", crumb: "Centralita real con Asterisk y agentes de voz IA",
   async render(arg) {
     if (arg && /^\d+$/.test(arg)) ccTab = "extensiones";
     clearInterval(ccPoll);
-    const body = await ({ panel: ccPanel, extensiones: ccExt, llamadas: ccCalls, devoluciones: ccCallbacks, softphones: ccSoft, pruebas: ccTests, ajustes: ccSettings }[ccTab])(arg);
+    const body = await ({ panel: ccPanel, extensiones: ccExt, llamadas: ccCalls, devoluciones: ccCallbacks, bitacora: ccBitacora, conversacion: ccConversacion, clientes: ccClientes, softphones: ccSoft, pruebas: ccTests, ajustes: ccSettings, agentesvoz: ccVoiceAgents, equipo: ccStaff }[ccTab])(arg);
     return `<div class="tabs">${CC_TABS.map(([k, l]) => `<button class="${k === ccTab ? "on" : ""}" data-cctab="${k}">${l}</button>`).join("")}</div><div id="cc">${body}</div>`;
   },
   after(el, arg) {
     $$("[data-cctab]", el).forEach(b => b.onclick = () => { ccTab = b.dataset.cctab; render(); });
     if (ccTab === "panel") ccPoll = setInterval(() => { if (S.view === "centralita" && ccTab === "panel" && !$("#modal")) refreshPanel(); else clearInterval(ccPoll); }, 4000);
-    if (ccTab === "extensiones" && activeCall) callPanel(activeCall);
+    if ((ccTab === "extensiones" || ccTab === "conversacion") && activeCall) callPanel(activeCall);
     const f = $("#ccf", el); if (f) f.onsubmit = (e) => { e.preventDefault(); S.ccQ = Object.fromEntries(new FormData(f)); render(); };
     const sf = $("#ccset", el); if (sf) sf.onsubmit = saveCcSettings;
+    const mn = $("#micnow", el); if (mn) GET("/api/voice/mics").then(r => { const d = r.devices.find(x => x.name === r.selected) || r.devices.find(x => x.default) || r.devices[0];
+      mn.textContent = d ? d.name + (r.selected ? "" : " (predeterminado)") : "ninguno conectado"; }).catch(() => { mn.textContent = "no disponible"; });
   },
   onEvent(e) {
+    if (e.type === "call.handsfree" && e.data && e.data.call_id === activeCall) hfShow(e.data);
     if (e.type === "call.utterance" && e.data.call_id === activeCall) appendUtt(e.data);
-    else if (e.type === "call.transferred" && activeCall && ccTab === "extensiones") callPanel(activeCall);
+    else if (e.type === "call.transferred" && activeCall && (ccTab === "extensiones" || ccTab === "conversacion")) callPanel(activeCall);
     else if ((e.type.startsWith("pbx.") || e.type.startsWith("call.started") || e.type.startsWith("call.ended")) && ccTab !== "panel") liveRefresh();
     if (e.type === "pbx.test" && ccTab === "pruebas") liveRefresh();
+    if ((e.type === "agent.status" || e.type.startsWith("call.")) && (ccTab === "agentesvoz" || ccTab === "equipo") && !$("#modal")) liveRefresh();
     if (["pbx.started", "pbx.stopped", "pbx.restarted", "pbx.error", "pbx.building", "pbx.starting"].includes(e.type)) { toast(describeEvent(e) + (e.details ? "" : ""), e.outcome === "error" ? "bad" : ""); if (ccTab === "panel") refreshPanel(); }
   } };
 
 // ---------- Panel en vivo ----------
 async function ccPanel() {
-  return `<div id="ccpanel">${await panelHtml()}</div>`;
+  const hero = `<div class="hero"><img class="hero-goat" src="/static/assets/goat_desk.png" alt="Island Crew"><div><h2>Centralita Island Crew</h2>
+    <p class="muted">Tu equipo de cabras IA atiende, clasifica y apunta cada llamada. Todo queda en la Bitácora y en el Excel.</p></div></div>`;
+  return `${hero}<div id="ccpanel">${await panelHtml()}</div>`;
 }
 async function refreshPanel() { const b = $("#ccpanel"); if (b) b.innerHTML = await panelHtml(); }
 async function panelHtml() {
@@ -46,11 +53,11 @@ async function panelHtml() {
   const onCall = Object.values(S.agents).filter(a => a.status === "ON_CALL").length;
   const avail = Object.values(S.agents).filter(a => a.active && !a.paused && a.status !== "ON_CALL" && a.status !== "OFFLINE").length;
   const ctl = menu("Centralita", [
-    { icon: "▶", label: "Arrancar centralita", fn: (b) => act(b, () => POST("/api/pbx/start"), "Centralita arrancada").then(refreshPanel) },
-    { icon: "↻", label: "Recargar configuración", fn: (b) => act(b, () => POST("/api/pbx/reload"), "Configuración recargada").then(refreshPanel) },
-    { icon: "⟲", label: "Reiniciar Asterisk", fn: (b) => act(b, () => POST("/api/pbx/restart"), "Asterisk reiniciado").then(refreshPanel) },
+    { icon: "▶", label: "Arrancar centralita", fn: (b) => act(b, () => POST("/api/pbx/control/start"), "Centralita arrancada").then(refreshPanel) },
+    { icon: "↻", label: "Recargar configuración", fn: (b) => act(b, () => POST("/api/pbx/control/reload"), "Configuración recargada").then(refreshPanel) },
+    { icon: "⟲", label: "Reiniciar Asterisk", fn: (b) => act(b, () => POST("/api/pbx/control/restart"), "Asterisk reiniciado").then(refreshPanel) },
     { sep: true },
-    { icon: "■", label: "Parar centralita", danger: true, fn: async (b) => { if (await confirmBox("Se cortarán las llamadas en curso y la centralita quedará DESCONECTADA. ¿Parar?")) act(b, () => POST("/api/pbx/stop"), "Centralita parada").then(refreshPanel); } }]);
+    { icon: "■", label: "Parar centralita", danger: true, fn: async (b) => { if (await confirmBox("Se cortarán las llamadas en curso y la centralita quedará DESCONECTADA. ¿Parar?")) act(b, () => POST("/api/pbx/control/stop"), "Centralita parada").then(refreshPanel); } }]);
   return `${s.state === "NOT_INSTALLED" ? `<div class="err" style="margin-bottom:14px">La centralita no está instalada en este Mac. Ejecuta en Terminal: <span class="mono">bash scripts/install_telephony.sh</span></div>` : ""}
   ${s.state === "CONNECTED" && s.error ? `<div class="err" style="margin-bottom:14px">${esc(s.error)}</div>` : ""}
   ${s.state === "DISCONNECTED" ? `<div class="err" style="margin-bottom:14px">DESCONECTADA: ${esc(s.error || "Asterisk no responde")}. Menú <b>Centralita</b> → <b>Arrancar centralita</b>.</div>` : ""}
@@ -83,7 +90,8 @@ async function ccExt(ext) {
     <div class="card" id="callpanel"><h3>Llamada desde la app</h3><div class="empty"><span class="ring">📞</span><br>Elige una extensión.</div></div></div>`;
 }
 // startCall / callPanel / appendUtt vienen de views2.js y siguen sirviendo para las llamadas desde la app
-startCall = async function (ext, mode, btn) { const c = await act(btn, () => POST("/api/phone/calls", { extension: ext, mode }), "Llamada conectada"); activeCall = c.id; ccTab = "extensiones"; await render(); };
+startCall = async function (ext, mode, btn) { const c = await act(btn, () => POST("/api/phone/calls", { extension: ext, mode }), "Llamada conectada"); activeCall = c.id; ccTab = (ccTab === "extensiones" ? "extensiones" : "conversacion"); await render();
+  const p = $("#callpanel"); if (p) setTimeout(() => p.scrollIntoView({ behavior: "smooth", block: "start" }), 250); };
 
 // ---------- Llamadas (historial y ficha) ----------
 async function ccCalls() {
@@ -136,6 +144,55 @@ async function ccCallbacks() {
 }
 document.addEventListener("change", (e) => { const s = e.target.closest("[data-cb]"); if (s) act(null, () => PUT(`/api/callbacks/${s.dataset.cb}`, { status: s.value }), "Devolución actualizada"); });
 
+
+
+// ---------- Conversación: consola de llamada (cabra · chat · estado de la oficina) ----------
+async function ccConversacion() {
+  const [exts, st, vs] = await Promise.all([GET("/api/phone/extensions"), GET("/api/pbx/status"), GET("/api/voice/status")]);
+  const voiceReady = vs.stt && vs.mic, stats = st.stats_24h || {};
+  const queued = st.office_calls.filter(c => c.status === "QUEUED").length;
+  const stop = S.boot && S.boot.emergency_stop;
+  const start = `<div class="cv-start"><h3>Nueva llamada</h3><p class="muted small">Elige con quién hablar. Puedes usar el micrófono del Mac (o del iPhone) o escribir.</p>
+    <div class="cv-exts">${exts.map(x => `<div class="cv-ext"><div class="row">${avatar(S.agents[x.agent_id] || { id: x.extension, name: x.name, department: x.department })}<b>${esc(x.name)}</b><span class="right dot ${x.active_calls.length ? "work" : x.available ? "ok" : "bad"}"></span></div>
+      <div class="small dim" style="margin:3px 0 8px">Ext. ${esc(x.extension)} · ${esc(x.agent_name || "—")}</div>
+      ${menu("📞 Llamar", [{ icon: "🎙️", label: voiceReady ? "Hablar con el micrófono" : "Micrófono (instala la voz)", fn: (b) => startCall(x.extension, "VOICE", b) }, { icon: "⌨️", label: "Escribir", fn: (b) => startCall(x.extension, "TEXT", b) }], "left")}</div>`).join("")}</div></div>`;
+  const side = `<aside class="cv-side">
+    <div class="card"><h3>Estado de la oficina</h3><div class="row"><span class="dot ${stop ? "bad" : st.state === "CONNECTED" ? "ok" : "warn"}"></span><b style="font-size:20px">${stop ? "Detenida" : st.state === "CONNECTED" ? "Operativa" : "Centralita parada"}</b></div>
+      <div class="small muted" style="margin-top:6px">${queued} llamadas en cola · ${st.office_calls.filter(c => c.status === "ACTIVE").length} en curso</div></div>
+    <div class="card"><h3>Departamentos</h3>${exts.map(x => `<div class="row small" style="margin-bottom:7px"><span>${x.emoji}</span><span>${esc(x.name)}</span><span class="right dot ${x.active_calls.length ? "work" : x.available ? "ok" : "bad"}"></span><span class="dim">${x.active_calls.length ? x.active_calls.length + " en llamada" : x.available ? "En línea" : "No disponible"}</span></div>`).join("")}</div>
+    <div class="card"><h3>Resumen de 24 h</h3><div class="small"><div class="row" style="margin-bottom:5px">Llamadas atendidas <b class="right">${stats.total || 0}</b></div><div class="row" style="margin-bottom:5px">Perdidas <b class="right">${stats.missed || 0}</b></div><div class="row">Transferidas <b class="right">${stats.transferred || 0}</b></div></div></div></aside>`;
+  return `<div class="cv"><div class="cv-hero"><img src="/static/assets/goat_thumbs.png" alt="Island Crew"><div class="cv-name" id="cv-name"></div></div>
+    <div class="cv-main"><div class="card" id="callpanel">${activeCall ? '<div class="empty">Cargando la llamada…</div>' : start}</div></div>${side}</div>`;
+}
+setInterval(() => { document.querySelectorAll("[data-t0]").forEach(el => { const s = Math.max(0, Math.floor(Date.now() / 1000 - Number(el.dataset.t0)));
+  el.textContent = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(n => String(n).padStart(2, "0")).join(":"); }); }, 1000);
+
+// ---------- Bitácora diaria, llamantes y pedidos (CRM + Excel) ----------
+const LEAD_ST = { PENDIENTE: "Pendiente", CONTACTADO: "Contactado", PROPUESTA: "Propuesta enviada", GANADO: "Ganado", PERDIDO: "Perdido" };
+let bitDay = new Date().toISOString().slice(0, 10);
+function crmButtons() {
+  return `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><button class="btn" onclick="act(null,()=>POST('/api/crm/excel/open',{}),'Excel abierto')">Abrir Excel</button>
+    <a class="btn" href="/api/crm/excel?t=${encodeURIComponent(S.token)}">Descargar Excel</a><span class="small dim" style="align-self:center">El Excel se actualiza solo al terminar cada llamada.</span></div>`;
+}
+async function ccBitacora() {
+  const rows = await GET("/api/crm/bitacora?day=" + encodeURIComponent(bitDay));
+  return `${crmButtons()}<div class="card" style="padding:8px 10px;margin-bottom:10px"><label class="small">Día <input type="date" id="bitday" value="${bitDay}"></label> <span class="small dim">${rows.length} llamadas</span></div>
+    <div class="card" style="padding:6px 8px">${rows.length ? `<table><tr><th>Hora</th><th>Número / cliente</th><th>Agente</th><th>Resultado</th><th>Qué quiere</th><th>Siguiente paso</th><th>Duración</th></tr>${rows.map(r => `<tr><td class="small">${esc((r.when || "").slice(11))}</td>
+    <td class="small"><b>${esc(r.cname || r.caller_name || "—")}</b>${r.business ? " · " + esc(r.business) : ""}<br>${esc(r.caller_number || "app")}${r.whatsapp ? " · WA " + esc(r.whatsapp) : ""}${r.calls > 1 ? " · " + r.calls + " llamadas" : ""}</td>
+    <td class="small">${esc(r.agent_id || "")} (ext ${esc(r.extension)})</td><td class="small">${esc(OUT[r.outcome] || r.outcome || "")}${r.hot ? " 🔥" : ""}</td>
+    <td class="small">${esc(r.request || r.summary || "")}${r.service ? "<br><i>" + esc(r.service) + "</i>" : ""}</td><td class="small">${esc(r.next_step || "")}</td><td class="small">${r.dur_s}s</td></tr>`).join("")}</table>` : '<div class="empty">No hay llamadas ese día. Cada llamada queda aquí con su resumen.</div>'}</div>`;
+}
+document.addEventListener("change", (e) => { if (e.target && e.target.id === "bitday") { bitDay = e.target.value || bitDay; render(); } });
+async function ccClientes() {
+  const [leads, cts] = await Promise.all([GET("/api/crm/leads"), GET("/api/crm/contacts")]);
+  return `${crmButtons()}${acc("crm-leads", `Pedidos (${leads.length})`, leads.length ? `<table><tr><th>Fecha</th><th>Cliente</th><th>WhatsApp</th><th>Servicio</th><th>Qué pide</th><th>Estado</th></tr>${leads.map(l => `<tr><td class="small">${fmtT(l.ts)}</td>
+    <td class="small"><b>${esc(l.name || "—")}</b>${l.business ? " · " + esc(l.business) : ""}<br>${esc(l.phone || "")}</td><td class="small">${esc(l.whatsapp || "")}</td><td class="small">${esc(l.service || "")}${l.hot ? " 🔥" : ""}</td>
+    <td class="small">${esc(l.request || "")}<br><i>${esc(l.next_step || "")}</i></td><td><select data-lead="${l.id}">${Object.entries(LEAD_ST).map(([k, v]) => `<option value="${k}" ${k === l.status ? "selected" : ""}>${v}</option>`).join("")}</select></td></tr>`).join("")}</table>` : '<div class="empty">Aún no hay pedidos.</div>')}
+    ${acc("crm-cts", `Llamantes (${cts.length})`, cts.length ? `<table><tr><th>Teléfono</th><th>Nombre</th><th>Negocio</th><th>WhatsApp</th><th>Llamadas</th><th>Última</th><th>Estado</th></tr>${cts.map(k => `<tr><td class="small">${esc(k.phone)}</td><td class="small">${esc(k.name || "—")}</td>
+    <td class="small">${esc(k.business || "")}</td><td class="small">${esc(k.whatsapp || "")}</td><td class="small">${k.calls}</td><td class="small">${ago(k.last_call)}</td><td class="small">${esc(k.status)}</td></tr>`).join("")}</table>` : '<div class="empty">Aún no hay llamantes registrados.</div>')}`;
+}
+document.addEventListener("change", (e) => { const s = e.target.closest("[data-lead]"); if (s) act(null, () => PUT(`/api/crm/leads/${s.dataset.lead}`, { status: s.value }), "Pedido actualizado"); });
+
 // ---------- Softphones ----------
 async function ccSoft() {
   const d = await GET("/api/pbx/accounts"); const st = await GET("/api/pbx/status");
@@ -147,9 +204,9 @@ async function ccSoft() {
       <td>${reg[a.username] && reg[a.username].registered ? '<span class="tag st-COMPLETED">Registrado</span>' : '<span class="tag">Sin registrar</span>'}</td>
       <td>${menu("⋯", [{ icon: "✏️", label: "Editar", fn: () => accountForm(a) }, { icon: "🔑", label: "Nueva contraseña", fn: (b) => act(b, () => POST(`/api/pbx/accounts/${a.username}/password`), "Contraseña cambiada").then(render) },
         { icon: "🗑", label: "Borrar", danger: true, fn: async (b) => { const w = await confirmBox(`Se borrará la cuenta ${a.username}.`, "BORRAR"); if (w) act(b, () => DEL(`/api/pbx/accounts/${a.username}?confirm=${w}`), "Cuenta borrada").then(render); } }])}</td></tr>`).join("")}</table></div>
-    <div class="card"><h3>Configurar Linphone (gratis)</h3><ol class="small" style="padding-left:18px">
-      <li>Descarga <b>Linphone</b> para Mac desde linphone.org (gratuito).</li><li>Usar cuenta SIP → <b>Usuario</b>: ${esc(d.accounts[0] ? d.accounts[0].username : "1001")} · <b>Contraseña</b>: la de la tabla · <b>Dominio</b>: <span class="mono">${esc(d.server || "(arranca la centralita)")}</span> · <b>Transporte</b>: UDP.</li>
-      <li>Cuando ponga «Conectado», marca <b>100</b> y habla con Lucía.</li><li>Para probar entre dos teléfonos, configura la 1002 en un segundo softphone (p. ej. Zoiper gratuito) y llama de una a otra.</li></ol>
+    <div class="card"><h3>Configurar un softphone (gratis)</h3><ol class="small" style="padding-left:18px">
+      <li>Instala <b>Telephone</b> (App Store, gratis) o Linphone. El Mac mini no tiene micrófono: conecta unos AirPods o un micro y elígelo en los ajustes de audio del softphone.</li><li>Cuenta → <b>Usuario</b>: ${esc(d.accounts[0] ? d.accounts[0].username : "1001")} · <b>Contraseña</b>: la de la tabla · <b>Dominio</b>: <span class="mono">${esc(d.server || "(arranca la centralita)")}</span> · <b>Transporte</b>: UDP.</li>
+      <li>Cuando ponga «Disponible», marca <b>100</b> y habla con Maya.</li><li>Para probar entre dos teléfonos, configura la 1002 en un segundo softphone (p. ej. Zoiper gratuito) y llama de una a otra.</li></ol>
       <p class="small dim">Servidor: ${esc(d.server || "—")}:${d.port} · Solo accesible desde este Mac (red interna de la VM). Teléfonos de la red Wi-Fi: ver docs/TELEFONIA.md.</p></div></div>`;
 }
 function accountForm(a) {
@@ -185,7 +242,9 @@ async function ccSettings() {
     <div class="card"><h3>Grabación y privacidad</h3>${chk("recording_enabled", "Grabar las llamadas (desactivado por defecto)")}${chk("recording_disclosure", "Avisar al llamante de que se graba")}${num("recording_retention_days", "Conservar grabaciones (días)")}${num("transcript_retention_days", "Conservar transcripciones (días, 0 = no guardar archivo)")}
       <p class="small dim">Antes de grabar o transcribir llamadas de clientes, revisa la normativa aplicable (en España, RGPD y LOPDGDD: informar y tener base legal). Los accesos y borrados de grabaciones quedan auditados.</p></div>
     <div class="card"><h3>Atención humana</h3><div class="field"><label>Horario de las colas de personas</label><input name="human_hours" value="${esc(s.human_hours)}"><div class="small dim">Formato «1-5 09:00-18:00» (días 1=lunes … 7=domingo). Fuera de horario atiende la IA.</div></div>
-      <p class="small dim">La IA siempre se presenta como asistente de inteligencia artificial. Pulsar 0 durante la llamada pasa con el propietario; si no contesta, buzón de voz → tarea y devolución.</p></div></div>
+      <p class="small dim">La IA siempre se presenta como asistente de inteligencia artificial. Pulsar 0 durante la llamada pasa con el propietario; si no contesta, buzón de voz → tarea y devolución.</p></div>
+    <div class="card"><h3>Micrófono de la oficina <span class="sp"></span>${menu("Micrófono", [{ icon: "🎚", label: "Elegir y probar micrófono", fn: () => micPicker() }])}</h3>
+      <p class="small">En uso: <b id="micnow">comprobando…</b></p><p class="small dim">Es el que se usa en las llamadas desde la app (botón «🎙️ Hablar»). Las llamadas por softphone usan el micrófono que elijas en el propio softphone.</p></div></div>
     <div class="row" style="margin-top:12px"><span class="right"></span><button class="btn primary">Guardar ajustes de llamadas</button></div></form>`;
 }
 async function saveCcSettings(e) {
@@ -193,4 +252,84 @@ async function saveCcSettings(e) {
   ["max_ai_calls", "call_max_minutes", "recording_retention_days", "transcript_retention_days", "human_hours"].forEach(k => values[k] = f[k].value.trim());
   ["recording_enabled", "recording_disclosure", "pbx_autostart"].forEach(k => values[k] = f[k].checked ? "1" : "0");
   await act(f.querySelector("button.primary"), () => PUT("/api/security/settings", { values }), "Ajustes guardados");
+}
+
+
+// ---------- Agentes de voz (registro de transferencias) ----------
+async function ccVoiceAgents() {
+  const r = await GET("/api/voicecenter/registry");
+  const voices = r.installed_voices || [];
+  const rows = r.ai.slice().sort((a, b) => a.extension.localeCompare(b.extension));
+  return `<div class="note" style="margin-bottom:14px">Cada agente atiende su extensión con su propio rol al teléfono, su voz y su velocidad, y puede transferir a otros agentes, consultarles sin transferir o pasar la llamada a una persona del <b>Equipo humano</b>. Solo llamadas entrantes: ningún agente puede llamar hacia fuera.
+    Voces en español instaladas en este Mac: <b>${voices.length ? voices.map(esc).join(", ") : "ninguna"}</b>${voices.length < 4 ? ` — con tan pocas voces, varios agentes comparten voz y se distinguen por la velocidad. Para que cada uno suene distinto descarga más voces gratis en <b>Ajustes del Sistema → Accesibilidad → Contenido leído → Voz del sistema → Gestionar voces → Español</b> (Jorge, Juan, Diego, Marisol, Francisca, Angélica…).` : ""}</div>
+  <div class="card" style="padding:6px 8px"><table><tr><th>Ext.</th><th>Agente</th><th>Departamento</th><th>Voz real</th><th>Estado</th><th>Transfiere a</th><th></th></tr>${rows.map(a => `<tr>
+    <td class="mono"><b style="color:var(--gold)">${esc(a.extension)}</b></td>
+    <td><b>${esc(a.agent_name)}</b><div class="small dim">${esc(a.position)}${a.agent_code ? " · " + esc(a.agent_code) : ""}</div></td>
+    <td class="small">${esc(a.department)}</td>
+    <td class="small">${a.voice_effective ? esc(a.voice_effective) : '<span class="dim">—</span>'}${a.voice_rate ? ` · ${a.voice_rate} p/min` : ""}<div class="dim">${esc(a.voice || "")}</div></td>
+    <td><span class="dot ${a.available ? (a.status === "ON_CALL" || a.status === "CONSULTING" || a.status === "THINKING" ? "work" : "ok") : "bad"}"></span> <span class="small">${a.available ? esc(AG_ST[a.status] || a.status) : "No disponible"}</span></td>
+    <td class="small">${a.transfer_targets.length ? a.transfer_targets.map(c => esc(S.deps[c] ? S.deps[c].name : c)).sort().join(", ") : '<span class="dim">Cualquiera</span>'}</td>
+    <td>${menu("⋯", [{ icon: "✏️", label: "Editar rol, voz y transferencias", fn: () => go("agentes/" + a.agent_id) },
+      { icon: "🔊", label: "Escuchar su voz", fn: (b) => act(b, () => POST("/api/voice/test", { text: `Hola, soy ${a.agent_name}, ${a.position.toLowerCase()} de Island Crew. ¿En qué puedo ayudarte?`, voice: a.voice_rate ? `${a.voice}@${a.voice_rate}` : a.voice }), "Reproduciendo en el Mac") }])}</td></tr>`).join("")}</table></div>`;
+}
+
+// ---------- Equipo humano (destinos reales de transferencia) ----------
+async function ccStaff() {
+  const [list, acc] = await Promise.all([GET("/api/staff"), GET("/api/pbx/accounts")]);
+  return `<div class="grid g3"><div class="card span2"><h3>Personas a las que la IA puede pasar llamadas <span class="sp"></span>${menu("Equipo", [{ icon: "➕", label: "Añadir persona", fn: () => staffForm(null, acc.accounts) }])}</h3>
+    ${list.length ? `<table><tr><th>Nombre</th><th>Puesto</th><th>Departamento</th><th>Teléfono</th><th>Disponibilidad real</th><th></th></tr>${list.map(h => `<tr>
+      <td><b>${esc(h.name)}</b></td><td class="small">${esc(h.role || "—")}</td><td class="small">${esc(h.department && S.deps[h.department] ? S.deps[h.department].name : "—")}</td>
+      <td class="mono small">${esc(h.extension || "—")}</td>
+      <td><span class="dot ${h.available ? "ok" : "bad"}"></span> <span class="small">${h.available ? "Disponible ahora" : esc(h.why || "No disponible")}</span></td>
+      <td>${menu("⋯", [{ icon: "✏️", label: "Editar", fn: () => staffForm(h, acc.accounts) },
+        { icon: h.enabled ? "⏸" : "▶", label: h.enabled ? "Desactivar" : "Activar", fn: (b) => act(b, () => PUT(`/api/staff/${h.id}`, { name: h.name, role: h.role || "", department: h.department, sip_username: h.extension, enabled: !h.enabled, hours: h.hours || "" }), "Guardado").then(render) },
+        { sep: true }, { icon: "🗑", label: "Quitar", danger: true, fn: async (b) => { if (await confirmBox(`${esc(h.name)} dejará de recibir llamadas transferidas por la IA.`)) act(b, () => DEL(`/api/staff/${h.id}`), "Quitado").then(render); } }])}</td></tr>`).join("")}</table>`
+      : '<div class="dim small">Nadie todavía.</div>'}</div>
+    <div class="card"><h3>Cómo funciona</h3><ol class="small" style="padding-left:18px">
+      <li>Cada persona necesita un softphone con su cuenta SIP (pestaña <b>Softphones</b>).</li>
+      <li>Cuando quien llama pide hablar con alguien, el agente comprueba de verdad si su teléfono está conectado y dentro de su horario.</li>
+      <li>Si está disponible, suena su teléfono con un resumen de la llamada. Si no contesta en 25 s, la llamada vuelve al agente IA, que ofrece una devolución.</li>
+      <li>Nunca se inventan personas ni números: solo se usan las de esta lista.</li></ol></div></div>`;
+}
+function staffForm(h, accounts) {
+  h = h || { name: "", role: "", department: "", extension: "", enabled: true, hours: "" };
+  const m = modal(`<form id="stf"><h2>${h.id ? "Editar " + esc(h.name) : "Añadir persona"}<span class="sp"></span><button type="button" class="btn sm gold" data-ai="staff:*">✨ Rellenar todo con IA</button></h2>
+    <div class="grid g2"><div class="field"><label>Nombre</label><input name="name" value="${esc(h.name)}" required>${aiField("staff", "name")}</div>
+    <div class="field"><label>Puesto</label><input name="role" value="${esc(h.role || "")}">${aiField("staff", "role")}</div></div>
+    <div class="grid g3"><div class="field"><label>Departamento</label><select name="department"><option value="">—</option>${Object.values(S.deps).sort((x, y) => x.name.localeCompare(y.name)).map(d => `<option value="${d.code}" ${d.code === h.department ? "selected" : ""}>${esc(d.name)}</option>`).join("")}</select></div>
+    <div class="field"><label>Su teléfono (cuenta SIP)</label><select name="sip_username"><option value="">—</option>${accounts.slice().sort((x, y) => x.username.localeCompare(y.username)).map(a => `<option value="${a.username}" ${a.username === h.extension ? "selected" : ""}>${esc(a.username)} · ${esc(a.label)}</option>`).join("")}</select></div>
+    <div class="field"><label>Horario (vacío = el general)</label><input name="hours" value="${esc(h.hours || "")}" placeholder="1-5 09:00-18:00"></div></div>
+    <label class="check" style="margin-bottom:14px"><input type="checkbox" name="enabled" ${h.enabled ? "checked" : ""}> Activa (la IA puede pasarle llamadas)</label>
+    <div class="row"><span class="right"></span><button type="button" class="btn" onclick="closeModal()">Cancelar</button><button class="btn primary">Guardar</button></div></form>`);
+  const f = $("#stf", m);
+  f.onsubmit = async (e) => { e.preventDefault();
+    const body = { name: f.name.value.trim(), role: f.role.value.trim(), department: f.department.value || null, sip_username: f.sip_username.value || null, hours: f.hours.value.trim(), enabled: f.enabled.checked };
+    await act(f.querySelector("button.primary"), () => h.id ? PUT(`/api/staff/${h.id}`, body) : POST("/api/staff", body), "Guardado"); closeModal(); render(); };
+}
+
+
+// ---------- Elegir y probar el micrófono (llamadas desde la app) ----------
+async function micPicker() {
+  const r = await GET("/api/voice/mics");
+  const devs = r.devices.slice().sort((a, b) => a.name.localeCompare(b.name));
+  const m = modal(`<h2>🎚 Micrófono de la oficina</h2>
+    ${devs.length ? `<div class="small dim" style="margin-bottom:10px">Micrófonos que macOS ofrece ahora mismo a la oficina. Si acabas de conectar unos AirPods o un micro, pulsa «Actualizar lista».</div>
+    <label class="check" style="margin-bottom:8px"><input type="radio" name="mic" value="" ${!r.selected ? "checked" : ""}> Predeterminado del sistema${devs.find(d => d.default) ? ` (${esc(devs.find(d => d.default).name)})` : " (no hay ninguno: elige uno de la lista)"}</label>
+    ${devs.map(d => `<label class="check" style="margin-bottom:8px"><input type="radio" name="mic" value="${esc(d.name)}" ${r.selected === d.name ? "checked" : ""}> ${esc(d.name)} <span class="small dim">· ${d.channels} canal${d.channels > 1 ? "es" : ""}</span></label>`).join("")}`
+      : `<div class="err">macOS no ofrece ningún micrófono a la oficina.<br>1) Conecta unos AirPods, auriculares con micro o un micro USB.<br>2) Elígelo en Ajustes del Sistema → Sonido → Entrada.<br>3) Permite el micrófono en Ajustes del Sistema → Privacidad y seguridad → Micrófono (Terminal / Python / Island Crew AI Office).<br>4) Pulsa «Actualizar lista».</div>`}
+    <div class="card" style="margin:12px 0;padding:12px"><div class="row"><b>Prueba real</b><span class="sp right"></span></div>
+      <div class="small dim">Pulsa «Probar» y habla 3 segundos. Verás el nivel que llega de verdad.</div>
+      <div style="height:12px;border-radius:6px;background:var(--line);margin-top:10px;overflow:hidden"><div id="miclvl" style="height:100%;width:0;background:var(--green,#2ecc71);transition:width .3s"></div></div>
+      <div class="small" id="micres" style="margin-top:6px"></div></div>
+    <div class="row"><button class="btn" id="micref">↻ Actualizar lista</button><span class="right"></span><button class="btn" id="mictest">🎙️ Probar (3 s)</button><button class="btn primary" id="micsave">Usar este micrófono</button></div>`);
+  const chosen = () => { const x = $("input[name=mic]:checked", m); return x ? x.value : ""; };
+  $("#micref", m).onclick = () => micPicker();
+  $("#micsave", m).onclick = async (e) => { await act(e.target, () => PUT("/api/voice/mic", { name: chosen() }), "Micrófono guardado"); closeModal(); if (S.view === "centralita") render(); };
+  $("#mictest", m).onclick = async (e) => {
+    await act(null, () => PUT("/api/voice/mic", { name: chosen() }));
+    e.target.textContent = "🔴 Habla ahora…"; $("#micres", m).textContent = "";
+    try { const t = await act(e.target, () => POST("/api/voice/mic-test"));
+      $("#miclvl", m).style.width = Math.min(100, Math.round(t.peak / 30)) + "%";
+      $("#micres", m).innerHTML = t.voice_detected ? `✅ <b>${esc(t.device)}</b> te oye bien (nivel ${t.peak}).` : t.silent ? `❌ <b>${esc(t.device)}</b> no recibe sonido (nivel ${t.peak}). Revisa el permiso de micrófono o elige otro.` : `⚠️ <b>${esc(t.device)}</b> te oye muy bajo (nivel ${t.peak}, hace falta 400). Acércate o elige otro.`;
+    } catch (er) { $("#micres", m).textContent = "❌ " + er.message; } finally { e.target.textContent = "🎙️ Probar (3 s)"; } };
 }

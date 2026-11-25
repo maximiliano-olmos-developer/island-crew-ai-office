@@ -67,9 +67,26 @@ def run_server() -> None:
     uvicorn.run(app, host=config.HOST, port=config.PORT, log_level="warning")
 
 
+def kill_stale() -> None:
+    """Si quedó un proceso anterior colgado (sin servidor), lo cierra para poder arrancar limpio."""
+    try:
+        old = int(PID.read_text().strip())
+    except (FileNotFoundError, ValueError):
+        return
+    if old == os.getpid():
+        return
+    try:
+        os.kill(old, signal.SIGKILL)
+        time.sleep(0.5)
+    except (ProcessLookupError, PermissionError):
+        pass
+
+
 def main() -> None:
     headless = "--sin-ventana" in sys.argv
     already = healthy()
+    if not already:
+        kill_stale()
     if not already:
         start_ollama()
         PID.write_text(str(os.getpid()))
@@ -96,7 +113,25 @@ def main() -> None:
             while True:
                 time.sleep(3600)
         return
-    webview.create_window("ISLAND CREW AI OFFICE", url, width=1480, height=940, min_size=(1100, 700), background_color="#0a0f1c")
+    # La ventana se ajusta a la pantalla real (en pantallas pequeñas o con texto ampliado no se sale por los lados)
+    w, h = 1480, 940
+    try:
+        sc = webview.screens[0]
+        w, h = min(w, int(sc.width) - 40), min(h, int(sc.height) - 70)
+    except Exception:  # noqa: BLE001
+        pass
+    win = webview.create_window("ISLAND CREW AI OFFICE", url, width=max(w, 760), height=max(h, 520), min_size=(760, 520),
+                                background_color="#0a0f1c")
+
+    def on_closed() -> None:
+        # Cierre inmediato y limpio: evita que el proceso se quede colgado al cerrar la ventana
+        if not already:
+            try:
+                PID.unlink()
+            except FileNotFoundError:
+                pass
+        os._exit(0)
+    win.events.closed += on_closed
     webview.start()
     if not already:
         try:

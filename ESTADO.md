@@ -25,3 +25,15 @@
 ## Telefonía: resultados en el Mac
 - Pendiente de ejecutar `scripts/install_telephony.sh` y la batería A–I en el Mac (no se puede ejecutar Asterisk ni macOS en el entorno de construcción). Resultados en `docs/TELEFONIA_RESULTADOS.txt`.
 - Número público: no incluido (requiere operador de pago).
+
+## 2026-11-23 · Escucha, velocidad, perfiles y CRM
+- Modelo de conversación qwen2.5:7b (T5); filtro anti-repetición; turno de voz con JSON mínimo y 110 tokens máx.; fin de frase a 0,7 s.
+- 53 agentes con perfil de llamada + estrategia de venta común (`crm.sales_playbook`, catálogo editable en ajuste `catalog_json`; solo la web base «desde 249 €» tiene precio, el resto a propuesta).
+- CRM (`backend/app/crm.py`): reconoce el número, saluda por el nombre, guarda llamantes y pedidos; pestañas Bitácora y «Llamantes y pedidos» en Centralita; Excel `data/exports/Island_Crew_Llamadas.xlsx` se actualiza tras cada llamada (botón Abrir/Descargar).
+- Pendiente: cerrar lista de servicios y precios; probar en llamada real con el iPhone tras reiniciar la app.
+
+## 2026-11-23 · Imagen y traducción
+- Icono nuevo (cabra) en las apps de Escritorio y ~/Applications; tema oscuro azul/neón (`frontend/theme.css`); avatares: las 14 cabras por departamento (`frontend/assets/agents/`), cabra grande en Centralita.
+- Selector de idioma ES/EN/DE arriba (`frontend/i18n.js` + `frontend/i18n/{en,de}.json`; glosario revisado a mano en la fusión; el resto traducido con el modelo local, sin coste). Añadir `?lang=en` a la URL fuerza el idioma.
+- Catálogo/packs comerciales (AI Office 299–2.499 €, Carta Viva, Cabra Social, Ads, Cabra Beat, CRM, Automation; packs Starter/Business/Pro/Enterprise) en `crm.py`: son precios INICIALES a validar, sin IVA.
+- Personalidades de las 14 cabras añadidas a `call_prompt` de las 53 agentes.

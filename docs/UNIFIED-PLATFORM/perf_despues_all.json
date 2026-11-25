@@ -1,0 +1,621 @@
+{
+ "etiqueta": "despues",
+ "fecha": "2026-11-23 22:50",
+ "maquina": {
+  "os": "macOS-26.4.1-arm64-arm-64bit",
+  "chip": "Apple M4",
+  "ram_bytes": "17179869184"
+ },
+ "n": 3,
+ "ollama_en_uso_antes": [
+  "qwen2.5:7b"
+ ],
+ "modelo": "qwen2.5:7b",
+ "prompt_reception": {
+  "system_chars": 6681,
+  "user_chars": 241,
+  "build_ms": 1569.4
+ },
+ "prompt_tokens_reception": 2015,
+ "A_frio_modelo_descargado": [
+  {
+   "wall_ms": 12357,
+   "first_token_ms": 9353,
+   "load_ms": 805,
+   "prompt_tokens": 2015,
+   "prompt_ms": 8518,
+   "gen_tokens": 64,
+   "gen_ms": 3000,
+   "ollama_total_ms": 12344,
+   "text": "{\"reply\": \"¡Hola! ¿Cómo estás? Estoy aquí para ayudarte con tu búsqueda de empleo o si necesitas más información sobre Island Crew. ¿Eres un"
+  },
+  {
+   "wall_ms": 11207,
+   "first_token_ms": 9304,
+   "load_ms": 809,
+   "prompt_tokens": 2015,
+   "prompt_ms": 8457,
+   "gen_tokens": 41,
+   "gen_ms": 1901,
+   "ollama_total_ms": 11195,
+   "text": "{\"reply\": \"¡Hola! Encantada de hablarte. ¿Cómo estás? ¿En qué puedo ayudarte hoy?\", \"transfer_to\": null, \"end_call\": false}"
+  },
+  {
+   "wall_ms": 14587,
+   "first_token_ms": 12639,
+   "load_ms": 4103,
+   "prompt_tokens": 2015,
+   "prompt_ms": 8512,
+   "gen_tokens": 41,
+   "gen_ms": 1949,
+   "ollama_total_ms": 14575,
+   "text": "{\"reply\": \"¡Hola! Encantada de hablarte. ¿Cómo estás? ¿En qué puedo ayudarte hoy?\", \"transfer_to\": null, \"end_call\": false}"
+  }
+ ],
+ "B_caliente_misma_cabecera": [
+  {
+   "wall_ms": 2248,
+   "first_token_ms": 123,
+   "load_ms": 1,
+   "prompt_tokens": 2020,
+   "prompt_ms": 101,
+   "gen_tokens": 45,
+   "gen_ms": 2125,
+   "ollama_total_ms": 2233,
+   "text": "{\"reply\": \"Genial, necesitas contratar cuatro camareros. ¿Ya estás en la isla o buscas personal para un futuro proyecto?\", \"transfer_to\": nu"
+  },
+  {
+   "wall_ms": 2422,
+   "first_token_ms": 111,
+   "load_ms": 0,
+   "prompt_tokens": 2019,
+   "prompt_ms": 95,
+   "gen_tokens": 49,
+   "gen_ms": 2309,
+   "ollama_total_ms": 2410,
+   "text": "{\"reply\": \"¡Hola! ¿Necesitas ayuda para preparar algo especial para diciembre? ¿Es para tu negocio o para encontrar trabajo en la isla?\", \"t"
+  },
+  {
+   "wall_ms": 1869,
+   "first_token_ms": 124,
+   "load_ms": 0,
+   "prompt_tokens": 2022,
+   "prompt_ms": 101,
+   "gen_tokens": 37,
+   "gen_ms": 1743,
+   "ollama_total_ms": 1850,
+   "text": "{\"reply\": \"Entiendo, ¿puedes contarme un poco más sobre lo que te gustaría hacer?\", \"transfer_to\": null, \"end_call\": false}"
+  }
+ ],
+ "C_modelo_cargado_cabecera_distinta": [
+  {
+   "wall_ms": 9428,
+   "first_token_ms": 8107,
+   "load_ms": 1,
+   "prompt_tokens": 1925,
+   "prompt_ms": 8045,
+   "gen_tokens": 29,
+   "gen_ms": 1320,
+   "ollama_total_ms": 9416,
+   "text": "{\"reply\": \"¿Buscas trabajo o necesitas personal para tu empresa?\", \"transfer_to\": null, \"end_call\": false}"
+  },
+  {
+   "wall_ms": 2068,
+   "first_token_ms": 124,
+   "load_ms": 1,
+   "prompt_tokens": 2015,
+   "prompt_ms": 69,
+   "gen_tokens": 42,
+   "gen_ms": 1944,
+   "ollama_total_ms": 2057,
+   "text": "{\"reply\": \"¡Hola! Encantada de hablar contigo. ¿Cómo estás? ¿En qué te podemos ayudar hoy?\", \"transfer_to\": null, \"end_call\": false}"
+  },
+  {
+   "wall_ms": 1497,
+   "first_token_ms": 68,
+   "load_ms": 1,
+   "prompt_tokens": 1925,
+   "prompt_ms": 49,
+   "gen_tokens": 31,
+   "gen_ms": 1429,
+   "ollama_total_ms": 1490,
+   "text": "{\"reply\": \"¿Estás buscando trabajo o necesitas personal para tu empresa?\", \"transfer_to\": null, \"end_call\": false}"
+  }
+ ],
+ "D_prefill_casi_cacheado": [
+  {
+   "wall_ms": 467,
+   "first_token_ms": 466,
+   "load_ms": 0,
+   "prompt_tokens": 2018,
+   "prompt_ms": 430,
+   "gen_tokens": 1,
+   "gen_ms": 0,
+   "ollama_total_ms": 455,
+   "text": "{\""
+  },
+  {
+   "wall_ms": 448,
+   "first_token_ms": 447,
+   "load_ms": 1,
+   "prompt_tokens": 2018,
+   "prompt_ms": 430,
+   "gen_tokens": 1,
+   "gen_ms": 0,
+   "ollama_total_ms": 436,
+   "text": "{\""
+  },
+  {
+   "wall_ms": 450,
+   "first_token_ms": 449,
+   "load_ms": 1,
+   "prompt_tokens": 2018,
+   "prompt_ms": 427,
+   "gen_tokens": 1,
+   "gen_ms": 0,
+   "ollama_total_ms": 434,
+   "text": "{\""
+  }
+ ],
+ "E_num_ctx_usados": {
+  "chat": 8192,
+  "llamada": 8192
+ },
+ "E_cambio_de_num_ctx": [
+  {
+   "tras_chat_8192": {
+    "wall_ms": 422,
+    "load_ms": 1
+   },
+   "tras_llamada_4096": {
+    "wall_ms": 2159,
+    "load_ms": 0,
+    "prompt_tokens": 2017,
+    "prompt_ms": 69,
+    "first_token_ms": 89
+   }
+  },
+  {
+   "tras_chat_8192": {
+    "wall_ms": 320,
+    "load_ms": 0
+   },
+   "tras_llamada_4096": {
+    "wall_ms": 2178,
+    "load_ms": 2,
+    "prompt_tokens": 2017,
+    "prompt_ms": 51,
+    "first_token_ms": 89
+   }
+  },
+  {
+   "tras_chat_8192": {
+    "wall_ms": 311,
+    "load_ms": 1
+   },
+   "tras_llamada_4096": {
+    "wall_ms": 2029,
+    "load_ms": 2,
+    "prompt_tokens": 2017,
+    "prompt_ms": 51,
+    "first_token_ms": 91
+   }
+  }
+ ],
+ "E_ps_contexto": [
+  {
+   "name": "qwen2.5:7b",
+   "context_length": 8192
+  }
+ ],
+ "F_app_turnos": [
+  {
+   "rep": 0,
+   "turno": "Hola, tengo un hotel en Corralejo.",
+   "condicion": "frio",
+   "total_ms": 12359,
+   "primera_frase_ms": 10645,
+   "llamadas_modelo": 2,
+   "traza": [
+    {
+     "kind": "stream",
+     "model": "qwen2.5:7b",
+     "num_ctx": 8192,
+     "wall_ms": 9541,
+     "first_token_ms": 9540,
+     "load_ms": 785,
+     "prompt_tokens": 1946,
+     "cached_tokens": 0,
+     "prompt_ms": 8727,
+     "gen_tokens": 1,
+     "gen_ms": 0,
+     "ollama_total_ms": 9535
+    },
+    {
+     "kind": "stream",
+     "model": "qwen2.5:7b",
+     "num_ctx": 8192,
+     "wall_ms": 10319,
+     "first_token_ms": 8065,
+     "load_ms": 0,
+     "prompt_tokens": 2074,
+     "cached_tokens": 1940,
+     "prompt_ms": 756,
+     "gen_tokens": 43,
+     "gen_ms": 2253,
+     "ollama_total_ms": 10308
+    }
+   ],
+   "llm_ms": [
+    10321
+   ],
+   "prompt_chars": 7119,
+   "aplicacion_ms": -7501
+  },
+  {
+   "rep": 0,
+   "turno": "28 habitaciones.",
+   "condicion": "caliente",
+   "total_ms": 2741,
+   "primera_frase_ms": 2166,
+   "llamadas_modelo": 1,
+   "traza": [
+    {
+     "kind": "stream",
+     "model": "qwen2.5:7b",
+     "num_ctx": 8192,
+     "wall_ms": 2705,
+     "first_token_ms": 632,
+     "load_ms": 2,
+     "prompt_tokens": 2115,
+     "cached_tokens": 2008,
+     "prompt_ms": 604,
+     "gen_tokens": 43,
+     "gen_ms": 2073,
+     "ollama_total_ms": 2695
+    }
+   ],
+   "llm_ms": [
+    10321,
+    2706
+   ],
+   "prompt_chars": 7243,
+   "aplicacion_ms": 36
+  },
+  {
+   "rep": 0,
+   "turno": "Necesito cuatro camareros.",
+   "condicion": "caliente",
+   "total_ms": 3363,
+   "primera_frase_ms": 2011,
+   "llamadas_modelo": 1,
+   "traza": [
+    {
+     "kind": "stream",
+     "model": "qwen2.5:7b",
+     "num_ctx": 8192,
+     "wall_ms": 3337,
+     "first_token_ms": 1371,
+     "load_ms": 1,
+     "prompt_tokens": 2287,
+     "cached_tokens": 2013,
+     "prompt_ms": 1356,
+     "gen_tokens": 42,
+     "gen_ms": 1965,
+     "ollama_total_ms": 3328
+    }
+   ],
+   "llm_ms": [
+    10321,
+    2706,
+    3338
+   ],
+   "prompt_chars": 7857,
+   "aplicacion_ms": 26
+  },
+  {
+   "rep": 0,
+   "turno": "¿Cuánto cuesta?",
+   "condicion": "caliente",
+   "total_ms": 3274,
+   "primera_frase_ms": 2697,
+   "llamadas_modelo": 1,
+   "traza": [
+    {
+     "kind": "stream",
+     "model": "qwen2.5:7b",
+     "num_ctx": 8192,
+     "wall_ms": 3246,
+     "first_token_ms": 1531,
+     "load_ms": 0,
+     "prompt_tokens": 2401,
+     "cached_tokens": 2083,
+     "prompt_ms": 1513,
+     "gen_tokens": 37,
+     "gen_ms": 1714,
+     "ollama_total_ms": 3237
+    }
+   ],
+   "llm_ms": [
+    10321,
+    2706,
+    3338,
+    3246
+   ],
+   "prompt_chars": 8265,
+   "aplicacion_ms": 28
+  },
+  {
+   "rep": 1,
+   "turno": "Hola, tengo un hotel en Corralejo.",
+   "condicion": "frio",
+   "total_ms": 11035,
+   "primera_frase_ms": 9525,
+   "llamadas_modelo": 2,
+   "traza": [
+    {
+     "kind": "stream",
+     "model": "qwen2.5:7b",
+     "num_ctx": 8192,
+     "wall_ms": 8515,
+     "first_token_ms": 8514,
+     "load_ms": 2,
+     "prompt_tokens": 1946,
+     "cached_tokens": 3,
+     "prompt_ms": 8465,
+     "gen_tokens": 1,
+     "gen_ms": 0,
+     "ollama_total_ms": 8503
+    },
+    {
+     "kind": "stream",
+     "model": "qwen2.5:7b",
+     "num_ctx": 8192,
+     "wall_ms": 10892,
+     "first_token_ms": 8916,
+     "load_ms": 1,
+     "prompt_tokens": 2074,
+     "cached_tokens": 1940,
+     "prompt_ms": 736,
+     "gen_tokens": 43,
+     "gen_ms": 1976,
+     "ollama_total_ms": 10882
+    }
+   ],
+   "llm_ms": [
+    10894
+   ],
+   "prompt_chars": 7119,
+   "aplicacion_ms": -8372
+  },
+  {
+   "rep": 1,
+   "turno": "28 habitaciones.",
+   "condicion": "caliente",
+   "total_ms": 2989,
+   "primera_frase_ms": 2410,
+   "llamadas_modelo": 1,
+   "traza": [
+    {
+     "kind": "stream",
+     "model": "qwen2.5:7b",
+     "num_ctx": 8192,
+     "wall_ms": 2964,
+     "first_token_ms": 591,
+     "load_ms": 1,
+     "prompt_tokens": 2115,
+     "cached_tokens": 2008,
+     "prompt_ms": 576,
+     "gen_tokens": 51,
+     "gen_ms": 2372,
+     "ollama_total_ms": 2955
+    }
+   ],
+   "llm_ms": [
+    10894,
+    2965
+   ],
+   "prompt_chars": 7246,
+   "aplicacion_ms": 25
+  },
+  {
+   "rep": 1,
+   "turno": "Necesito cuatro camareros.",
+   "condicion": "caliente",
+   "total_ms": 3255,
+   "primera_frase_ms": 1942,
+   "llamadas_modelo": 1,
+   "traza": [
+    {
+     "kind": "stream",
+     "model": "qwen2.5:7b",
+     "num_ctx": 8192,
+     "wall_ms": 3228,
+     "first_token_ms": 1368,
+     "load_ms": 0,
+     "prompt_tokens": 2294,
+     "cached_tokens": 2013,
+     "prompt_ms": 1351,
+     "gen_tokens": 38,
+     "gen_ms": 1859,
+     "ollama_total_ms": 3217
+    }
+   ],
+   "llm_ms": [
+    10894,
+    2965,
+    3229
+   ],
+   "prompt_chars": 7884,
+   "aplicacion_ms": 27
+  },
+  {
+   "rep": 1,
+   "turno": "¿Cuánto cuesta?",
+   "condicion": "caliente",
+   "total_ms": 3084,
+   "primera_frase_ms": 2465,
+   "llamadas_modelo": 1,
+   "traza": [
+    {
+     "kind": "stream",
+     "model": "qwen2.5:7b",
+     "num_ctx": 8192,
+     "wall_ms": 3050,
+     "first_token_ms": 1674,
+     "load_ms": 1,
+     "prompt_tokens": 2404,
+     "cached_tokens": 2083,
+     "prompt_ms": 1639,
+     "gen_tokens": 28,
+     "gen_ms": 1375,
+     "ollama_total_ms": 3040
+    }
+   ],
+   "llm_ms": [
+    10894,
+    2965,
+    3229,
+    3050
+   ],
+   "prompt_chars": 8270,
+   "aplicacion_ms": 34
+  },
+  {
+   "rep": 2,
+   "turno": "Hola, tengo un hotel en Corralejo.",
+   "condicion": "frio",
+   "total_ms": 10972,
+   "primera_frase_ms": 9596,
+   "llamadas_modelo": 2,
+   "traza": [
+    {
+     "kind": "stream",
+     "model": "qwen2.5:7b",
+     "num_ctx": 8192,
+     "wall_ms": 8579,
+     "first_token_ms": 8578,
+     "load_ms": 1,
+     "prompt_tokens": 1946,
+     "cached_tokens": 3,
+     "prompt_ms": 8543,
+     "gen_tokens": 1,
+     "gen_ms": 0,
+     "ollama_total_ms": 8567
+    },
+    {
+     "kind": "stream",
+     "model": "qwen2.5:7b",
+     "num_ctx": 8192,
+     "wall_ms": 10834,
+     "first_token_ms": 8991,
+     "load_ms": 1,
+     "prompt_tokens": 2074,
+     "cached_tokens": 1940,
+     "prompt_ms": 743,
+     "gen_tokens": 40,
+     "gen_ms": 1842,
+     "ollama_total_ms": 10824
+    }
+   ],
+   "llm_ms": [
+    10835
+   ],
+   "prompt_chars": 7119,
+   "aplicacion_ms": -8441
+  },
+  {
+   "rep": 2,
+   "turno": "28 habitaciones.",
+   "condicion": "caliente",
+   "total_ms": 2791,
+   "primera_frase_ms": 2222,
+   "llamadas_modelo": 1,
+   "traza": [
+    {
+     "kind": "stream",
+     "model": "qwen2.5:7b",
+     "num_ctx": 8192,
+     "wall_ms": 2766,
+     "first_token_ms": 598,
+     "load_ms": 0,
+     "prompt_tokens": 2112,
+     "cached_tokens": 2008,
+     "prompt_ms": 582,
+     "gen_tokens": 47,
+     "gen_ms": 2168,
+     "ollama_total_ms": 2756
+    }
+   ],
+   "llm_ms": [
+    10835,
+    2767
+   ],
+   "prompt_chars": 7229,
+   "aplicacion_ms": 25
+  },
+  {
+   "rep": 2,
+   "turno": "Necesito cuatro camareros.",
+   "condicion": "caliente",
+   "total_ms": 3266,
+   "primera_frase_ms": 1944,
+   "llamadas_modelo": 1,
+   "traza": [
+    {
+     "kind": "stream",
+     "model": "qwen2.5:7b",
+     "num_ctx": 8192,
+     "wall_ms": 3240,
+     "first_token_ms": 1356,
+     "load_ms": 0,
+     "prompt_tokens": 2291,
+     "cached_tokens": 2013,
+     "prompt_ms": 1341,
+     "gen_tokens": 41,
+     "gen_ms": 1884,
+     "ollama_total_ms": 3231
+    }
+   ],
+   "llm_ms": [
+    10835,
+    2767,
+    3241
+   ],
+   "prompt_chars": 7859,
+   "aplicacion_ms": 26
+  },
+  {
+   "rep": 2,
+   "turno": "¿Cuánto cuesta?",
+   "condicion": "caliente",
+   "total_ms": 3287,
+   "primera_frase_ms": 2716,
+   "llamadas_modelo": 1,
+   "traza": [
+    {
+     "kind": "stream",
+     "model": "qwen2.5:7b",
+     "num_ctx": 8192,
+     "wall_ms": 3261,
+     "first_token_ms": 1655,
+     "load_ms": 0,
+     "prompt_tokens": 2404,
+     "cached_tokens": 2083,
+     "prompt_ms": 1637,
+     "gen_tokens": 35,
+     "gen_ms": 1606,
+     "ollama_total_ms": 3253
+    }
+   ],
+   "llm_ms": [
+    10835,
+    2767,
+    3241,
+    3263
+   ],
+   "prompt_chars": 8267,
+   "aplicacion_ms": 26
+  }
+ ]
+}

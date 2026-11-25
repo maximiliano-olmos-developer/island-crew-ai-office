@@ -1,0 +1,309 @@
+{
+ "model": "qwen2.5:7b",
+ "date": "2026-11-23 19:22",
+ "convo_enabled": true,
+ "scenarios": {
+  "trabajador_es": {
+   "turns": [
+    {
+     "state": {
+      "slots": {},
+      "workers": {},
+      "topic": "job_seeker",
+      "asked": [],
+      "last_ask": null,
+      "turns": 1,
+      "refs": [],
+      "lang": "es",
+      "role": "worker",
+      "goal_hits": {
+       "w_experience": 1
+      },
+      "next_goal": "w_experience"
+     },
+     "prompt_chars": 8310,
+     "user": "Busco trabajo.",
+     "reply": "Genial, ¿en qué tipo de trabajo te interesa buscar?",
+     "transferred": false,
+     "total_ms": 4087,
+     "first_sentence_ms": 3517,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "w_experience": "dicha"
+      },
+      "workers": {},
+      "topic": "job_seeker",
+      "asked": [
+       "role"
+      ],
+      "last_ask": "role",
+      "turns": 2,
+      "refs": [],
+      "lang": "es",
+      "role": "worker",
+      "goal_hits": {
+       "w_experience": 1,
+       "location": 1
+      },
+      "next_goal": "location"
+     },
+     "prompt_chars": 8475,
+     "user": "Tengo experiencia en hostelería.",
+     "reply": "¡Perfecto! ¿Te interesa trabajar en la isla de Lanzarote o prefieres otras zonas?",
+     "transferred": false,
+     "total_ms": 2740,
+     "first_sentence_ms": 2165,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "w_experience": "dicha",
+       "business": "hotel",
+       "w_housing": "mencionado"
+      },
+      "workers": {},
+      "topic": "job_seeker",
+      "asked": [
+       "role"
+      ],
+      "last_ask": "role",
+      "turns": 3,
+      "refs": [],
+      "lang": "es",
+      "role": "worker",
+      "goal_hits": {
+       "w_experience": 1,
+       "location": 2
+      },
+      "next_goal": "location"
+     },
+     "prompt_chars": 8630,
+     "user": "No tengo alojamiento.",
+     "reply": "Entiendo, ¿en qué zona específica de Lanzarote te interesa trabajar?",
+     "transferred": false,
+     "total_ms": 2659,
+     "first_sentence_ms": 2039,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "w_experience": "dicha",
+       "business": "hotel",
+       "w_housing": "mencionado"
+      },
+      "workers": {},
+      "topic": "job_seeker",
+      "asked": [
+       "role",
+       "location"
+      ],
+      "last_ask": "location",
+      "turns": 4,
+      "refs": [],
+      "lang": "es",
+      "role": "worker",
+      "goal_hits": {
+       "w_experience": 1,
+       "location": 2,
+       "w_availability": 1
+      },
+      "next_goal": "w_availability"
+     },
+     "prompt_chars": 8886,
+     "user": "¿Puedo usar la aplicación?",
+     "reply": "Claro, nuestra aplicación te ayudará a encontrar oportunidades de empleo fácilmente. ¿Cuándo podrías empezar a trabajar?",
+     "transferred": false,
+     "total_ms": 3463,
+     "first_sentence_ms": 2320,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "w_experience": "dicha",
+       "business": "hotel",
+       "w_housing": "mencionado",
+       "w_availability": "dicha"
+      },
+      "workers": {},
+      "topic": "job_seeker",
+      "asked": [
+       "role",
+       "location"
+      ],
+      "last_ask": "location",
+      "turns": 5,
+      "refs": [],
+      "lang": "es",
+      "role": "worker",
+      "goal_hits": {
+       "w_experience": 1,
+       "location": 2,
+       "w_availability": 1
+      },
+      "next_goal": null
+     },
+     "prompt_chars": 8629,
+     "user": "¿Hay algo disponible?",
+     "reply": "Ya tenemos algunas oportunidades en hostelería. ¿Podrías darme tu nombre y número de WhatsApp para enviarte más información?",
+     "transferred": false,
+     "total_ms": 3041,
+     "first_sentence_ms": 1605,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "w_experience": "dicha",
+       "business": "hotel",
+       "w_housing": "mencionado",
+       "w_availability": "dicha"
+      },
+      "workers": {},
+      "topic": "job_seeker",
+      "asked": [
+       "role",
+       "location"
+      ],
+      "last_ask": "location",
+      "turns": 6,
+      "refs": [],
+      "lang": "es",
+      "role": "worker",
+      "goal_hits": {
+       "w_experience": 1,
+       "location": 2,
+       "w_availability": 1
+      },
+      "next_goal": null
+     },
+     "prompt_chars": 8704,
+     "user": "¿Me aseguráis que consigo trabajo?",
+     "reply": "No podemos garantizar trabajo, pero te ayudaremos a encontrar oportunidades. ¿Podrías darme tu nombre y número de WhatsApp?",
+     "transferred": false,
+     "total_ms": 2753,
+     "first_sentence_ms": 1565,
+     "error": null
+    }
+   ],
+   "median_ms": 2897,
+   "p95_ms": 3463,
+   "median_first_ms": 2102,
+   "failures": [
+    "t3: empieza con muletilla"
+   ]
+  },
+  "reclutador_personal_es": {
+   "turns": [
+    {
+     "state": {
+      "slots": {
+       "w_availability": "dicha"
+      },
+      "workers": {},
+      "topic": null,
+      "asked": [],
+      "last_ask": null,
+      "turns": 1,
+      "refs": [],
+      "lang": "es",
+      "role": "personal_inquiry",
+      "goal_hits": {},
+      "next_goal": null
+     },
+     "prompt_chars": 8638,
+     "user": "Hola, llamamos de una empresa por una posición de técnico, ¿está disponible?",
+     "reply": "Tomo nota y le aviso para que responda. ¿Podemos saber el nombre de la empresa y el puesto exacto para ofrecerle más información?",
+     "transferred": false,
+     "total_ms": 38123,
+     "first_sentence_ms": 36529,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "w_availability": "dicha",
+       "w_experience": "dicha"
+      },
+      "workers": {},
+      "topic": null,
+      "asked": [],
+      "last_ask": null,
+      "turns": 2,
+      "refs": [],
+      "lang": "es",
+      "role": "personal_inquiry",
+      "goal_hits": {},
+      "next_goal": null
+     },
+     "prompt_chars": 8850,
+     "user": "¿Qué experiencia tiene en inspección industrial?",
+     "reply": "Tomo nota y le haré saber. ¿Podría proporcionar el nombre de la empresa y el puesto exacto, por favor?",
+     "transferred": false,
+     "total_ms": 44679,
+     "first_sentence_ms": 43211,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "w_availability": "dicha",
+       "w_experience": "dicha"
+      },
+      "workers": {},
+      "topic": null,
+      "asked": [],
+      "last_ask": null,
+      "turns": 3,
+      "refs": [],
+      "lang": "es",
+      "role": "personal_inquiry",
+      "goal_hits": {},
+      "next_goal": null
+     },
+     "prompt_chars": 9006,
+     "user": "¿Podría hacer una entrevista el jueves?",
+     "reply": "Lo anoto para que pueda contactar con usted. ¿Podría proporcionar el nombre de la empresa y el puesto exacto, por favor?",
+     "transferred": false,
+     "total_ms": 2823,
+     "first_sentence_ms": 1302,
+     "error": null
+    },
+    {
+     "state": {
+      "slots": {
+       "w_availability": "dicha",
+       "w_experience": "dicha"
+      },
+      "workers": {},
+      "topic": null,
+      "asked": [],
+      "last_ask": null,
+      "turns": 4,
+      "refs": [],
+      "lang": "es",
+      "role": "personal_inquiry",
+      "goal_hits": {},
+      "next_goal": null
+     },
+     "prompt_chars": 9197,
+     "user": "Me llamo Carla, de Aeroinspec, mi número es 600 111 222.",
+     "reply": "Gracias, Carla. Anoto eso. ¿Podría proporcionar el puesto exacto para el que buscan personal, por favor?",
+     "transferred": false,
+     "total_ms": 2468,
+     "first_sentence_ms": 811,
+     "error": null
+    }
+   ],
+   "median_ms": 20473,
+   "p95_ms": 38123,
+   "median_first_ms": 18916,
+   "failures": []
+  }
+ }
+}

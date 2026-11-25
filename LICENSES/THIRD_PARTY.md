@@ -17,3 +17,14 @@
 | Voces de macOS (`say`) | Síntesis de voz | Incluidas en macOS |
 
 El código de ISLAND CREW AI OFFICE es propiedad de Maximiliano Olmos Sánchez para Island Crew Marketing.
+
+## Voces neuronales (v1.2)
+
+| Componente | Licencia | Notas |
+|---|---|---|
+| Kokoro-82M (pesos del modelo y voces) | Apache-2.0 | Se descarga desde la publicación oficial en el ordenador del usuario (`scripts/install_voices.sh`). |
+| kokoro-onnx | MIT | Librería Python. |
+| onnxruntime | MIT | |
+| espeak-ng (vía espeakng-loader / phonemizer-fork) | GPL-3.0 | Dependencia de fonetización de kokoro-onnx. **Revisión legal pendiente antes de cualquier distribución comercial** (misma política que en la suite: se instala en el equipo del cliente desde su origen oficial, no se empaqueta). |
+
+No se usa Piper (su versión actual es GPL-3.0) ni modelos de clonación de voz de personas reales.

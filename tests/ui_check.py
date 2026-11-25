@@ -27,7 +27,7 @@ with sync_playwright() as p:
             pg.screenshot(path=f"{SHOTS}/{v.replace('/', '_').replace(':', '_')}.png")
     # Centralita: todas las pestañas
     pg.evaluate("location.hash='centralita'"); time.sleep(1)
-    for tab in ["ajustes", "devoluciones", "extensiones", "llamadas", "panel", "pruebas", "softphones"]:
+    for tab in ["agentesvoz", "ajustes", "devoluciones", "equipo", "extensiones", "llamadas", "panel", "pruebas", "softphones"]:
         pg.click(f"[data-cctab={tab}]"); time.sleep(0.9)
         txt = pg.inner_text("#view")
         if "No se pudo cargar" in txt:

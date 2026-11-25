@@ -260,6 +260,8 @@ async def _tick() -> None:
             _running.pop(tid, None)
     if db.setting_int("emergency_stop"):
         return
+    if db.setting_int("calls_priority") and db.scalar("SELECT COUNT(*) FROM calls WHERE status='ACTIVE'"):
+        return  # con alguien al teléfono la IA se dedica a la llamada: las tareas nuevas esperan a que cuelgue
     capacity = max(1, db.setting_int("max_workers")) - len(_running)
     if capacity <= 0:
         return
@@ -368,7 +370,7 @@ async def _plan(t: Dict[str, Any], orch: Dict[str, Any]) -> None:
         'Responde SOLO JSON: {"reply": string|null, "project_name": string, "priority": 1-5, "steps": '
         '[{"department": "CÓDIGO", "title": string, "objective": string, "deliverables": [string], "depends_on": [int]}]}'
     )
-    plan = await asyncio.wait_for(llm.chat_json([{"role": "system", "content": agents.system_prompt(orch)},
+    plan = await asyncio.wait_for(llm.chat_json(yield_to_calls_=True, messages=[{"role": "system", "content": agents.system_prompt(orch)},
                                                  {"role": "user", "content": prompt}], model=orch["model"], temperature=0.2),
                                   timeout=float(db.setting_int("llm_timeout_s")))
     _set(t["id"], model_calls=t["model_calls"] + 1)
@@ -418,7 +420,7 @@ async def _report(t: Dict[str, Any]) -> None:
               "Redacta el INFORME FINAL para el propietario en Markdown: resumen ejecutivo, resultados por departamento, "
               "plan de acción con próximos pasos, decisiones que necesita tomar él. Responde SOLO JSON: "
               '{"deliverable": "markdown", "summary": "2 frases"}')
-    out = await asyncio.wait_for(llm.chat_json([{"role": "system", "content": agents.system_prompt(ceo)},
+    out = await asyncio.wait_for(llm.chat_json(yield_to_calls_=True, messages=[{"role": "system", "content": agents.system_prompt(ceo)},
                                                 {"role": "user", "content": prompt}], model=ceo["model"]),
                                  timeout=float(ceo["timeout_s"]))
     deliverable = out.get("deliverable") or ""
@@ -465,7 +467,7 @@ async def _execute(t: Dict[str, Any], a: Dict[str, Any]) -> None:
             f"Entregables esperados: {', '.join(t['expected']) or 'un entregable completo y útil'}\n"
             f"Criterios de aceptación: {t['criteria'] or 'completo, concreto, sin datos inventados'}\n\n{ctx}\n\n{agents.WORK_FORMAT}")
     agents.set_status(a["id"], "WORKING", f"Trabajando en {t['id']}: {t['title']}")
-    out = await asyncio.wait_for(llm.chat_json([{"role": "system", "content": agents.system_prompt(a)},
+    out = await asyncio.wait_for(llm.chat_json(yield_to_calls_=True, messages=[{"role": "system", "content": agents.system_prompt(a)},
                                                 {"role": "user", "content": user}], model=a["model"], temperature=a["temperature"]),
                                  timeout=float(a["timeout_s"]))
     calls = t["model_calls"] + 1
@@ -559,7 +561,7 @@ async def verify(t: Dict[str, Any], a: Dict[str, Any]) -> Dict[str, Any]:
               f"Criterios: {t['criteria'] or 'completo y concreto'}\n\nENTREGABLE:\n{d[:6000]}\n\n"
               "¿Cumple los entregables y criterios? Sé exigente pero justo. Responde SOLO JSON: "
               '{"approved": true|false, "missing": [string], "feedback": "string breve"}')
-    out = await asyncio.wait_for(llm.chat_json([{"role": "system", "content": f"Eres {reviewer['name']}, {reviewer['position']}, revisor de calidad."},
+    out = await asyncio.wait_for(llm.chat_json(yield_to_calls_=True, messages=[{"role": "system", "content": f"Eres {reviewer['name']}, {reviewer['position']}, revisor de calidad."},
                                                 {"role": "user", "content": prompt}], model=reviewer["model"], temperature=0.1),
                                  timeout=float(reviewer["timeout_s"]))
     approved = out.get("approved")
@@ -716,7 +718,7 @@ async def _direct_reply(channel: str, a: Dict[str, Any]) -> None:
         msgs.append({"role": "user" if h["author"] == "owner" else "assistant", "content": h["content"]})
     agents.set_status(a["id"], "COMMUNICATING", "Conversando con el propietario")
     try:
-        reply = await llm.chat(msgs, model=a["model"], temperature=a["temperature"], timeout=float(a["timeout_s"]))
+        reply = await llm.chat(msgs, yield_to_calls_=True, model=a["model"], temperature=a["temperature"], timeout=float(a["timeout_s"]))
         post_chat(channel, a["id"], reply.strip() or "(sin respuesta)")
     except llm.LLMUnavailable as e:
         post_chat(channel, "system", f"⚠️ {e}")

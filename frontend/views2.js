@@ -80,6 +80,7 @@ VIEWS.centralita = { title: "Centralita", crumb: "Extensiones internas con agent
   },
   after(el, ext) { if (activeCall) callPanel(activeCall); },
   onEvent(e) {
+    if (e.type === "call.handsfree" && e.data && e.data.call_id === activeCall) hfShow(e.data);
     if (e.type === "call.utterance" && e.data.call_id === activeCall) appendUtt(e.data);
     else if (e.type === "call.transferred" && activeCall) callPanel(activeCall);
     else if (["call.started", "call.ended"].includes(e.type)) liveRefresh();
@@ -97,12 +98,14 @@ const uttRow = (u) => `<div class="msg ${u.who === "caller" ? "me" : ""}">${u.wh
 async function callPanel(id) {
   const c = await GET(`/api/phone/calls/${id}`); const box = $("#callpanel"); if (!box) return;
   const live = c.status === "ACTIVE"; const exts = await GET("/api/phone/extensions");
-  box.innerHTML = `<h3>${live ? '<span class="ring">📞</span>' : "📞"} ${esc(c.id)} <span class="sp"></span>${tag(c.status, { ACTIVE: "En curso", ENDED: "Finalizada", INTERRUPTED: "Interrumpida" })}</h3>
+  const cn = $("#cv-name"); if (cn) cn.innerHTML = `<b>${esc(who(c.agent_id))}</b><span>${esc((S.agents[c.agent_id] || {}).position || "")}</span>`;
+  box.innerHTML = `<h3>${live ? '<span class="ring">📞</span>' : "📞"} ${live ? "Llamada en curso" : esc(c.id)} ${live ? `<span class="mono" data-t0="${c.started_at}">00:00:00</span>` : ""} <span class="sp"></span>${tag(c.status, { ACTIVE: "En curso", ENDED: "Finalizada", INTERRUPTED: "Interrumpida" })}</h3>
     <div class="small muted" style="margin-bottom:8px">Ext. actual <b class="mono">${esc(c.extension)}</b> · ${esc(who(c.agent_id))} · ${c.mode === "VOICE" ? "voz" : "texto"}</div>
     ${c.context ? `<div class="note small" style="margin-bottom:8px">Contexto transferido: ${esc(c.context)}</div>` : ""}
     <div class="transcript" id="transcript">${c.transcript.map(uttRow).join("")}</div>
-    ${live ? `<form id="sayf" class="composer"><input name="t" placeholder="${c.mode === "VOICE" ? "Pulsa «Hablar» o escribe…" : "Escribe lo que dirías al teléfono…"}"><button class="btn primary">Enviar</button></form>
-      <div class="row" style="margin-top:8px">${c.mode === "VOICE" ? '<button class="btn gold" id="talk">🎙️ Hablar</button>' : ""}
+    ${live && c.mode === "VOICE" ? `<div class="hfbar" id="hfbar"><span class="hfdot"></span><b id="hfstate">Conectando…</b><span class="small dim" id="hfdetail">Habla con naturalidad: te escucho solo, sin pulsar nada.</span></div>` : ""}
+    ${live ? `<form id="sayf" class="composer"><input name="t" placeholder="${c.mode === "VOICE" ? "También puedes escribir…" : "Escribe lo que dirías al teléfono…"}"><button class="btn primary">Enviar</button></form>
+      <div class="row" style="margin-top:8px">${c.mode === "VOICE" ? `<button class="btn sm" type="button" id="hftoggle">${c.metrics.handsfree === false ? "▶ Reanudar escucha" : "⏸ Pausar escucha"}</button><button class="btn sm" type="button" onclick="micPicker()" title="Elegir y probar el micrófono">🎚 Micrófono</button><span class="small" id="micchip"></span>` : ""}
       ${menu("↪ Transferir", exts.filter(x => x.extension !== c.extension).map(x => ({ icon: x.emoji, label: `${x.extension} · ${x.name}`, fn: (b) => act(b, () => POST(`/api/phone/calls/${id}/transfer`, { extension: x.extension, summary: "" }), "Transferida").then(() => callPanel(id)) })), "left")}
       <button class="btn danger right" id="hang">Colgar</button></div>` : `<div class="row" style="margin-top:10px"><button class="btn" onclick="activeCall=null;render()">Cerrar</button></div>`}`;
   const tr = $("#transcript", box); tr.scrollTop = tr.scrollHeight;
@@ -111,8 +114,23 @@ async function callPanel(id) {
   f.onsubmit = async (e) => { e.preventDefault(); const t = f.t.value.trim(); if (!t) return; f.t.value = "";
     const r = await act(f.querySelector("button"), () => POST(`/api/phone/calls/${id}/say`, { text: t })); if (r.status !== "ACTIVE" || r.transferred) callPanel(id); };
   $("#hang", box).onclick = (e) => act(e.target, () => POST(`/api/phone/calls/${id}/end`), "Llamada finalizada").then(() => { activeCall = null; render(); });
-  const talk = $("#talk", box);
-  if (talk) talk.onclick = async () => { talk.textContent = "🔴 Escuchando… habla ahora"; try { const r = await act(talk, () => POST(`/api/phone/calls/${id}/voice-turn`)); if (r.stt) toast(`Entendido (${r.stt.latency_s} s): «${r.stt.text}»`); if (r.transferred) callPanel(id); } finally { talk.textContent = "🎙️ Hablar"; } };
+  const hft = $("#hftoggle", box);
+  if (hft) {
+    micChip();
+    // Manos libres: empieza solo al abrir la llamada (salvo que lo hayas pausado)
+    if (c.metrics.handsfree !== false) POST(`/api/phone/calls/${id}/handsfree`, { on: true }).catch(e => toast(e.message, "bad"));
+    if (c.metrics.hf_state) hfShow({ state: c.metrics.hf_state });
+    hft.onclick = async () => { const on = hft.textContent.includes("Reanudar");
+      await act(hft, () => POST(`/api/phone/calls/${id}/handsfree`, { on })); hft.textContent = on ? "⏸ Pausar escucha" : "▶ Reanudar escucha"; };
+  }
+}
+const HF = { listening: ["🎧", "Te escucho…", "ok"], thinking: ["🤔", "Pensando la respuesta…", "work"], speaking: ["🗣️", "Hablando…", "work"],
+  paused: ["⏸", "Escucha en pausa", "dim"], nomic: ["🎙️", "Sin micrófono", "bad"], stopped: ["■", "Llamada terminada", "dim"] };
+function hfShow(d) {
+  const st = HF[d.state] || ["•", d.state, ""]; const b = $("#hfbar"); if (!b) return;
+  b.className = "hfbar " + st[2]; $("#hfstate").textContent = `${st[0]} ${st[1]}`;
+  if (d.state === "nomic") $("#hfdetail").textContent = d.detail || "Conecta un micrófono"; else if (d.state === "listening") $("#hfdetail").textContent = "Habla con naturalidad: te escucho solo, sin pulsar nada.";
+  else $("#hfdetail").textContent = "";
 }
 function callView(id) { activeCall = id; callPanel(id); }
 
@@ -331,7 +349,7 @@ VIEWS.ajustes = { title: "Ajustes", crumb: "Voces, idiomas, integraciones y dato
     const byLang = {}; voices.forEach(v => (byLang[v.lang] = byLang[v.lang] || []).push(v.name));
     return `<div class="grid g3"><div class="card"><h3>Voces de los agentes</h3>${vs.tts ? `<p class="small muted">Voces nativas de macOS (gratis, sin internet). Asígnalas en la ficha de cada agente.</p>
       <form id="vt"><div class="field"><label>Voz</label><select name="voice">${Object.keys(byLang).sort().map(l => `<optgroup label="${esc(l)}">${byLang[l].sort().map(n => `<option>${esc(n)}</option>`).join("")}</optgroup>`).join("")}</select></div>
-      <div class="field"><label>Texto</label><input name="text" value="Hola, gracias por llamar a Island Crew. ¿En qué puedo ayudarte?"></div><button class="btn primary">🔊 Probar voz</button></form>
+      <div class="field"><label>Texto</label><input name="text" value="Hola, gracias por llamar a ${esc(window.BRAND ? BRAND.company_name : "Island Crew")}. ¿En qué puedo ayudarte?"></div><button class="btn primary">🔊 Probar voz</button></form>
       <p class="small dim">¿Quieres más voces? Ajustes del Sistema → Accesibilidad → Contenido leído → Voz del sistema → Gestionar voces.</p>` : '<div class="dim small">La voz de salida usa el comando «say» de macOS y no está disponible en este sistema.</div>'}</div>
     <div class="card"><h3>Idiomas</h3><p class="small">Los agentes responden en español de España (tuteo) por defecto y cambian al idioma de quien les habla. Puedes fijar otro idioma por agente (es, en, de, it).</p>
       <h3 style="margin-top:16px">Integraciones externas</h3><p class="small muted">Todas desactivadas por defecto: la oficina funciona sin internet y sin claves de pago. Ninguna está conectada.</p>
@@ -340,3 +358,11 @@ VIEWS.ajustes = { title: "Ajustes", crumb: "Voces, idiomas, integraciones y dato
       <h3 style="margin-top:16px">Organigrama</h3><p class="small muted">${Object.keys(S.deps).length} departamentos y ${Object.keys(S.agents).length} agentes. Se edita desde Agentes y Departamentos.</p></div></div>`;
   },
   after(el) { const f = $("#vt", el); if (f) f.onsubmit = (e) => { e.preventDefault(); act(f.querySelector("button"), () => POST("/api/voice/test", { text: f.text.value, voice: f.voice.value }), "Reproduciendo…"); }; } };
+
+// Estado REAL del micrófono en el panel de la llamada (se actualiza solo cuando macOS conecta o pierde el del iPhone)
+async function micChip() {
+  const el = $("#micchip"); if (!el) return;
+  try { const r = await GET("/api/voice/mics"); const d = r.devices.find(x => x.name === r.selected) || r.devices.find(x => x.default) || r.devices[0];
+    el.innerHTML = d ? `<span class="dot ok"></span> ${esc(d.name)}` : '<span class="dot bad"></span> Sin micrófono: desbloquea el iPhone cerca del Mac o conecta uno';
+  } catch (e) { el.textContent = ""; }
+}

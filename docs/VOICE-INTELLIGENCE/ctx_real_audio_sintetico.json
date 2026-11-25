@@ -1,0 +1,218 @@
+[
+ {
+  "pregunta": "¿Cuántos camareros necesitas?",
+  "dicho": "Tres.",
+  "stt": "3",
+  "stt_s": 0.85,
+  "cerebro_s": 4.09,
+  "respuesta": "Perfecto, ya sé que necesitas 3 camareros. ¿Podrías contarme un poco sobre tu negocio para que pueda asesorarte mejor?",
+  "estado": {
+   "slots": {},
+   "workers": {
+    "camarero": 3
+   },
+   "role": "employer"
+  },
+  "ok": true
+ },
+ {
+  "pregunta": "¿Qué turno prefieres?",
+  "dicho": "Por la mañana.",
+  "stt": "por la mañana.",
+  "stt_s": 0.91,
+  "cerebro_s": 3.11,
+  "respuesta": "Perfecto, ya tenemos tu preferencia para la mañana. ¿Estás buscando trabajo o necesitas contratar personal para tu empresa?",
+  "estado": {
+   "slots": {
+    "schedule": "mañana"
+   },
+   "workers": {},
+   "role": "unknown"
+  },
+  "ok": false
+ },
+ {
+  "pregunta": "¿Qué turno prefieres?",
+  "dicho": "Mejor por la tarde.",
+  "stt": "Mejor por la tarde.",
+  "stt_s": 1.1,
+  "cerebro_s": 2.96,
+  "respuesta": "Perfecto, ya tenemos tu preferencia para la tarde. ¿Estás buscando trabajo o necesitas contratar personal para tu empresa?",
+  "estado": {
+   "slots": {
+    "schedule": "tarde"
+   },
+   "workers": {},
+   "role": "unknown"
+  },
+  "ok": true
+ },
+ {
+  "pregunta": "¿Tienes experiencia?",
+  "dicho": "No estoy seguro.",
+  "stt": "No estoy seguro.",
+  "stt_s": 1.01,
+  "cerebro_s": 3.0,
+  "respuesta": "Entiendo, ¿puedes contarme un poco sobre tu negocio o qué tipo de ayuda estás buscando?",
+  "estado": {
+   "slots": {
+    "experience": "no seguro"
+   },
+   "workers": {},
+   "role": "unknown"
+  },
+  "ok": true
+ },
+ {
+  "pregunta": "¿Dónde está el negocio?",
+  "dicho": "Corralejo.",
+  "stt": "lejos.",
+  "stt_s": 0.9,
+  "cerebro_s": 2.77,
+  "respuesta": "Entiendo, ¿puedes contarme un poco más sobre tu negocio y en qué necesitas ayuda?",
+  "estado": {
+   "slots": {},
+   "workers": {},
+   "role": "unknown"
+  },
+  "ok": false
+ },
+ {
+  "pregunta": "¿Qué tipo de negocio tienes?",
+  "dicho": "Un hotel.",
+  "stt": "un hotel.",
+  "stt_s": 0.94,
+  "cerebro_s": 3.75,
+  "respuesta": "¿Podrías contarme más sobre tus necesidades específicas, como si estás buscando mejorar tu presencia en línea o contratar personal para el hotel?",
+  "estado": {
+   "slots": {
+    "business": "hotel"
+   },
+   "workers": {},
+   "role": "unknown"
+  },
+  "ok": true
+ },
+ {
+  "pregunta": "¿Cuál es tu cargo?",
+  "dicho": "Soy el director.",
+  "stt": "Soy el director.",
+  "stt_s": 0.88,
+  "cerebro_s": 2.97,
+  "respuesta": "Entendido, eres el director. ¿En qué puedo ayudarte hoy, en relación con tu negocio o tu equipo?",
+  "estado": {
+   "slots": {
+    "cargo": "director"
+   },
+   "workers": {},
+   "role": "unknown"
+  },
+  "ok": true
+ },
+ {
+  "pregunta": "¿Cuántos camareros necesitas?",
+  "dicho": "Tres.",
+  "stt": "",
+  "stt_s": 0.86,
+  "cerebro_s": 2.77,
+  "respuesta": "¿Ya estás en la isla o necesitas que te ayudemos con el proceso de contratación?",
+  "estado": {
+   "slots": {},
+   "workers": {},
+   "role": "unknown"
+  },
+  "ok": false
+ },
+ {
+  "pregunta": "¿Qué turno prefieres?",
+  "dicho": "Por la mañana.",
+  "stt": "por la mañana.",
+  "stt_s": 0.95,
+  "cerebro_s": 3.17,
+  "respuesta": "Perfecto, mañana por la mañana está bien. ¿En qué área te podemos ayudar hoy, en trabajo o promoción de tu negocio?",
+  "estado": {
+   "slots": {
+    "schedule": "mañana"
+   },
+   "workers": {},
+   "role": "unknown"
+  },
+  "ok": false
+ },
+ {
+  "pregunta": "¿Qué turno prefieres?",
+  "dicho": "Mejor por la tarde.",
+  "stt": "Mejor por la tarde.",
+  "stt_s": 0.92,
+  "cerebro_s": 2.9,
+  "respuesta": "Perfecto, mañana por la tarde está bien. ¿Estás buscando empleo o necesitas contratar personal para tu negocio?",
+  "estado": {
+   "slots": {
+    "schedule": "tarde"
+   },
+   "workers": {},
+   "role": "unknown"
+  },
+  "ok": true
+ },
+ {
+  "pregunta": "¿Tienes experiencia?",
+  "dicho": "No estoy seguro.",
+  "stt": "No estoy seguro.",
+  "stt_s": 0.91,
+  "cerebro_s": 2.85,
+  "respuesta": "Entiendo, ¿puedes contarme un poco sobre tu negocio o en qué te podemos ayudar?",
+  "estado": {
+   "slots": {
+    "experience": "no seguro"
+   },
+   "workers": {},
+   "role": "unknown"
+  },
+  "ok": true
+ },
+ {
+  "pregunta": "¿Dónde está el negocio?",
+  "dicho": "Corralejo.",
+  "stt": "por alejo.",
+  "stt_s": 0.88,
+  "cerebro_s": 2.57,
+  "respuesta": "¿Estás buscando trabajo en alguna empresa en particular o en general por la zona de Alejo?",
+  "estado": {
+   "slots": {},
+   "workers": {},
+   "role": "unknown"
+  },
+  "ok": false
+ },
+ {
+  "pregunta": "¿Qué tipo de negocio tienes?",
+  "dicho": "Un hotel.",
+  "stt": "una del",
+  "stt_s": 0.88,
+  "cerebro_s": 2.43,
+  "respuesta": "¿Perteneces a un restaurante, hotel o empresa turística?",
+  "estado": {
+   "slots": {},
+   "workers": {},
+   "role": "unknown"
+  },
+  "ok": false
+ },
+ {
+  "pregunta": "¿Cuál es tu cargo?",
+  "dicho": "Soy el director.",
+  "stt": "Soy el director.",
+  "stt_s": 0.9,
+  "cerebro_s": 2.87,
+  "respuesta": "Entendido, eres el director. ¿En qué puedo ayudarte hoy, con respecto a tu negocio o a la búsqueda de personal para tu empresa?",
+  "estado": {
+   "slots": {
+    "cargo": "director"
+   },
+   "workers": {},
+   "role": "unknown"
+  },
+  "ok": true
+ }
+]

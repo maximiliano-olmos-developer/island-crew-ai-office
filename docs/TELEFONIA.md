@@ -77,6 +77,37 @@ Resultados posibles: **PASS** (verificado en una prueba real), **FAIL**, **NOT T
 | Entrantes desde números públicos | No configurado: requiere un operador SIP (trunk) y un número | De pago (operador) |
 | Salientes a números públicos | No configurado | De pago (operador) |
 
+## Centro de atención entrante (v1.2)
+
+Solo llamadas **entrantes**: ningún agente tiene herramienta para llamar hacia fuera (lo comprueba una prueba automática).
+
+| Ext. | Agente | Especialidad |
+|---|---|---|
+| 100 | Maya | Recepción: entiende qué necesitas y te pasa al especialista |
+| 101 | Aurora | Dirección: peticiones complejas y escalados |
+| 200 | Marc | Consultor de clientes (Ventas) |
+| 300 | Olivia | Clientes actuales, proyectos y soporte |
+| 400 | Alex | Estrategia de marketing |
+| 410 | Sofía | Redes sociales |
+| 420 | Julián | Publicidad |
+| 430 | Emma | Diseño y marca |
+| 440 | Lucas | Vídeo y audiovisual |
+| 510 | Noah | Webs y soluciones digitales |
+| 800 | Patricia | Empleo y selección (candidatos y restaurantes) |
+
+Qué hace cada agente durante una llamada (todo real y registrado):
+
+- **Transferir a otro agente IA** con un resumen: el siguiente no vuelve a preguntar lo ya dicho.
+- **Consultar a otro especialista sin transferir** (el llamante oye «dame un momento…»); máximo 3 consultas por llamada, con tiempo límite, y quedan en Mensajes.
+- **Pasar a una persona real** de *Centralita → Equipo humano*: solo si su softphone está conectado y está en horario. Si no contesta en 25 s, la llamada vuelve al agente IA, que ofrece devolución.
+- **Crear un brief** (web, vídeo, marketing, redes, publicidad, diseño, selección…) solo con lo que dijo el cliente; lo desconocido queda como «pendiente».
+- **Varias necesidades en una llamada**: lo que no se atendió en la llamada se convierte en una tarea de seguimiento para su departamento al colgar.
+- **Departamento no disponible**: toma el mensaje y pide la devolución para ese departamento; nunca transfiere a otro sin permiso.
+
+Rol al teléfono, voces (lista por preferencia), velocidad y destinos de transferencia: **Agentes → ficha → Editar → 📞 Llamadas**. Resumen en **Centralita → Agentes de voz**.
+
+Voces: se usan las voces gratuitas de macOS. Con solo Mónica y Paulina instaladas varios agentes comparten voz (cambia la velocidad). Para que cada uno suene distinto descarga más voces en español: *Ajustes del Sistema → Accesibilidad → Contenido leído → Voz del sistema → Gestionar voces*.
+
 ## Grabación y privacidad
 
 Desactivada por defecto. Si la activas (Centralita → Ajustes), por defecto se avisa al llamante. Retención configurable de grabaciones y transcripciones; acceso y borrado auditados. Antes de grabar o transcribir llamadas de clientes revisa RGPD/LOPDGDD (información y base legal).
@@ -85,6 +116,7 @@ Desactivada por defecto. Si la activas (Centralita → Ajustes), por defecto se 
 
 - **Panel: DESCONECTADA** → menú Centralita → Arrancar. Si falla, mira `colima status -p ico` y `docker --context colima-ico logs ico-asterisk`.
 - **«Asterisk no alcanza la oficina en 192.168.5.2»** → la oficina debe estar abierta. Si sigue fallando, prueba en `.env` `ICO_PBX_HOST_FROM_VM=host.lima.internal` y reinicia la oficina.
+- **El softphone dice «llamada fallida» y Asterisk no ve nada** (`pjsip show history` vacío) → el softphone no tiene micrófono. El Mac mini no trae micro: conecta unos AirPods o un micro y elígelo en los ajustes de audio del softphone; permite el micrófono en Ajustes del Sistema → Privacidad.
 - **Linphone no registra** → comprueba la IP del Panel (cambia si se recrea la VM) y que el transporte sea UDP.
 - **Se oye a la IA pero no te entiende** → instala la voz: `bash scripts/install_voice.sh`.
 - **Respuestas lentas** → mira la latencia por llamada (Llamadas → ficha). Baja «Llamadas IA simultáneas» a 1 o usa el modelo de 3B.

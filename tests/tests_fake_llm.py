@@ -35,12 +35,41 @@ async def fake_llm(model, messages, json_mode, temperature):
         return json.dumps({"deliverable": "# Informe final\n\n" + "Resultados consolidados de todos los departamentos. " * 5,
                            "summary": "Proyecto completado."})
 
-    if "llamada telefónica" in user:
-        last = user.rsplit("Cliente:", 1)[-1].lower()
-        if "factura" in last and "(extensión 700)" not in user:
-            return json.dumps({"reply": "Te paso con Administración.", "transfer_to": "ADMIN",
-                               "summary_for_transfer": "el cliente pregunta por una factura de octubre", "end_call": False})
-        return json.dumps({"reply": "Entendido, lo reviso ahora mismo.", "transfer_to": None, "end_call": False})
+    if "Consulta interna de" in user:
+        return json.dumps({"answer": "Sí: un reel corto de 20 segundos para Instagram encaja bien con esa campaña."})
+
+    if "Has consultado internamente" in user:
+        return json.dumps({"reply": "He hablado con nuestro productor de vídeo: un reel corto para Instagram encajaría muy bien."})
+
+    if "Llamada entrante en tu extensión" in user:
+        user = user.replace("Campos de tu respuesta: los indicados", "Campos de tu respuesta")
+        ext = re.search(r"Llamada entrante en tu extensión (\d+)", user).group(1)
+        last = user.rsplit("Cliente:", 1)[-1].split("\n", 1)[0].split("Campos de tu respuesta")[0].split("Responde SOLO JSON")[0].lower()  # solo la línea del cliente
+        base = {"transfer_to": None, "end_call": False, "intents": []}
+        if "marketing" in last and "campaña en" in last:  # imita el fallo real: el modelo intenta pasarla a otro departamento
+            return json.dumps({**base, "reply": "Marketing está inactivo. Te paso con Atención al cliente.", "transfer_to": "SUPPORT",
+                               "summary_for_transfer": "quiere una campaña de marketing"})
+        if "factura" in last and ext != "700":
+            return json.dumps({**base, "reply": "Te paso con Administración.", "transfer_to": "ADMIN", "intents": ["ADMIN"],
+                               "summary_for_transfer": "el cliente pregunta por una factura de octubre"})
+        if "persona " in last or last.rstrip().endswith("persona"):
+            return json.dumps({**base, "reply": "Te paso con una persona del equipo.", "transfer_to": "HUMAN:1",
+                               "summary_for_transfer": "quiere hablar con una persona"})
+        if "web" in last and ext == "100":
+            return json.dumps({**base, "reply": "Nuestro especialista web es la persona adecuada, te paso.", "transfer_to": "WEB",
+                               "intents": ["WEB"], "summary_for_transfer": "quiere una web para su restaurante"})
+        if "carta y reservas" in last:
+            return json.dumps({**base, "reply": "Perfecto, con eso preparo el brief.", "intents": ["WEB"],
+                               "brief": {"department": "WEB", "title": "Web restaurante Corralejo",
+                                         "collected": {"negocio": "restaurante en Corralejo", "funciones": "carta y reservas",
+                                                       "presupuesto": "desconocido"},
+                                         "missing": ["dominio", "fotos"]}})
+        if "vídeo" in last and ext == "400":
+            return json.dumps({**base, "reply": "Déjame comprobarlo.", "consult": {"department": "VIDEO", "question": "¿Encaja un vídeo?"}})
+        if "personal" in last and "marketing" in last:
+            return json.dumps({**base, "reply": "Te paso con empleo y dejo nota a marketing.", "transfer_to": "HR",
+                               "intents": ["HR", "MARKETING"], "summary_for_transfer": "restaurante que busca camarero y promoción"})
+        return json.dumps({**base, "reply": "Entendido, lo reviso ahora mismo."})
 
     if "Propón valores" in user:
         fields = re.search(r"Rellena SOLO estos campos: \[(.*?)\]", user).group(1)
@@ -75,7 +104,7 @@ PHRASES = {1: "Hola, llamo por una factura de octubre", 2: "Quiero pedir informa
            3: "Necesito ayuda con mi pedido"}
 
 
-def tone(amplitude: int, seconds: float, freq: float = 300.0) -> bytes:
+def tone(amplitude: int, seconds: float, freq: float = 1000.0) -> bytes:
     n = int(8000 * seconds)
     return b"".join(struct.pack("<h", int(amplitude * math.sin(2 * math.pi * freq * i / 8000))) for i in range(n))
 

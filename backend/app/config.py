@@ -2,7 +2,7 @@
 import os
 from pathlib import Path
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -20,7 +20,23 @@ def _load_env_file() -> None:
 
 _load_env_file()
 
-DATA_DIR = Path(os.environ.get("ICO_DATA_DIR", str(ROOT / "data")))
+DATA_FALLBACK = None  # ruta del disco externo configurado si no está conectado (se usa la carpeta interna y se avisa en la app)
+
+
+def _data_dir() -> Path:
+    if os.environ.get("ICO_DATA_DIR"):
+        return Path(os.environ["ICO_DATA_DIR"])
+    ptr = ROOT / ".data_location"  # lo escribe «Trasladar al disco externo»
+    if ptr.exists():
+        global DATA_FALLBACK
+        p = Path(ptr.read_text(encoding="utf-8").strip())
+        if p.is_dir() and (p / "office.db").exists() and os.access(p, os.W_OK):
+            return p
+        DATA_FALLBACK = str(p)  # disco desconectado: nunca se crea una base vacía allí
+    return ROOT / "data"
+
+
+DATA_DIR = _data_dir()
 DB_PATH = Path(os.environ.get("ICO_DB_PATH", str(DATA_DIR / "office.db")))
 KNOWLEDGE_DIR = DATA_DIR / "knowledge"
 DELIVERABLES_DIR = DATA_DIR / "deliverables"
@@ -46,6 +62,8 @@ DEFAULTS = {
     "max_tasks_per_root": "12",
     "max_retries": "2",
     "llm_timeout_s": "240",
+    "llm_num_ctx": "8192",      # UN solo contexto para todas las peticiones: si cambia, Ollama recarga el modelo (15-30 s)
+    "llm_keep_alive": "12h",     # cuánto tiempo sigue cargado el modelo sin uso (se renueva con cada petición)
     "max_messages_per_task": "30",
     "emergency_stop": "0",
     "calls_enabled": "1",
@@ -62,8 +80,10 @@ DEFAULTS = {
     "human_hours": "1-5 09:00-18:00",
     "pbx_autostart": "1",
     "llm_force_offline": "0",
+    "mic_device": "",
+    "calls_priority": "1",
 }
-TEXT_SETTINGS = {"default_model", "human_hours"}
+TEXT_SETTINGS = {"default_model", "human_hours", "mic_device"}
 
 PBX_DIR = DATA_DIR / "pbx"
 RECORDINGS_DIR = CALLS_DIR / "recordings"

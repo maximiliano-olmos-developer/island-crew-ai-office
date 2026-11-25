@@ -17,7 +17,7 @@ import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-from . import agents, config, db, events
+from . import agents, brand, config, db, events
 
 CONF_DIR = config.PBX_DIR / "conf"
 SOUNDS_DIR = config.PBX_DIR / "sounds"
@@ -176,7 +176,7 @@ def ensure_sounds() -> List[str]:
     from . import voice
     texts = {
         "espera": "Todos nuestros asistentes están atendiendo otras llamadas. Por favor, no cuelgues: te atenderemos enseguida.",
-        "fuera_servicio": "Hola, has llamado a Island Crew. Nuestro asistente no está disponible en este momento. Deja tu mensaje después de la señal y te devolveremos la llamada.",
+        "fuera_servicio": brand.t("Hola, has llamado a Island Crew. Nuestro asistente no está disponible en este momento. Deja tu mensaje después de la señal y te devolveremos la llamada."),
         "test_hola": "Hola, buenas tardes. Quería información sobre vuestros servicios de marketing para restaurantes.",
         "test_ventas": "Hola. Quiero hablar con el departamento de ventas, por favor, para pedir un presupuesto.",
         "test_marketing": "Hola. Necesito hablar con marketing para una campaña en Lanzarote.",
@@ -195,6 +195,9 @@ def ensure_sounds() -> List[str]:
 
 # ---------------- Arranque / parada ----------------
 async def start(token: str) -> Dict[str, Any]:
+    if os.environ.get("ICO_DATA_DIR") and not os.environ.get("ICO_ALLOW_PBX"):
+        # pruebas / datos temporales: NUNCA recrear el contenedor real de Asterisk (lo dejaba apuntando a una carpeta temporal)
+        raise RuntimeError("Centralita real bloqueada con ICO_DATA_DIR temporal (pruebas)")
     async with _op_lock:
         inst = installed()
         if not (inst["colima"] and inst["docker"]):
@@ -219,6 +222,7 @@ async def start(token: str) -> Dict[str, Any]:
             "run", "-d", "--name", config.PBX_CONTAINER, "--restart", "unless-stopped", "--network", "host",
             "--add-host", f"host.lima.internal:{config.PBX_HOST_FROM_VM}",
             "-v", f"{CONF_DIR}:/etc/asterisk/ico:ro",
+            "-v", f"{DOCKERFILE_DIR / 'conf' / 'extensions.conf'}:/etc/asterisk/extensions.conf:ro",
             "-v", f"{SOUNDS_DIR}:/var/lib/asterisk/sounds/ico:ro",
             "-v", f"{config.RECORDINGS_DIR}:/var/spool/asterisk/monitor/ico",
             "-v", f"{VOICEMAIL_DIR}:/var/spool/asterisk/voicemail",
@@ -361,8 +365,8 @@ def registered_users() -> List[str]:
 
 
 # ---------------- Horario de atención humana ----------------
-def within_hours(now: Optional[float] = None) -> bool:
-    spec = db.get_setting("human_hours") or "1-5 09:00-18:00"
+def within_hours(now: Optional[float] = None, spec: Optional[str] = None) -> bool:
+    spec = spec or db.get_setting("human_hours") or "1-5 09:00-18:00"
     try:
         days, hours = spec.split()
         d0, d1 = (int(x) for x in days.split("-"))
@@ -375,9 +379,11 @@ def within_hours(now: Optional[float] = None) -> bool:
 
 
 def route(ext: str) -> str:
-    """AI | QUEUE | OWNER | MSG — decisión real según disponibilidad."""
+    """AI | QUEUE | OWNER | HUMAN | MSG — decisión real según disponibilidad."""
     if ext in ("0", "owner"):
         return "OWNER"
+    if db.one("SELECT id FROM staff WHERE sip_username=? AND enabled=1", (ext,)):
+        return "HUMAN"  # transferencia de un agente IA a una persona configurada del equipo
     if db.setting_int("emergency_stop") or not db.setting_int("calls_enabled"):
         return "MSG"
     dep = db.one("SELECT * FROM departments WHERE extension=?", (ext,))

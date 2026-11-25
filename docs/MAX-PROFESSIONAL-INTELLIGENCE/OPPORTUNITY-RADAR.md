@@ -1,0 +1,5 @@
+# Opportunity Radar — estado (2026-11-23)
+Hecho (tests automáticos, 74 en total OK): importación manual de ofertas (texto, URL pegada), normalización determinista (certificaciones, años, idiomas y nivel, titulación, carné, permiso, salario, remoto), huella y agrupación de duplicados con todas las URL, match explicable por 8 componentes con pesos configurables (25/20/15/15/10/5/5/5) y evidencia por componente, requisitos críticos clasificados (VERIFIED MATCH / PARTIAL / NOT VERIFIED / DOES NOT MATCH / UNKNOWN), recomendación que un requisito crítico no cumplido o sin verificar impide llegar a APPLY NOW, historial de estados que nunca se sobrescribe, KPIs solo con conteos reales. Todo en career.db aislado; la oferta es dato no confiable.
+NO hecho: conectores a portales/empresas/APIs (estado NEEDS CONFIGURATION, sin probar), CV Adaptation Studio, Skill Gap/Academy, Market Intelligence, Career Advisor, automatizaciones, vista de UI probada con clics.
+Limitaciones: el match usa reglas léxicas (no semánticas); los años de experiencia NDT salen de fechas del CV con discrepancias sin resolver; preferencias y otros datos usan valor neutro 50.
+Coste: ninguno (local).

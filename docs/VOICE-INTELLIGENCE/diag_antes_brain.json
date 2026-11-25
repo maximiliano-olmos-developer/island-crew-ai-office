@@ -1,0 +1,142 @@
+{
+ "brain": [
+  {
+   "grupo": "identidad",
+   "entrada": "ref",
+   "texto": "Soy Maximiliano.",
+   "respuesta": "Mucho gusto, Maximiliano. ¿Podrías indicarme la empresa para la que buscas personal y el puesto específico?",
+   "usa_nombre": true,
+   "vuelve_a_preguntar_nombre": false,
+   "estado_nombre": {}
+  },
+  {
+   "grupo": "identidad",
+   "entrada": "ref",
+   "texto": "Me llamo Maximiliano.",
+   "respuesta": "Mucho gusto, Maximiliano. ¿Podrías indicarme la empresa para la que buscas personal y el puesto específico?",
+   "usa_nombre": true,
+   "vuelve_a_preguntar_nombre": false,
+   "estado_nombre": {}
+  },
+  {
+   "grupo": "identidad",
+   "entrada": "ref",
+   "texto": "Maximiliano Olmos, encantado.",
+   "respuesta": "Mucho gusto, Maximiliano. ¿Podrías indicarme la empresa para la que buscas personal y el puesto específico?",
+   "usa_nombre": true,
+   "vuelve_a_preguntar_nombre": false,
+   "estado_nombre": {}
+  },
+  {
+   "grupo": "identidad",
+   "entrada": "ref",
+   "texto": "Sí, soy yo, Maximiliano.",
+   "respuesta": "Maximiliano, ¿en qué puedo ayudarte hoy con respecto a una persona concreta? ¿Cuál es la empresa y el puesto que te interesa?",
+   "usa_nombre": true,
+   "vuelve_a_preguntar_nombre": false,
+   "estado_nombre": {}
+  },
+  {
+   "grupo": "identidad",
+   "entrada": "ref",
+   "texto": "Maximiliano Olmos Sánchez.",
+   "respuesta": "Maximiliano, ¿puedes contarme cuál es la empresa y el puesto para el que buscas personal?",
+   "usa_nombre": true,
+   "vuelve_a_preguntar_nombre": false,
+   "estado_nombre": {}
+  },
+  {
+   "grupo": "identidad",
+   "entrada": "ref",
+   "texto": "Mi nombre es Maximiliano Olmos.",
+   "respuesta": "Mucho gusto, Maximiliano. ¿Podrías indicarme la empresa para la que buscas personal y el puesto que ofreces?",
+   "usa_nombre": true,
+   "vuelve_a_preguntar_nombre": false,
+   "estado_nombre": {}
+  },
+  {
+   "grupo": "identidad",
+   "entrada": "ref",
+   "texto": "Puedes llamarme Maximiliano.",
+   "respuesta": "Mucho gusto, Maximiliano. ¿Podrías indicarme la empresa para la que buscas personal y el puesto que ofreces?",
+   "usa_nombre": true,
+   "vuelve_a_preguntar_nombre": false,
+   "estado_nombre": {}
+  },
+  {
+   "grupo": "identidad",
+   "entrada": "ref",
+   "texto": "Maximiliano, sí.",
+   "respuesta": "Maximiliano, ¿en qué empresa estás interesado para contratar personal y qué puesto buscas exactamente?",
+   "usa_nombre": true,
+   "vuelve_a_preguntar_nombre": false,
+   "estado_nombre": {}
+  },
+  {
+   "grupo": "respuesta_corta",
+   "pregunta_agente": "¿Cuántos camareros necesitas?",
+   "texto": "Tres.",
+   "respuesta": "Tres camareros. ¿Podrías contarme un poco más sobre tu negocio para que pueda ayudarte mejor?"
+  },
+  {
+   "grupo": "respuesta_corta",
+   "pregunta_agente": "¿Dónde es?",
+   "texto": "En Fuerteventura.",
+   "respuesta": "Perfecto, ¿estás buscando trabajo o necesitas contratar personal para tu negocio en Fuerteventura?"
+  },
+  {
+   "grupo": "respuesta_corta",
+   "pregunta_agente": "¿Para cuándo?",
+   "texto": "Por la mañana.",
+   "respuesta": "¿Necesitas que lo anote para ti?"
+  },
+  {
+   "grupo": "respuesta_corta",
+   "pregunta_agente": "¿Cuál prefieres, la opción uno o la dos?",
+   "texto": "El segundo.",
+   "respuesta": "Perfecto, necesitas nuestro servicio de reclutamiento. ¿Podrías contarme un poco más sobre el puesto que buscas llenar?"
+  },
+  {
+   "grupo": "respuesta_corta",
+   "pregunta_agente": "¿Quieres seguir con esa opción?",
+   "texto": "Sí.",
+   "respuesta": "Perfecto, ¿puedes contarme un poco sobre tu negocio y qué necesitas hoy?"
+  },
+  {
+   "grupo": "respuesta_corta",
+   "pregunta_agente": "¿Necesitas algo más?",
+   "texto": "No.",
+   "respuesta": "Genial, ¡que tengas un buen día!"
+  },
+  {
+   "grupo": "respuesta_corta",
+   "pregunta_agente": "¿Cuándo te viene bien?",
+   "texto": "El martes, creo.",
+   "respuesta": "Perfecto, el martes está bien. ¿A qué hora te conviene más?"
+  },
+  {
+   "grupo": "respuesta_corta",
+   "pregunta_agente": "¿Tienes experiencia?",
+   "texto": "No estoy seguro.",
+   "respuesta": "¿Buscas trabajo o necesitas personal para tu empresa?"
+  },
+  {
+   "grupo": "intencion",
+   "texto": "Me han llamado porque quieren ofrecerme un puesto de trabajo.",
+   "respuesta": "Entiendo, ¿ya estás en la isla y qué tipo de trabajo buscas?",
+   "rol": "unknown"
+  },
+  {
+   "grupo": "intencion",
+   "texto": "Llamo de parte de una empresa que quiere hablar con Maximiliano para ofrecerle trabajo.",
+   "respuesta": "Tomaré nota y le avisaré a Maximiliano para que pueda contactar con usted. ¿Podría saber el nombre de la empresa y el mejor momento para alcanzar a Maximiliano?",
+   "rol": "personal_inquiry"
+  },
+  {
+   "grupo": "intencion",
+   "texto": "Oye, que tenemos una vacante y nos gustaría que se pasara por aquí.",
+   "respuesta": "Perfecto, ¿podrías contarme un poco más sobre el puesto vacante?",
+   "rol": "unknown"
+  }
+ ]
+}

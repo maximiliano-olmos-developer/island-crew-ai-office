@@ -8,6 +8,7 @@ import pytest
 
 TMP = tempfile.mkdtemp(prefix="ico_test_")
 os.environ["ICO_DATA_DIR"] = TMP
+os.environ["ICO_STT_BACKEND"] = "faster"  # las pruebas nunca arrancan el reconocedor MLX
 os.environ["ICO_BACKUP_DIR"] = str(Path(TMP) / "backups")
 os.environ["OLLAMA_URL"] = "http://127.0.0.1:9"  # nunca hablar con un Ollama real en las pruebas
 import socket as _s
@@ -41,3 +42,14 @@ def wait_for(fn, timeout=20.0, every=0.2):
             return last
         time.sleep(every)
     raise AssertionError(f"Condición no cumplida a tiempo; último valor: {last}")
+
+
+import asyncio as _asyncio
+import pytest as _pytest
+
+
+@_pytest.fixture(autouse=True)
+def _fresh_event_loop():
+    """asyncio.run() (usado en algunos tests) deja el hilo principal sin bucle y rompe los tests siguientes que lo piden."""
+    _asyncio.set_event_loop(_asyncio.new_event_loop())
+    yield
