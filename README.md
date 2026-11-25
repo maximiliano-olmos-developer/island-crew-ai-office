@@ -4,7 +4,7 @@
 
 **Your AI virtual office and phone switchboard with a voice receptionist — running on your own Mac.**
 
-[![English](https://img.shields.io/badge/🇬🇧_English-ACTIVE-1f6feb?style=for-the-badge)](README.md) [![Español](https://img.shields.io/badge/🇪🇸_Español-CAMBIAR-555?style=for-the-badge)](README.es.md)
+[![English](https://img.shields.io/badge/🇬🇧_English-ACTIVE-1f6feb?style=for-the-badge)](README.md) [![Español](https://img.shields.io/badge/🇪🇸_Español-SWITCH-555?style=for-the-badge)](README.es.md)
 
 ![Python](https://img.shields.io/badge/Python-FastAPI-3776AB?logo=python&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-local-003B57?logo=sqlite&logoColor=white)
