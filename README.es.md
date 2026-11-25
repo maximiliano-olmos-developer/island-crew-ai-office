@@ -1,45 +1,122 @@
 <div align="center">
 
-<img src="docs/assets/logo.png" alt="Island Crew AI Office" width="220">
+<img src="docs/assets/logo.png" alt="Island Crew AI Office" width="200">
 
 # 🏝️ ISLAND CREW AI OFFICE
 
 **Tu oficina virtual de IA y centralita telefónica con recepcionista de voz — en tu propio Mac.**
 
-[![English](https://img.shields.io/badge/🇬🇧_English-CAMBIAR-555?style=for-the-badge)](README.md) [![Español](https://img.shields.io/badge/🇪🇸_Español-ACTIVO-c8102e?style=for-the-badge)](README.es.md)
+[![English](https://img.shields.io/badge/🇬🇧-English-555555?style=for-the-badge)](README.md) [![Español](https://img.shields.io/badge/🇪🇸-Español-1f6feb?style=for-the-badge)](README.es.md) [![Deutsch](https://img.shields.io/badge/🇩🇪-Deutsch-555555?style=for-the-badge)](README.de.md)
 
-![Python](https://img.shields.io/badge/Python-FastAPI-3776AB?logo=python&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-local-003B57?logo=sqlite&logoColor=white)
-![Asterisk](https://img.shields.io/badge/Asterisk-PBX-F68F1E)
-![Ollama](https://img.shields.io/badge/Ollama-local%20AI-000000)
-![Platform](https://img.shields.io/badge/macOS-Apple%20Silicon-lightgrey?logo=apple)
-![Languages](https://img.shields.io/badge/voice-ES%20%7C%20EN%20%7C%20DE-success)
+<img src="docs/assets/banner-es.jpg" alt="Island Crew Centralita" width="900">
+
+<sub>Imagen promocional conceptual: pantallas y cifras ilustrativas.</sub>
+
+[Qué es](#a-what) · [Cómo funciona](#a-how) · [Hardware](#a-hw) · [Capturas](#a-shots) · [Descargas](#a-dl) · [Centralita](#a-pbx) · [Estado](#a-status)
+
+[![Mac](https://img.shields.io/badge/⬇-Mac_chip_Apple-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MAXIMILIANOGROSS/island-crew-ai-office/releases/tag/v1.2.0) [![Windows](https://img.shields.io/badge/⬇-Windows_10%2F11-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MAXIMILIANOGROSS/island-crew-ai-office/releases/tag/v1.2.0)
+
+![Python](https://img.shields.io/badge/Python-FastAPI-3776AB?logo=python&logoColor=white) ![Asterisk](https://img.shields.io/badge/Asterisk-PBX-F68F1E) ![Ollama](https://img.shields.io/badge/Ollama-local%20AI-000000) ![Voice](https://img.shields.io/badge/voice-ES%20%7C%20EN%20%7C%20DE-success) ![Version](https://img.shields.io/badge/version-1.2.0-blue)
 
 </div>
 
 ---
+
+<a id="a-what"></a>
 
 ## ✨ ¿Qué es?
 
-Una CEO IA y un orquestador reciben tus instrucciones, las reparten entre **16 departamentos y 53 agentes**, los agentes trabajan con IA, se piden ayuda entre ellos, sus entregables se verifican y todo queda registrado. Además incluye una **centralita Asterisk real** con **Maya**, una recepcionista de voz que atiende primero. **Cada uno de los 53 agentes tiene su propia extensión, personalidad y voz**; Maya es solo la puerta de entrada.
+**Island Crew AI Office** es un software que convierte tu ordenador en una **oficina virtual con inteligencia artificial** y en una **centralita telefónica con recepcionista de voz**. Una CEO IA y un orquestador reciben tus instrucciones y las reparten entre **16 departamentos y 53 agentes**; los agentes trabajan, se piden ayuda, sus entregables se verifican y todo queda registrado. Además, **Maya** (extensión 100) atiende las llamadas, entiende lo que necesita quien llama y lo pasa al especialista adecuado.
 
 - 🏢 **Oficina completa**: CEO, orquestador, tareas, proyectos, memoria y conocimiento.
-- 📞 **Centralita real**: Asterisk + softphone SIP + agentes de voz IA con transferencias.
-- 🔒 **Local y privada**: los datos viven en tu Mac; parada de emergencia y auditoría.
-- 🗣️ **Voz en ES / EN / DE** con respuesta en streaming.
-- 💶 **Coste de software 0 €** (la nube usa planes gratuitos con límites).
+- 📞 **Centralita real** (Asterisk) con softphone y agentes de voz con transferencias.
+- 🔒 **Local y privada**: los datos viven en tu equipo; parada de emergencia y auditoría.
+- 🗣️ **Voz en español, inglés y alemán** con respuesta en streaming.
+- 💶 **Software gratuito**: la nube usa planes gratuitos con límites.
 
 <div align="center">
 
-<img src="docs/assets/centralita.jpg" alt="Interfaz de Island Crew AI Office" width="900">
-
-<sub>Imagen conceptual de la interfaz de la centralita. Las cifras mostradas son ilustrativas.</sub>
-
-<img src="docs/assets/equipo.jpg" alt="Equipo de agentes de Island Crew" width="900">
+<img src="docs/assets/equipo.jpg" alt="Island Crew agents" width="900">
 
 </div>
 
 ---
+
+<a id="a-how"></a>
+
+## 🧭 Cómo funciona
+
+| 1️⃣ Llama alguien | 2️⃣ Maya escucha y entiende | 3️⃣ El agente adecuado resuelve |
+|---|---|---|
+| Una persona llama (hoy, por softphone interno). | Maya transcribe, razona y responde con voz natural en el idioma de quien llama. | Si hace falta, transfiere a un agente especialista con un resumen; lo no resuelto se convierte en tarea. |
+
+```mermaid
+sequenceDiagram
+  participant C as Llamante
+  participant A as Asterisk
+  participant M as Maya
+  participant D as Agente del departamento
+  C->>A: Llama a la ext. 100
+  A->>M: Audio en tiempo real (AudioSocket)
+  M->>M: Voz → texto → IA → voz
+  M-->>C: Responde con voz natural
+  M->>D: Transfiere con resumen
+  D-->>C: Continúa la llamada
+```
+
+---
+
+<a id="a-hw"></a>
+
+## 🔌 Próximamente: el hardware
+
+![status](https://img.shields.io/badge/PRÓXIMAMENTE-F5B84A?style=for-the-badge)
+
+Estamos diseñando una **caja Island Crew AI Call Center**: un equipo dedicado, siempre encendido, que lleva la centralita y a Maya sin depender de tu ordenador, con entrada para **SIM y SIP** para recibir llamadas de teléfonos externos. Está en **fase de diseño**: la imagen es un concepto, todavía no hay unidades ni precio.
+
+<div align="center">
+
+<img src="docs/assets/hardware.jpg" alt="Island Crew hardware" width="800">
+
+<sub>Concepto del hardware Island Crew (no es un producto disponible).</sub>
+
+</div>
+
+---
+
+## 📊 Funciones y estado
+
+| Función | Estado |
+|---|---|
+| Recepción de llamadas (interna) | ✅ |
+| Agente IA Maya (ES / EN) | ✅ |
+| Alemán en llamada real | 🟡 probado solo con voces sintéticas |
+| Informes y trazabilidad (registro, informes diarios) | 🟡 |
+| Cumplimiento RGPD (avisos de grabación, retención) | 🟡 revisión legal pendiente |
+| Emails automáticos con el resumen de la llamada | 🔜 |
+| Agendas y citas | 🔜 |
+| Llamadas desde teléfonos externos (SIM / SIP) | 🔜 |
+| Sincronización en la nube | 🔜 |
+| Hardware Island Crew | 🔜 concepto |
+
+<sub>✅ disponible · 🟡 parcial · 🔜 en desarrollo / planificado</sub>
+
+```mermaid
+flowchart LR
+  n0["<b>✅ Ahora</b><br/>Oficina · 53 agentes · centralita interna · Maya ES/EN · instaladores Mac y Windows"]
+  n1["<b>🔜 Siguiente</b><br/>Emails y citas de Maya · número SIP para llamadas externas"]
+  n2["<b>🔜 Hardware</b><br/>Caja Island Crew con SIM/SIP"]
+  n3["<b>🔜 Después</b><br/>Revisión RGPD · sincronización en la nube · versión empresa"]
+  n0 --> n1 --> n2 --> n3
+  style n0 fill:#14532d,color:#fff,stroke:#22c55e
+  style n1 fill:#1e3a8a,color:#fff
+  style n2 fill:#1e3a8a,color:#fff
+  style n3 fill:#374151,color:#fff
+```
+
+---
+
+<a id="a-shots"></a>
 
 ## 📸 Capturas
 
@@ -60,28 +137,46 @@ Una CEO IA y un orquestador reciben tus instrucciones, las reparten entre **16 d
 
 ---
 
+<a id="a-dl"></a>
+
+## ⬇️ Descargas
+
+Versión **1.2.0**. El repositorio es privado: necesitas acceso para descargar.
+
+| | |
+|---|---|
+| 🍎 **Mac (chip Apple)** | `Island-Crew-AI-Office-1.2.0.dmg` |
+| 🪟 **Windows 10/11** | `Island-Crew-AI-Office-Setup-1.2.0.exe` |
+
+[➡️ Releases / v1.2.0](https://github.com/MAXIMILIANOGROSS/island-crew-ai-office/releases/tag/v1.2.0)
+
+> ⚠️ **Windows está sin probar en un PC real** y no incluye la centralita. Los instaladores no están firmados: macOS y Windows pueden avisar de «desarrollador no verificado».
+
+---
+
+<a id="a-pbx"></a>
+
 ## 🏗️ Cómo está construida la centralita
 
-Asterisk **no corre de forma nativa y fiable en macOS**, así que vive en una **VM Linux ligera (Colima, 2 CPU · 2 GB)** dentro del propio Mac. La oficina (FastAPI) corre en el Mac y Asterisk le habla por dos canales: HTTP para registro y enrutado, y **AudioSocket** (TCP) para el audio en tiempo real.
+Asterisk **no corre de forma nativa y fiable en macOS**, así que vive en una **VM Linux ligera (Colima, 2 CPU · 2 GB)** en el mismo Mac. La oficina (FastAPI) corre en el Mac y Asterisk le habla por HTTP (registro y enrutado) y por **AudioSocket** (audio en tiempo real).
 
 ```mermaid
 flowchart LR
   SP["Softphone (Mac)<br/>ext 1001"] -- "SIP / RTP (UDP)" --> AST
-  subgraph VM["Linux VM (Colima)"]
+  subgraph VM["Máquina virtual Linux"]
     AST["Asterisk 20<br/>PJSIP · queues · voicemail"]
   end
-  AST -- "HTTP: registration · routing" --> API
-  AST -- "AudioSocket TCP :9092<br/>8 kHz audio" --> AS
-  subgraph Mac["Mac (local)"]
-    API["Office (FastAPI)"] --- AS["AudioSocket server<br/>VAD → STT → LLM → TTS"]
+  AST -- "HTTP: registro y enrutado" --> API
+  AST -- "AudioSocket TCP 9092<br/>audio 8 kHz" --> AS
+  subgraph Mac["Mac"]
+    API["Oficina (FastAPI)"] --- AS["Servidor AudioSocket<br/>VAD → STT → LLM → TTS"]
   end
 ```
 
-- **Asterisk 20 (Alpine)** con PJSIP, colas, buzón de voz y grabación opcional.
-- **Red vzNAT**: el softphone del Mac habla directamente con la VM, sin reenvío de puertos UDP.
-- **AudioSocket** (módulo estándar) en lugar de un motor de voz extra: el cerebro y las transferencias ya son de la oficina.
-- Desde la VM, el Mac se alcanza en `192.168.5.2`; la oficina solo escucha en local.
-- **Cada departamento** tiene una cola de personas; si nadie contesta en 25 s, atiende su **agente de voz IA**.
+- **Asterisk 20** con PJSIP, colas, buzón de voz y grabación opcional.
+- **Red vzNAT**: el softphone del Mac habla directo con la VM, sin reenvío de puertos UDP.
+- **AudioSocket** en lugar de un motor de voz extra: el cerebro y las transferencias ya son de la oficina.
+- **Cada departamento** tiene cola de personas; si nadie contesta en 25 s, atiende su **agente de voz IA**.
 
 **Plan de numeración**
 
@@ -89,47 +184,48 @@ flowchart LR
 |---|---|
 | 100 | Recepción (Maya) |
 | 101 | Dirección |
-| 200–950 | Departamentos (ver tabla de agentes) |
+| 200–950 | Departamentos |
 | 0 | Una persona (softphone del propietario) |
 | 1001–1099 | Softphones |
 | *97 | Buzón de voz |
 
-**Qué puede hacer un agente durante una llamada**
+**Qué puede hacer un agente en una llamada**
 
-- Transferir a otro agente IA con un resumen (no vuelve a preguntar lo dicho).
+- Transferir a otro agente IA con un resumen.
 - Consultar a otro especialista sin transferir (máx. 3 por llamada).
 - Pasar a una persona real si su softphone está conectado y en horario.
 - Crear un brief con lo que dijo el cliente; lo desconocido queda «pendiente».
 - Convertir lo no atendido en una tarea de seguimiento al colgar.
 - Si el departamento no está disponible: toma mensaje y pide devolución.
 
-**Pruebas reales (A–I)**
-
-`scripts/test_telephony.sh` ejecuta registro SIP, llamada interna, recepción IA, transferencia, departamento no disponible, varias llamadas a la vez, IA caída, registro y reinicio. Cada prueba da PASS / FAIL / NOT TESTED / BLOCKED; nada se marca PASS por existir un archivo de configuración.
+`scripts/test_telephony.sh` ejecuta pruebas reales (A–I): registro SIP, llamada interna, recepción IA, transferencia, departamento no disponible, varias llamadas, IA caída, registro y reinicio. Nada se marca PASS por existir un archivo de configuración.
 
 ---
 
-<details>
-<summary><b>📞 Maya: la recepcionista de voz</b></summary>
+## 🧑‍💼  Los 53 agentes por departamento
 
-Flujo de una llamada:
-
+```mermaid
+pie showData title 53 agentes por departamento
+  "Recepción" : 1
+  "Dirección" : 2
+  "Ventas" : 5
+  "Atención al cliente" : 5
+  "Marketing" : 7
+  "Redes sociales" : 1
+  "Publicidad" : 1
+  "Diseño y marca" : 1
+  "Vídeo y audiovisual" : 1
+  "Desarrollo" : 7
+  "Web y soluciones digitales" : 1
+  "Investigación" : 5
+  "Administración" : 4
+  "Recursos humanos" : 4
+  "Finanzas" : 4
+  "Operaciones" : 4
 ```
-Phone → Asterisk → AudioSocket (8 kHz PCM) → VAD → STT → LLM (streaming) → TTS → caller
-```
-
-<img src="docs/assets/mascota.png" align="right" width="200" alt="Maya">
-
-- **STT**: Whisper (nube Groq, con respaldo local MLX / faster-whisper), detección automática ES/EN/DE.
-- **Cerebro**: modelos en la nube con rotación y respaldo local en Ollama.
-- **Voz**: Kokoro / voces de macOS; la primera frase se emite en streaming para reducir la espera.
-- **Robustez**: filtro de zumbidos, detección de fin de turno, caché caliente del modelo.
-- Maya conoce la web (islandcrew.es) y explica cómo subir el CV.
-
-</details>
 
 <details>
-<summary><b>🧑‍💼 Los 53 agentes por departamento</b></summary>
+<summary><b>📋  Los 53 agentes por departamento</b></summary>
 
 | Ext. | Departamento | Agentes |
 |---|---|---|
@@ -150,12 +246,31 @@ Phone → Asterisk → AudioSocket (8 kHz PCM) → VAD → STT → LLM (streamin
 | 900 | 💰 Finanzas | 4 |
 | 950 | ⚙️ Operaciones | 4 |
 
-Total: 53 agentes. Maya (ext. 100) es la recepcionista y los transfiere con contexto.
+Total: 53 agentes. Maya (ext. 100) los transfiere con contexto.
+
+</details>
+
+---
+
+<details>
+<summary><b>📞 Maya: la recepcionista de voz</b></summary>
+
+```
+Teléfono → Asterisk → AudioSocket (8 kHz PCM) → VAD → STT → LLM (streaming) → TTS → llamante
+```
+
+<img src="docs/assets/mascota.png" align="right" width="200" alt="Maya">
+
+- **STT**: Whisper (nube Groq, respaldo local MLX / faster-whisper), detección automática ES/EN/DE.
+- **Cerebro**: modelos en la nube con rotación y respaldo local en Ollama.
+- **Voz**: Kokoro / voces del sistema; la primera frase sale en streaming.
+- **Robustez**: filtro de zumbidos, fin de turno, caché caliente del modelo.
+- Maya conoce la web (islandcrew.es) y explica cómo subir el CV.
 
 </details>
 
 <details>
-<summary><b>🚀 Instalación</b></summary>
+<summary><b>🚀 Instalación desde el código</b></summary>
 
 Abre **Terminal** y pega:
 
@@ -163,10 +278,8 @@ Abre **Terminal** y pega:
 cd ~/callcenter/ISLAND_CREW_AI_OFFICE && bash scripts/install.sh
 ```
 
-El instalador revisa tu Mac, crea un entorno Python aislado, instala Ollama si falta, descarga el modelo local y crea la app **Island Crew AI Office**.
-
 - Voz (opcional): `bash scripts/install_voice.sh`
-- Centralita (Asterisk): `bash scripts/install_telephony.sh` — ver `docs/TELEFONIA.md`
+- Centralita: `bash scripts/install_telephony.sh` — ver `docs/TELEFONIA.md`
 
 </details>
 
@@ -178,42 +291,42 @@ Doble clic en el icono **Island Crew AI Office**. Al cerrar la ventana, la ofici
 | Acción | Comando |
 |---|---|
 | Arrancar (con ventana) | `scripts/start.sh` |
-| Arrancar como servicio 24/7 | `scripts/start.sh --sin-ventana` |
-| Apagar | `scripts/stop.sh` (`--ia` apaga también Ollama) |
+| Servicio 24/7 | `scripts/start.sh --sin-ventana` |
+| Apagar | `scripts/stop.sh` |
 | Estado / salud | `scripts/status.sh` |
 | Copia de seguridad | `scripts/backup.sh` |
 | Pruebas automáticas | `scripts/test.sh` |
 | Pruebas reales de la centralita | `scripts/test_telephony.sh` |
 
-Dirección local: `http://127.0.0.1:8765` (solo accesible desde este Mac).
+Dirección local: `http://127.0.0.1:8765` (solo accesible desde este equipo).
 
 </details>
 
 <details>
 <summary><b>📦 Qué hay dentro</b></summary>
 
-- **Sede**: estado real de tareas, agentes, llamadas, aprobaciones y salud.
-- **CEO / Orquestador**: objetivos planificados por departamento con dependencias e informe final.
-- **Agentes y Departamentos**: plantilla editable, herramientas y permisos por agente.
-- **Tareas y Proyectos**: tablero por estados, hitos, aprobaciones y memoria.
-- **Chat interno**: con la empresa, la CEO, un departamento o un agente.
-- **Conocimiento**: PDF/DOCX/TXT/MD con búsqueda y citas de fuentes.
-- **Memoria**: por empresa, agente, cliente y proyecto, con detección de contradicciones.
+- **Sede**: estado real de tareas, agentes, llamadas y salud.
+- **CEO / Orquestador**: objetivos por departamento con dependencias e informe final.
+- **Agentes y Departamentos**: plantilla editable, herramientas y permisos.
+- **Tareas y Proyectos**: tablero, hitos, aprobaciones y memoria.
+- **Chat interno** con la empresa, la CEO, un departamento o un agente.
+- **Conocimiento**: PDF/DOCX/TXT/MD con búsqueda y citas.
+- **Memoria** por empresa, agente, cliente y proyecto.
 - **Automatizaciones** e informes diarios/semanales.
-- **Seguridad**: parada de emergencia, límites, permisos, aprobaciones y auditoría.
+- **Seguridad**: parada de emergencia, límites, permisos y auditoría.
 
 </details>
 
+<a id="a-status"></a>
+
 <details>
-<summary><b>🧭 Estado honesto y hoja de ruta</b></summary>
-
-**Funciona:** la oficina, la centralita interna con softphone y Maya atendiendo llamadas internas en español e inglés.
-
-**Pendiente / limitaciones:**
+<summary><b>🧭 Limitaciones honestas</b></summary>
 
 - Las llamadas desde teléfonos externos requieren un operador SIP de pago y un número (ver `docs/TELEFONIA.md`); no está configurado.
-- El alemán está probado solo con voces sintéticas; falta validarlo en llamada real.
-- Maya aún no ejecuta acciones externas: avisar por email con el resumen, enviar propuestas al cliente, transferir o agendar citas.
+- El alemán solo se probó con voces sintéticas.
+- Maya aún no envía emails ni agenda citas.
+- El instalador de Windows no está probado en un PC real; en Windows no hay centralita.
+- Revisión legal pendiente de un componente de voz (espeak-ng, GPL-3.0) antes de distribuir comercialmente.
 
 </details>
 
@@ -233,7 +346,7 @@ Software 0 €; solo electricidad. La nube (Groq) usa su plan gratuito con lími
 
 <div align="center">
 
-<img src="docs/assets/mascota.png" width="160" alt="Island Crew">
+<img src="docs/assets/mascota.png" width="150" alt="Island Crew">
 
 <sub>Tu isla. Tu oficina. Tu crew.</sub>
 
