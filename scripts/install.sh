@@ -34,9 +34,19 @@ cat docs/HARDWARE.md | sed 's/^/  /'
 say_step "2/7 Python"
 PY=""
 for c in python3.13 python3.12 python3.11 python3.10 /opt/homebrew/bin/python3 /usr/local/bin/python3 python3; do
+  [ "$(command -v "$c" 2>/dev/null)" = "/usr/bin/python3" ] && ! xcode-select -p >/dev/null 2>&1 && continue
   if command -v "$c" >/dev/null 2>&1 && "$c" -c 'import sys; sys.exit(0 if sys.version_info >= (3,9) else 1)' 2>/dev/null; then PY="$(command -v "$c")"; break; fi
 done
-[ -z "$PY" ] && { echo "No hay Python 3.9+. Instala las herramientas de Xcode: xcode-select --install"; exit 1; }
+if [ -z "$PY" ]; then
+  # El cliente no tiene Python: se descarga uno propio (uv + Python 3.11 independiente), sin administrador ni Homebrew.
+  echo "  No hay Python en este Mac. Descargando uno propio (≈ 40 MB, gratuito)…"
+  export PATH="$HOME/.local/bin:$PATH"
+  command -v uv >/dev/null 2>&1 || curl -LsSf https://astral.sh/uv/install.sh | env UV_NO_MODIFY_PATH=1 sh >/dev/null 2>&1
+  command -v uv >/dev/null 2>&1 || { echo "No se pudo descargar Python (¿sin conexión?). Reintenta con internet."; exit 1; }
+  uv python install 3.11 >/dev/null 2>&1 || { echo "No se pudo instalar Python 3.11. Reintenta con internet."; exit 1; }
+  PY="$(uv python find 3.11 2>/dev/null)"
+  [ -x "$PY" ] || { echo "Python instalado pero no encontrado."; exit 1; }
+fi
 ok "Usando $PY ($("$PY" --version))"
 
 say_step "3/7 Entorno y dependencias (solo dentro de esta carpeta)"
