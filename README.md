@@ -31,6 +31,12 @@ An AI CEO and an orchestrator take your instructions, split them across **16 dep
 
 </div>
 
+<div align="center">
+
+<img src="docs/assets/equipo.jpg" alt="Island Crew agent team" width="900">
+
+</div>
+
 <details>
 <summary><b>🧑‍💼 The 53 agents by department</b></summary>
 
@@ -56,12 +62,6 @@ An AI CEO and an orchestrator take your instructions, split them across **16 dep
 Total: 53 agents. Maya (ext. 100) is the receptionist and transfers calls with context.
 
 </details>
-
-<div align="center">
-
-<img src="docs/assets/equipo.jpg" alt="Island Crew agent team" width="900">
-
-</div>
 
 <details>
 <summary><b>🚀 Installation</b></summary>
