@@ -186,7 +186,12 @@ sequenceDiagram
         o += "<tr>\n" + "".join(f'<td width="50%"><img src="docs/assets/{SHOTS[j]}.jpg" alt="{t["shcap"][j]}"><br><sub><b>{t["shcap"][j]}</b></sub></td>\n' for j in (r, r + 1)) + "</tr>\n"
     o += "</table>\n\n---\n\n"
     # Descargas
-    o += f'<a id="a-dl"></a>\n\n## ⬇️ {t["dl_h"]}\n\n{t["dl_t"]}\n\n| | |\n|---|---|\n| 🍎 **{t["dl_mac"]}** | [Island-Crew-AI-Office-1.3.0.dmg]({DIR}Island-Crew-AI-Office-1.3.0.dmg) |\n| 🪟 **{t["dl_win"]}** | [Island-Crew-AI-Office-Setup-1.3.0.exe]({DIR}Island-Crew-AI-Office-Setup-1.3.0.exe) |\n| 🔐 SHA-256 | [SHA256.txt]({DIR}SHA256.txt) |\n\n[➡️ Releases / v1.3.0]({REL})\n\n> {t["dl_w"]}\n\n---\n\n'
+    _lg = ("de" if "Das Repository" in t["dl_t"] else "es" if "Versión" in t["dl_t"] else "en")
+    _D = {"es": ("Diseño de la interfaz", "Centralita: conversación con la cabra, estado de la oficina y acciones rápidas", "Vista de conversación en curso"),
+          "en": ("Interface design", "Switchboard: conversation with the goat, office status and quick actions", "Live conversation view"),
+          "de": ("Oberflächendesign", "Telefonanlage: Gespräch mit der Ziege, Bürostatus und Schnellaktionen", "Ansicht eines laufenden Gesprächs")}[_lg]
+    o += f'<a id="a-dl"></a>\n\n## ⬇️ {t["dl_h"]}\n\n![Island Crew Centralita](docs/assets/promo-centralita.jpg)\n\n{t["dl_t"]}\n\n| | |\n|---|---|\n| 🍎 **{t["dl_mac"]}** | [Island-Crew-AI-Office-1.3.0.dmg]({DIR}Island-Crew-AI-Office-1.3.0.dmg) |\n| 🪟 **{t["dl_win"]}** | [Island-Crew-AI-Office-Setup-1.3.0.exe]({DIR}Island-Crew-AI-Office-Setup-1.3.0.exe) |\n| 🔐 SHA-256 | [SHA256.txt]({DIR}SHA256.txt) |\n\n[➡️ Releases / v1.3.0]({REL})\n\n> {t["dl_w"]}\n\n---\n\n'
+    o += f'## 🎨 {_D[0]}\n\n| | |\n|---|---|\n| ![{_D[1]}](docs/assets/diseno-centralita-1.jpg) | ![{_D[2]}](docs/assets/diseno-centralita-2.jpg) |\n| {_D[1]} | {_D[2]} |\n\n'
     # Centralita
     m = t["mer"]
     o += f'<a id="a-pbx"></a>\n\n## 🏗️ {t["pbx_h"]}\n\n{t["pbx"]}\n\n'

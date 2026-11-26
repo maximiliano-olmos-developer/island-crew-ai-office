@@ -141,6 +141,8 @@ flowchart LR
 
 ## ⬇️ Downloads
 
+![Island Crew Centralita](docs/assets/promo-centralita.jpg)
+
 Version **1.3.0**. Das Repository ist privat: Zum Herunterladen brauchst du Zugriff.
 
 | | |
@@ -154,6 +156,13 @@ Version **1.3.0**. Das Repository ist privat: Zum Herunterladen brauchst du Zugr
 > ⚠️ **Windows wurde auf keinem echten PC getestet** und enthält keine Telefonanlage. Die Installer sind nicht signiert: macOS und Windows können vor einem „nicht verifizierten Entwickler“ warnen.
 
 ---
+
+## 🎨 Oberflächendesign
+
+| | |
+|---|---|
+| ![Telefonanlage: Gespräch mit der Ziege, Bürostatus und Schnellaktionen](docs/assets/diseno-centralita-1.jpg) | ![Ansicht eines laufenden Gesprächs](docs/assets/diseno-centralita-2.jpg) |
+| Telefonanlage: Gespräch mit der Ziege, Bürostatus und Schnellaktionen | Ansicht eines laufenden Gesprächs |
 
 <a id="a-pbx"></a>
 

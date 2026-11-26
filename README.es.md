@@ -141,6 +141,8 @@ flowchart LR
 
 ## ⬇️ Descargas
 
+![Island Crew Centralita](docs/assets/promo-centralita.jpg)
+
 Versión **1.3.0**. El repositorio es privado: necesitas acceso para descargar.
 
 | | |
@@ -154,6 +156,13 @@ Versión **1.3.0**. El repositorio es privado: necesitas acceso para descargar.
 > ⚠️ **Windows está sin probar en un PC real** y no incluye la centralita. Los instaladores no están firmados: macOS y Windows pueden avisar de «desarrollador no verificado».
 
 ---
+
+## 🎨 Diseño de la interfaz
+
+| | |
+|---|---|
+| ![Centralita: conversación con la cabra, estado de la oficina y acciones rápidas](docs/assets/diseno-centralita-1.jpg) | ![Vista de conversación en curso](docs/assets/diseno-centralita-2.jpg) |
+| Centralita: conversación con la cabra, estado de la oficina y acciones rápidas | Vista de conversación en curso |
 
 <a id="a-pbx"></a>
 

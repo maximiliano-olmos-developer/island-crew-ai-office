@@ -141,6 +141,8 @@ flowchart LR
 
 ## ⬇️ Downloads
 
+![Island Crew Centralita](docs/assets/promo-centralita.jpg)
+
 Version **1.3.0**. The repository is private: you need access to download.
 
 | | |
@@ -154,6 +156,13 @@ Version **1.3.0**. The repository is private: you need access to download.
 > ⚠️ **Windows is untested on a real PC** and does not include the PBX. Installers are unsigned: macOS and Windows may warn about an "unverified developer".
 
 ---
+
+## 🎨 Interface design
+
+| | |
+|---|---|
+| ![Switchboard: conversation with the goat, office status and quick actions](docs/assets/diseno-centralita-1.jpg) | ![Live conversation view](docs/assets/diseno-centralita-2.jpg) |
+| Switchboard: conversation with the goat, office status and quick actions | Live conversation view |
 
 <a id="a-pbx"></a>
 
