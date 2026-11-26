@@ -8,7 +8,7 @@ from typing import Any, Dict, List
 from . import config
 
 DEFAULT: Dict[str, Any] = {
-    "company_name": "Island Crew", "brand_title": "ISLAND CREW", "brand_subtitle": "AI OFFICE", "tagline": "Your island. Your workflow. Your crew.",
+    "company_name": "Island Crew", "brand_title": "ISLAND CREW IA", "brand_subtitle": "CALL CENTER SOFTWARE AND HARDWARE", "tagline": "Your island. Your workflow. Your crew.",
     "welcome": "", "business_description": "",
     "primary": "#278cff", "secondary": "#00d5ff", "accent": "#ffc928",
     "languages": ["es", "en", "de"], "contact_email": "", "contact_phone": "", "business_hours": "", "timezone": "",

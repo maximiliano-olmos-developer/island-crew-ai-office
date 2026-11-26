@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/header-celeste.png" alt="ISLAND CREW AI OFFICE" width="100%">
+<img src="docs/assets/header-celeste.png" alt="Island Crew IA CALL CENTER SOFTWARE AND HARDWARE" width="100%">
 
 **Dein virtuelles KI-Büro und deine Telefonanlage mit Sprach-Rezeption — auf deinem eigenen Computer.**
 
@@ -24,7 +24,7 @@
 
 ## ✨ Was ist das?
 
-**Island Crew AI Office** macht aus deinem Computer ein **virtuelles Büro mit künstlicher Intelligenz** und eine **Telefonanlage mit Sprach-Rezeption**. Eine KI-Chefin und ein Orchestrator nehmen deine Anweisungen entgegen und verteilen sie auf **16 Abteilungen und 53 Agenten**; die Agenten arbeiten, bitten sich gegenseitig um Hilfe, ihre Ergebnisse werden geprüft und alles wird protokolliert. Zusätzlich nimmt **Maya** (Durchwahl 100) Anrufe an, versteht das Anliegen und leitet an die passende Fachkraft weiter.
+**Island Crew IA CALL CENTER SOFTWARE AND HARDWARE** macht aus deinem Computer ein **virtuelles Büro mit künstlicher Intelligenz** und eine **Telefonanlage mit Sprach-Rezeption**. Eine KI-Chefin und ein Orchestrator nehmen deine Anweisungen entgegen und verteilen sie auf **16 Abteilungen und 53 Agenten**; die Agenten arbeiten, bitten sich gegenseitig um Hilfe, ihre Ergebnisse werden geprüft und alles wird protokolliert. Zusätzlich nimmt **Maya** (Durchwahl 100) Anrufe an, versteht das Anliegen und leitet an die passende Fachkraft weiter.
 
 - 🏢 **Komplettes Büro**: CEO, Orchestrator, Aufgaben, Projekte, Gedächtnis und Wissen.
 - 📞 **Echte Telefonanlage** (Asterisk) mit Softphone und Sprachagenten mit Weiterleitung.
@@ -294,7 +294,7 @@ cd ~/callcenter/ISLAND_CREW_AI_OFFICE && bash scripts/install.sh
 <details>
 <summary><b>🖥️ Tägliche Nutzung</b></summary>
 
-Doppelklick auf das Symbol **Island Crew AI Office**. Beim Schließen des Fensters wird das Büro geordnet beendet.
+Doppelklick auf das Symbol **Island Crew IA CALL CENTER SOFTWARE AND HARDWARE**. Beim Schließen des Fensters wird das Büro geordnet beendet.
 
 | Aktion | Befehl |
 |---|---|

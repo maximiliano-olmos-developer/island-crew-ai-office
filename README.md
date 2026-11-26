@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/header-celeste.png" alt="ISLAND CREW AI OFFICE" width="100%">
+<img src="docs/assets/header-celeste.png" alt="Island Crew IA CALL CENTER SOFTWARE AND HARDWARE" width="100%">
 
 **Your AI virtual office and phone switchboard with a voice receptionist — on your own computer.**
 
@@ -24,7 +24,7 @@
 
 ## ✨ What is it?
 
-**Island Crew AI Office** turns your computer into an **AI-powered virtual office** and a **phone switchboard with a voice receptionist**. An AI CEO and an orchestrator take your instructions and split them across **16 departments and 53 agents**; the agents work, ask each other for help, their deliverables are verified and everything is logged. On top of that, **Maya** (extension 100) answers calls, understands what the caller needs and passes them to the right specialist.
+**Island Crew IA CALL CENTER SOFTWARE AND HARDWARE** turns your computer into an **AI-powered virtual office** and a **phone switchboard with a voice receptionist**. An AI CEO and an orchestrator take your instructions and split them across **16 departments and 53 agents**; the agents work, ask each other for help, their deliverables are verified and everything is logged. On top of that, **Maya** (extension 100) answers calls, understands what the caller needs and passes them to the right specialist.
 
 - 🏢 **Full office**: CEO, orchestrator, tasks, projects, memory and knowledge.
 - 📞 **Real PBX** (Asterisk) with softphone and voice agents with transfers.
@@ -294,7 +294,7 @@ cd ~/callcenter/ISLAND_CREW_AI_OFFICE && bash scripts/install.sh
 <details>
 <summary><b>🖥️ Daily use</b></summary>
 
-Double-click the **Island Crew AI Office** icon. Closing the window shuts the office down cleanly.
+Double-click the **Island Crew IA CALL CENTER SOFTWARE AND HARDWARE** icon. Closing the window shuts the office down cleanly.
 
 | Action | Command |
 |---|---|

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/header-celeste.png" alt="ISLAND CREW AI OFFICE" width="100%">
+<img src="docs/assets/header-celeste.png" alt="Island Crew IA CALL CENTER SOFTWARE AND HARDWARE" width="100%">
 
 **Tu oficina virtual de IA y centralita telefónica con recepcionista de voz — en tu propio Mac.**
 
@@ -24,7 +24,7 @@
 
 ## ✨ ¿Qué es?
 
-**Island Crew AI Office** es un software que convierte tu ordenador en una **oficina virtual con inteligencia artificial** y en una **centralita telefónica con recepcionista de voz**. Una CEO IA y un orquestador reciben tus instrucciones y las reparten entre **16 departamentos y 53 agentes**; los agentes trabajan, se piden ayuda, sus entregables se verifican y todo queda registrado. Además, **Maya** (extensión 100) atiende las llamadas, entiende lo que necesita quien llama y lo pasa al especialista adecuado.
+**Island Crew IA CALL CENTER SOFTWARE AND HARDWARE** es un software que convierte tu ordenador en una **oficina virtual con inteligencia artificial** y en una **centralita telefónica con recepcionista de voz**. Una CEO IA y un orquestador reciben tus instrucciones y las reparten entre **16 departamentos y 53 agentes**; los agentes trabajan, se piden ayuda, sus entregables se verifican y todo queda registrado. Además, **Maya** (extensión 100) atiende las llamadas, entiende lo que necesita quien llama y lo pasa al especialista adecuado.
 
 - 🏢 **Oficina completa**: CEO, orquestador, tareas, proyectos, memoria y conocimiento.
 - 📞 **Centralita real** (Asterisk) con softphone y agentes de voz con transferencias.
@@ -294,7 +294,7 @@ cd ~/callcenter/ISLAND_CREW_AI_OFFICE && bash scripts/install.sh
 <details>
 <summary><b>🖥️ Uso diario</b></summary>
 
-Doble clic en el icono **Island Crew AI Office**. Al cerrar la ventana, la oficina se apaga de forma ordenada.
+Doble clic en el icono **Island Crew IA CALL CENTER SOFTWARE AND HARDWARE**. Al cerrar la ventana, la oficina se apaga de forma ordenada.
 
 | Acción | Comando |
 |---|---|

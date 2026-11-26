@@ -47,11 +47,11 @@ def alert(msg: str) -> None:
     print(msg)
     try:
         if sys.platform == "darwin":
-            subprocess.run(["osascript", "-e", f'display dialog "{msg}" with title "Island Crew AI Office" buttons {{"OK"}} with icon caution'],
+            subprocess.run(["osascript", "-e", f'display dialog "{msg}" with title "Island Crew IA Call Center" buttons {{"OK"}} with icon caution'],
                            timeout=120)
         elif sys.platform == "win32":
             import ctypes
-            ctypes.windll.user32.MessageBoxW(0, msg, "Island Crew AI Office", 0x30)
+            ctypes.windll.user32.MessageBoxW(0, msg, "Island Crew IA Call Center", 0x30)
     except Exception:  # noqa: BLE001
         pass
 
@@ -154,7 +154,7 @@ def main() -> None:
         w, h = min(w, int(sc.width) - 40), min(h, int(sc.height) - 70)
     except Exception:  # noqa: BLE001
         pass
-    win = webview.create_window("ISLAND CREW AI OFFICE", url, width=max(w, 760), height=max(h, 520), min_size=(760, 520),
+    win = webview.create_window("Island Crew IA CALL CENTER SOFTWARE AND HARDWARE", url, width=max(w, 760), height=max(h, 520), min_size=(760, 520),
                                 background_color="#0a0f1c")
 
     def on_closed() -> None:
