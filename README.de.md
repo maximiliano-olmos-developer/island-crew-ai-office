@@ -1,8 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/logo.png" alt="Island Crew AI Office" width="200">
-
-# 🏝️ ISLAND CREW AI OFFICE
+<img src="docs/assets/header-celeste.png" alt="ISLAND CREW AI OFFICE" width="100%">
 
 **Dein virtuelles KI-Büro und deine Telefonanlage mit Sprach-Rezeption — auf deinem eigenen Computer.**
 
@@ -20,7 +18,7 @@
 
 </div>
 
----
+<img src="docs/assets/franja-celeste.png" alt="" width="100%">
 
 <a id="a-what"></a>
 
@@ -40,7 +38,7 @@
 
 </div>
 
----
+<img src="docs/assets/franja-celeste.png" alt="" width="100%">
 
 <a id="a-how"></a>
 
@@ -64,7 +62,7 @@ sequenceDiagram
   D-->>C: Setzt das Gespräch fort
 ```
 
----
+<img src="docs/assets/franja-celeste.png" alt="" width="100%">
 
 <a id="a-hw"></a>
 
@@ -82,7 +80,7 @@ Wir entwerfen eine **Island Crew AI Call Center Box**: ein dediziertes, immer ei
 
 </div>
 
----
+<img src="docs/assets/franja-celeste.png" alt="" width="100%">
 
 ## 📊 Funktionen und Status
 
@@ -114,7 +112,7 @@ flowchart LR
   style n3 fill:#374151,color:#fff
 ```
 
----
+<img src="docs/assets/franja-celeste.png" alt="" width="100%">
 
 <a id="a-shots"></a>
 
@@ -135,7 +133,7 @@ flowchart LR
 </tr>
 </table>
 
----
+<img src="docs/assets/franja-celeste.png" alt="" width="100%">
 
 <a id="a-dl"></a>
 
@@ -155,7 +153,7 @@ Version **1.3.0**. Das Repository ist privat: Zum Herunterladen brauchst du Zugr
 
 > ⚠️ **Windows wurde auf keinem echten PC getestet** und enthält keine Telefonanlage. Die Installer sind nicht signiert: macOS und Windows können vor einem „nicht verifizierten Entwickler“ warnen.
 
----
+<img src="docs/assets/franja-celeste.png" alt="" width="100%">
 
 ## 🎨 Oberflächendesign
 
@@ -210,7 +208,7 @@ flowchart LR
 
 `scripts/test_telephony.sh` führt echte Tests (A–I) aus: SIP-Registrierung, interner Anruf, KI-Empfang, Weiterleitung, nicht erreichbare Abteilung, parallele Anrufe, KI-Ausfall, Anrufprotokoll und Neustart. Nichts wird als PASS gewertet, nur weil eine Konfigurationsdatei existiert.
 
----
+<img src="docs/assets/franja-celeste.png" alt="" width="100%">
 
 ## 🧑‍💼  Die 53 Agenten pro Abteilung
 
@@ -260,7 +258,7 @@ Insgesamt 53 Agenten. Maya (Durchwahl 100) leitet mit Kontext weiter.
 
 </details>
 
----
+<img src="docs/assets/franja-celeste.png" alt="" width="100%">
 
 <details>
 <summary><b>📞 Maya: die Sprach-Rezeptionistin</b></summary>

@@ -142,7 +142,7 @@ def bullets(xs):
 def render(L):
     t = T[L]
     i = IDX[L]
-    o = '<div align="center">\n\n<img src="docs/assets/logo.png" alt="Island Crew AI Office" width="200">\n\n# 🏝️ ISLAND CREW AI OFFICE\n\n'
+    o = '<div align="center">\n\n<img src="docs/assets/header-celeste.png" alt="ISLAND CREW AI OFFICE" width="100%">\n\n'
     o += f"**{t['tag']}**\n\n"
     langs = [("en", "🇬🇧", "English", "README.md"), ("es", "🇪🇸", "Español", "README.es.md"), ("de", "🇩🇪", "Deutsch", "README.de.md")]
     o += " ".join(f"[![{n}](https://img.shields.io/badge/{fl}-{n}-{'1f6feb' if c == L else '555555'}?style=for-the-badge)]({f})" for c, fl, n, f in langs) + "\n\n"
@@ -238,6 +238,7 @@ flowchart LR
     o += det(t["costh"], t["cost"])
     o += det(t["docsh"], "`docs/ARQUITECTURA.md` · `docs/GUIA.md` · `docs/TELEFONIA.md` · `ESTADO.md`")
     o += f'<div align="center">\n\n<img src="docs/assets/mascota.png" width="150" alt="Island Crew">\n\n<sub>{t["foot"]}</sub>\n\n</div>\n'
+    o = o.replace("\n---\n", '\n<img src="docs/assets/franja-celeste.png" alt="" width="100%">\n')
     return o
 
 

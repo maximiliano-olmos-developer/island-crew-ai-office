@@ -1,8 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/logo.png" alt="Island Crew AI Office" width="200">
-
-# 🏝️ ISLAND CREW AI OFFICE
+<img src="docs/assets/header-celeste.png" alt="ISLAND CREW AI OFFICE" width="100%">
 
 **Your AI virtual office and phone switchboard with a voice receptionist — on your own computer.**
 
@@ -20,7 +18,7 @@
 
 </div>
 
----
+<img src="docs/assets/franja-celeste.png" alt="" width="100%">
 
 <a id="a-what"></a>
 
@@ -40,7 +38,7 @@
 
 </div>
 
----
+<img src="docs/assets/franja-celeste.png" alt="" width="100%">
 
 <a id="a-how"></a>
 
@@ -64,7 +62,7 @@ sequenceDiagram
   D-->>C: Continues the call
 ```
 
----
+<img src="docs/assets/franja-celeste.png" alt="" width="100%">
 
 <a id="a-hw"></a>
 
@@ -82,7 +80,7 @@ We are designing an **Island Crew AI Call Center box**: a dedicated, always-on d
 
 </div>
 
----
+<img src="docs/assets/franja-celeste.png" alt="" width="100%">
 
 ## 📊 Features and status
 
@@ -114,7 +112,7 @@ flowchart LR
   style n3 fill:#374151,color:#fff
 ```
 
----
+<img src="docs/assets/franja-celeste.png" alt="" width="100%">
 
 <a id="a-shots"></a>
 
@@ -135,7 +133,7 @@ flowchart LR
 </tr>
 </table>
 
----
+<img src="docs/assets/franja-celeste.png" alt="" width="100%">
 
 <a id="a-dl"></a>
 
@@ -155,7 +153,7 @@ Version **1.3.0**. The repository is private: you need access to download.
 
 > ⚠️ **Windows is untested on a real PC** and does not include the PBX. Installers are unsigned: macOS and Windows may warn about an "unverified developer".
 
----
+<img src="docs/assets/franja-celeste.png" alt="" width="100%">
 
 ## 🎨 Interface design
 
@@ -210,7 +208,7 @@ flowchart LR
 
 `scripts/test_telephony.sh` runs real tests (A–I): SIP registration, internal call, AI reception, transfer, unavailable department, simultaneous calls, AI down, call log and restart. Nothing is marked PASS just because a config file exists.
 
----
+<img src="docs/assets/franja-celeste.png" alt="" width="100%">
 
 ## 🧑‍💼  The 53 agents by department
 
@@ -260,7 +258,7 @@ Total: 53 agents. Maya (ext. 100) transfers calls with context.
 
 </details>
 
----
+<img src="docs/assets/franja-celeste.png" alt="" width="100%">
 
 <details>
 <summary><b>📞 Maya: the voice receptionist</b></summary>

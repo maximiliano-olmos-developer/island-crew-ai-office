@@ -1,8 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/logo.png" alt="Island Crew AI Office" width="200">
-
-# 🏝️ ISLAND CREW AI OFFICE
+<img src="docs/assets/header-celeste.png" alt="ISLAND CREW AI OFFICE" width="100%">
 
 **Tu oficina virtual de IA y centralita telefónica con recepcionista de voz — en tu propio Mac.**
 
@@ -20,7 +18,7 @@
 
 </div>
 
----
+<img src="docs/assets/franja-celeste.png" alt="" width="100%">
 
 <a id="a-what"></a>
 
@@ -40,7 +38,7 @@
 
 </div>
 
----
+<img src="docs/assets/franja-celeste.png" alt="" width="100%">
 
 <a id="a-how"></a>
 
@@ -64,7 +62,7 @@ sequenceDiagram
   D-->>C: Continúa la llamada
 ```
 
----
+<img src="docs/assets/franja-celeste.png" alt="" width="100%">
 
 <a id="a-hw"></a>
 
@@ -82,7 +80,7 @@ Estamos diseñando una **caja Island Crew AI Call Center**: un equipo dedicado, 
 
 </div>
 
----
+<img src="docs/assets/franja-celeste.png" alt="" width="100%">
 
 ## 📊 Funciones y estado
 
@@ -114,7 +112,7 @@ flowchart LR
   style n3 fill:#374151,color:#fff
 ```
 
----
+<img src="docs/assets/franja-celeste.png" alt="" width="100%">
 
 <a id="a-shots"></a>
 
@@ -135,7 +133,7 @@ flowchart LR
 </tr>
 </table>
 
----
+<img src="docs/assets/franja-celeste.png" alt="" width="100%">
 
 <a id="a-dl"></a>
 
@@ -155,7 +153,7 @@ Versión **1.3.0**. El repositorio es privado: necesitas acceso para descargar.
 
 > ⚠️ **Windows está sin probar en un PC real** y no incluye la centralita. Los instaladores no están firmados: macOS y Windows pueden avisar de «desarrollador no verificado».
 
----
+<img src="docs/assets/franja-celeste.png" alt="" width="100%">
 
 ## 🎨 Diseño de la interfaz
 
@@ -210,7 +208,7 @@ flowchart LR
 
 `scripts/test_telephony.sh` ejecuta pruebas reales (A–I): registro SIP, llamada interna, recepción IA, transferencia, departamento no disponible, varias llamadas, IA caída, registro y reinicio. Nada se marca PASS por existir un archivo de configuración.
 
----
+<img src="docs/assets/franja-celeste.png" alt="" width="100%">
 
 ## 🧑‍💼  Los 53 agentes por departamento
 
@@ -260,7 +258,7 @@ Total: 53 agentes. Maya (ext. 100) los transfiere con contexto.
 
 </details>
 
----
+<img src="docs/assets/franja-celeste.png" alt="" width="100%">
 
 <details>
 <summary><b>📞 Maya: la recepcionista de voz</b></summary>
