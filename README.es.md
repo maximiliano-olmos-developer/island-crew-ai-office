@@ -145,8 +145,8 @@ Versión **1.3.0**. El repositorio es privado: necesitas acceso para descargar.
 
 | | |
 |---|---|
-| 🍎 **Mac (chip Apple)** | [Island-Crew-AI-Office-1.3.0.dmg](https://github.com/MAXIMILIANOGROSS/island-crew-ai-office/releases/download/v1.3.0/Island-Crew-AI-Office-1.3.0.dmg) |
-| 🪟 **Windows 10/11** | [Island-Crew-AI-Office-Setup-1.3.0.exe](https://github.com/MAXIMILIANOGROSS/island-crew-ai-office/releases/download/v1.3.0/Island-Crew-AI-Office-Setup-1.3.0.exe) |
+| 🍎 **Mac (chip Apple)** | [Island-Crew-IA-Call-Center-1.3.0.dmg](https://github.com/MAXIMILIANOGROSS/island-crew-ai-office/releases/download/v1.3.0/Island-Crew-IA-Call-Center-1.3.0.dmg) |
+| 🪟 **Windows 10/11** | [Island-Crew-IA-Call-Center-Setup-1.3.0.exe](https://github.com/MAXIMILIANOGROSS/island-crew-ai-office/releases/download/v1.3.0/Island-Crew-IA-Call-Center-Setup-1.3.0.exe) |
 | 🔐 SHA-256 | [SHA256.txt](https://github.com/MAXIMILIANOGROSS/island-crew-ai-office/releases/download/v1.3.0/SHA256.txt) |
 
 [➡️ Releases / v1.3.0](https://github.com/MAXIMILIANOGROSS/island-crew-ai-office/releases/tag/v1.3.0)

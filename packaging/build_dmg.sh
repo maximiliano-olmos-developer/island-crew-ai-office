@@ -1,12 +1,12 @@
 #!/bin/bash
-# Construye el instalador .dmg de ISLAND CREW AI OFFICE (se ejecuta en un Mac).
-# Resultado: dist/Island-Crew-AI-Office-<versión>.dmg
+# Construye el instalador .dmg de ISLAND CREW IA CALL CENTER (se ejecuta en un Mac).
+# Resultado: dist/Island-Crew-IA-Call-Center-<versión>.dmg
 # NO incluye datos, claves (.env), bases de datos ni copias: solo el programa.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ROOT="$(pwd)"
 VERSION="${1:-1.3.0}"
-NAME="Island Crew AI Office"
+NAME="Island Crew IA CALL CENTER SOFTWARE AND HARDWARE"
 INSTALLER="Instalar $NAME"
 WORK="$(mktemp -d)"
 STAGE="$WORK/stage"
@@ -36,7 +36,7 @@ cat > "$APP/Contents/MacOS/Instalador" <<'LAUNCH'
 #!/bin/bash
 RES="$(cd "$(dirname "$0")/../Resources" && pwd)"
 DEST="${ICO_INSTALL_DIR:-$HOME/IslandCrewAIOffice}"
-REAL="$HOME/Applications/Island Crew AI Office.app"
+REAL="$HOME/Applications/Island Crew IA CALL CENTER SOFTWARE AND HARDWARE.app"
 # Si ya está instalado, solo se abre.
 if [ -x "$DEST/.venv/bin/python" ] && [ -d "$REAL" ]; then open "$REAL"; exit 0; fi
 mkdir -p "$DEST"
@@ -46,15 +46,15 @@ CMD="$(mktemp /tmp/ico_install.XXXXXX).command"
 cat > "$CMD" <<EOF
 #!/bin/bash
 clear
-echo "=== Instalando ISLAND CREW AI OFFICE ==="
+echo "=== Instalando ISLAND CREW IA CALL CENTER ==="
 echo "Puede tardar varios minutos (descarga la IA local y prepara la centralita)."
-xcode-select -p >/dev/null 2>&1 || { echo "Faltan las Herramientas de Xcode (incluyen Python). Se abrirá su instalador; cuando termine, abre de nuevo 'Instalar Island Crew AI Office'."; xcode-select --install; read -p "Pulsa Enter para cerrar"; exit 1; }
+xcode-select -p >/dev/null 2>&1 || { echo "Faltan las Herramientas de Xcode (incluyen Python). Se abrirá su instalador; cuando termine, abre de nuevo 'Instalar Island Crew IA CALL CENTER SOFTWARE AND HARDWARE'."; xcode-select --install; read -p "Pulsa Enter para cerrar"; exit 1; }
 cd "$DEST" && bash scripts/install.sh || { echo "La instalación falló. Mira el mensaje de arriba."; read -p "Pulsa Enter para cerrar"; exit 1; }
 echo
 echo "--- Centralita telefónica ---"
 bash scripts/install_telephony.sh || echo "La centralita no se terminó de instalar (si falta Homebrew, instálalo y vuelve a abrir este instalador)."
 echo
-echo "Listo. Abre 'Island Crew AI Office' desde el Escritorio o Aplicaciones."
+echo "Listo. Abre 'Island Crew IA CALL CENTER SOFTWARE AND HARDWARE' desde el Escritorio o Aplicaciones."
 read -p "Pulsa Enter para cerrar"
 EOF
 chmod +x "$CMD"
@@ -82,16 +82,16 @@ done
 iconutil -c icns "$ICONSET" -o "$APP/Contents/Resources/icon.icns"
 
 cat > "$STAGE/LEEME.txt" <<TXT
-ISLAND CREW AI OFFICE ${VERSION}
+ISLAND CREW IA CALL CENTER ${VERSION}
 1) Abre «${INSTALLER}» con doble clic.
 2) Si macOS dice que no puede verificar al desarrollador: clic derecho sobre la app > Abrir > Abrir.
 3) Se abrirá Terminal y hará la instalación sola (varios minutos la primera vez).
-4) Al terminar, abre «Island Crew AI Office» desde el Escritorio.
+4) Al terminar, abre «Island Crew IA CALL CENTER SOFTWARE AND HARDWARE» desde el Escritorio.
 Datos y claves se guardan solo en tu Mac, nunca dentro de este instalador.
 TXT
 ln -s /Applications "$STAGE/Aplicaciones"
 
-OUT="dist/Island-Crew-AI-Office-$VERSION.dmg"
+OUT="dist/Island-Crew-IA-Call-Center-$VERSION.dmg"
 rm -f "$OUT"
 hdiutil create -volname "$NAME" -srcfolder "$STAGE" -ov -format UDZO "$OUT" >/dev/null
 rm -rf "$WORK"

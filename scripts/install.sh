@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ROOT="$(pwd)"
-APP_NAME="Island Crew AI Office"
+APP_NAME="Island Crew IA CALL CENTER SOFTWARE AND HARDWARE"
 MODEL="${ICO_DEFAULT_MODEL:-qwen2.5:3b}"
 say_step() { printf "\n\033[1;34m▶ %s\033[0m\n" "$1"; }
 ok() { printf "  \033[32m✓\033[0m %s\n" "$1"; }

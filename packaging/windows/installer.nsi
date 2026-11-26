@@ -1,12 +1,12 @@
-; Instalador de ISLAND CREW AI OFFICE para Windows (NSIS). Instala solo para el usuario actual (sin administrador).
+; Instalador de ISLAND CREW IA CALL CENTER para Windows (NSIS). Instala solo para el usuario actual (sin administrador).
 Unicode true
 !include "MUI2.nsh"
 !include "LogicLib.nsh"
 
-!define APPNAME "Island Crew AI Office"
+!define APPNAME "Island Crew IA CALL CENTER SOFTWARE AND HARDWARE"
 !define VERSION "1.3.0"
 Name "${APPNAME}"
-OutFile "Island-Crew-AI-Office-Setup-${VERSION}.exe"
+OutFile "Island-Crew-IA-Call-Center-Setup-${VERSION}.exe"
 InstallDir "$LOCALAPPDATA\IslandCrewAIOffice"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
@@ -35,8 +35,8 @@ SectionEnd
 
 Section "Uninstall"
   ; Se conservan los datos (carpeta data) y la configuracion (.env) del usuario
-  Delete "$DESKTOP\Island Crew AI Office.lnk"
-  Delete "$SMPROGRAMS\Island Crew AI Office.lnk"
+  Delete "$DESKTOP\Island Crew IA CALL CENTER SOFTWARE AND HARDWARE.lnk"
+  Delete "$SMPROGRAMS\Island Crew IA CALL CENTER SOFTWARE AND HARDWARE.lnk"
   RMDir /r "$INSTDIR\backend"
   RMDir /r "$INSTDIR\frontend"
   RMDir /r "$INSTDIR\scripts"

@@ -116,7 +116,7 @@ def main() -> None:
     headless = "--sin-ventana" in sys.argv
     already = healthy()
     if already and not is_ours():
-        alert(f"El puerto {config.PORT} ya lo usa otra copia de Island Crew AI Office (u otro programa). "
+        alert(f"El puerto {config.PORT} ya lo usa otra copia de Island Crew IA CALL CENTER SOFTWARE AND HARDWARE (u otro programa). "
               "Ciérrala antes de abrir esta, o abre solo una a la vez.")
         sys.exit(1)
     if not already:

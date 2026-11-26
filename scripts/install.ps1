@@ -110,7 +110,7 @@ try { & $VPy -c "from PIL import Image; Image.open(r'desktop\icon.png').save(r'd
 $ws = New-Object -ComObject WScript.Shell
 $targets = @([Environment]::GetFolderPath("Desktop"), [Environment]::GetFolderPath("Programs"))
 foreach ($dir in $targets) {
-    $lnk = $ws.CreateShortcut((Join-Path $dir "Island Crew AI Office.lnk"))
+    $lnk = $ws.CreateShortcut((Join-Path $dir "Island Crew IA CALL CENTER SOFTWARE AND HARDWARE.lnk"))
     $lnk.TargetPath = Join-Path $Root ".venv\Scripts\pythonw.exe"
     $lnk.Arguments = '"' + (Join-Path $Root "desktop\launcher.py") + '"'
     $lnk.WorkingDirectory = $Root
@@ -118,5 +118,5 @@ foreach ($dir in $targets) {
     $lnk.Save()
 }
 Ok "Accesos directos creados (Escritorio y menu Inicio)"
-Write-Host "`nListo. Abre 'Island Crew AI Office' desde el Escritorio." -ForegroundColor Green
+Write-Host "`nListo. Abre 'Island Crew IA CALL CENTER SOFTWARE AND HARDWARE' desde el Escritorio." -ForegroundColor Green
 Write-Host "Nota: en Windows no esta incluida la centralita telefonica (Asterisk)."
