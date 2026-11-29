@@ -22,6 +22,19 @@
 
 <div align="center"><img src="docs/assets/video.webp" alt="ISLAND CREW AI CALL CENTER" width="100%"></div>
 
+<!-- crew:inicio -->
+
+## 🐐 A Crew
+
+<p align="center"><i>As cabras da Island Crew, ao balcão</i></p>
+
+<table>
+<tr><td width="33%" align="center"><img src="docs/assets/crew/cabra-curriculums.jpg" alt="A rever currículos" width="100%"><br><sub><b>A rever currículos</b></sub></td><td width="33%" align="center"><img src="docs/assets/crew/cabra-presenta.jpg" alt="A Island Crew apresenta-se" width="100%"><br><sub><b>A Island Crew apresenta-se</b></sub></td><td width="33%" align="center"><img src="docs/assets/crew/cabra-encargada.jpg" alt="A gerente do espaço" width="100%"><br><sub><b>A gerente do espaço</b></sub></td></tr>
+</table>
+
+<!-- crew:fin -->
+
+
 
 ## 🔗 Links
 
