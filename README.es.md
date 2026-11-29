@@ -4,8 +4,6 @@
 
 <img src="docs/assets/ui/hero-es.svg" alt="ISLAND CREW AI CALL CENTER" width="100%">
 
-<img src="docs/assets/video.webp" alt="ISLAND CREW AI CALL CENTER" width="100%">
-
 <a href="#a-what"><img src="docs/assets/ui/nav-es-what.svg" alt="QUÉ ES" height="44"></a> <a href="#a-feat"><img src="docs/assets/ui/nav-es-features.svg" alt="FUNCIONES" height="44"></a> <a href="#a-shots"><img src="docs/assets/ui/nav-es-shots.svg" alt="CAPTURAS" height="44"></a> <a href="#a-dl"><img src="docs/assets/ui/nav-es-download.svg" alt="DESCARGA" height="44"></a> <a href="#a-pbx"><img src="docs/assets/ui/nav-es-arch.svg" alt="ARQUITECTURA" height="44"></a> <a href="#a-hw"><img src="docs/assets/ui/nav-es-hardware.svg" alt="HARDWARE" height="44"></a>
 
 <h3>Tu oficina virtual de IA y centralita telefónica con recepcionista de voz — en tu propio Mac.</h3>
@@ -129,6 +127,8 @@ flowchart LR
 <table>
 <tr><td width="50%"><img src="docs/assets/diseno-centralita-1.jpg" alt="Centralita: conversación con la cabra, estado de la oficina y acciones rápidas"><br><sub><b>Centralita: conversación con la cabra, estado de la oficina y acciones rápidas</b></sub></td><td width="50%"><img src="docs/assets/diseno-centralita-2.jpg" alt="Vista de conversación en curso"><br><sub><b>Vista de conversación en curso</b></sub></td></tr>
 </table>
+
+<div align="center"><img src="docs/assets/video.webp" alt="ISLAND CREW AI CALL CENTER" width="100%"></div>
 
 <a id="a-dl"></a>
 

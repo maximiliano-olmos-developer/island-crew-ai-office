@@ -4,8 +4,6 @@
 
 <img src="docs/assets/ui/hero-en.svg" alt="ISLAND CREW AI CALL CENTER" width="100%">
 
-<img src="docs/assets/video.webp" alt="ISLAND CREW AI CALL CENTER" width="100%">
-
 <a href="#a-what"><img src="docs/assets/ui/nav-en-what.svg" alt="WHAT IT IS" height="44"></a> <a href="#a-feat"><img src="docs/assets/ui/nav-en-features.svg" alt="FEATURES" height="44"></a> <a href="#a-shots"><img src="docs/assets/ui/nav-en-shots.svg" alt="SCREENS" height="44"></a> <a href="#a-dl"><img src="docs/assets/ui/nav-en-download.svg" alt="DOWNLOAD" height="44"></a> <a href="#a-pbx"><img src="docs/assets/ui/nav-en-arch.svg" alt="ARCHITECTURE" height="44"></a> <a href="#a-hw"><img src="docs/assets/ui/nav-en-hardware.svg" alt="HARDWARE" height="44"></a>
 
 <h3>Your AI virtual office and phone switchboard with a voice receptionist — on your own computer.</h3>
@@ -129,6 +127,8 @@ flowchart LR
 <table>
 <tr><td width="50%"><img src="docs/assets/diseno-centralita-1.jpg" alt="Switchboard: conversation with the goat, office status and quick actions"><br><sub><b>Switchboard: conversation with the goat, office status and quick actions</b></sub></td><td width="50%"><img src="docs/assets/diseno-centralita-2.jpg" alt="Live conversation view"><br><sub><b>Live conversation view</b></sub></td></tr>
 </table>
+
+<div align="center"><img src="docs/assets/video.webp" alt="ISLAND CREW AI CALL CENTER" width="100%"></div>
 
 <a id="a-dl"></a>
 

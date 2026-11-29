@@ -31,9 +31,10 @@ def anim_tag(cfg):
 def compact(key, cfg, l, files):
     t = cfg["t"][l]; c = COMMON[l]
     full = " · ".join(f'[{FLAG[x]} {n}]({files[x]})' for x, n in LANGS if x in cfg["files"])
-    o = ['<div align="center">\n', lang_bar(l, files) + "\n", hero_tag(cfg, l) + "\n", (anim_tag(cfg) + "\n") if cfg.get("anim") else "", f"<h3>{t['tag']}</h3>\n",
+    o = ['<div align="center">\n', lang_bar(l, files) + "\n", hero_tag(cfg, l) + "\n", f"<h3>{t['tag']}</h3>\n",
          f'<img src="{cfg["ui"]}/pulse.svg" alt="" width="100%">\n', "</div>\n",
          f"\n## ✨ {c['feat']}\n", "\n".join(f"- {b}" for b in t["b"]) + "\n",
+         ('\n<div align="center">' + anim_tag(cfg) + '</div>\n') if cfg.get("anim") else "",
          f"\n## 🔗 {c['links']}\n", "\n".join(f"- [{a}]({u})" for a, u in cfg["links"]) + "\n",
          f"\n> {c['note']} {full}\n",
          f'\n<img src="{cfg["ui"]}/pulse.svg" alt="" width="100%">\n\n<div align="center">\n\n{c["by"]} **[Maximiliano Olmos Sánchez]({LI})** · Island Crew Marketing<br>\n**hola@islandcrew.es** · <b>{c["made"]}</b>\n\n</div>\n']
@@ -61,8 +62,12 @@ def run(key):
             else:
                 s, n = re.subn(cfg["banner_re"], lambda m: hero_tag(cfg, l), s, count=1)
                 if not n: print("  aviso: banner no encontrado en", f)
-        if cfg.get("anim") and cfg["anim"] not in s:
-            s = s.replace(hero_tag(cfg, l), hero_tag(cfg, l) + "\n\n" + anim_tag(cfg), 1)
+        if cfg.get("anim"):
+            s = s.replace("\n\n" + anim_tag(cfg), "").replace('<div align="center">' + anim_tag(cfg) + '</div>\n\n', "")
+            secs = list(re.finditer(r'(?:<a id="[^"]*"></a>\n\n)?<img src="' + re.escape(cfg["ui"]) + r'/section-' + l + r'-\d+\.svg"', s))
+            if secs:
+                m = secs[len(secs) // 2]
+                s = s[:m.start()] + '<div align="center">' + anim_tag(cfg) + '</div>\n\n' + s[m.start():]
         open(f, "w", encoding="utf-8").write(s)
     for l, _ in LANGS:
         if l not in cfg["files"]:

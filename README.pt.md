@@ -4,8 +4,6 @@
 
 <img src="docs/assets/ui/hero-pt.svg" alt="ISLAND CREW AI CALL CENTER" width="100%">
 
-<img src="docs/assets/video.webp" alt="ISLAND CREW AI CALL CENTER" width="100%">
-
 <h3>Um escritório virtual de IA e uma central telefónica com rececionista de voz, no teu próprio computador.</h3>
 
 <img src="docs/assets/ui/pulse.svg" alt="" width="100%">
@@ -20,6 +18,9 @@
 - A Maya atende em espanhol, inglês e alemão
 - Conhecimento, memória, automações e relatórios
 - Paragem de emergência, permissões e auditoria
+
+
+<div align="center"><img src="docs/assets/video.webp" alt="ISLAND CREW AI CALL CENTER" width="100%"></div>
 
 
 ## 🔗 Links
