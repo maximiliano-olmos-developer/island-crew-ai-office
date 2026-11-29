@@ -139,63 +139,148 @@ def bullets(xs):
     return "\n".join("- " + x for x in xs)
 
 
-def render(L):
-    t = T[L]
-    i = IDX[L]
-    o = '<div align="center">\n\n<img src="docs/assets/header-celeste.png" alt="Island Crew IA CALL CENTER SOFTWARE AND HARDWARE" width="100%">\n\n'
-    o += f"**{t['tag']}**\n\n"
-    langs = [("en", "🇬🇧", "English", "README.md"), ("es", "🇪🇸", "Español", "README.es.md"), ("de", "🇩🇪", "Deutsch", "README.de.md")]
-    o += " ".join(f"[![{n}](https://img.shields.io/badge/{fl}-{n}-{'1f6feb' if c == L else '555555'}?style=for-the-badge)]({f})" for c, fl, n, f in langs) + "\n\n"
-    o += f'<img src="docs/assets/{t["banner"]}" alt="Island Crew Centralita" width="900">\n\n<sub>{t["bcap"]}</sub>\n\n'
-    anchors = ["a-what", "a-how", "a-hw", "a-shots", "a-dl", "a-pbx", "a-status"]
-    o += " · ".join(f"[{n}](#{a})" for n, a in zip(t["nav"], anchors)) + "\n\n"
-    o += f"[![Mac](https://img.shields.io/badge/⬇-{t['dl_mac'].replace(' ', '_').replace('(', '').replace(')', '')}-000000?style=for-the-badge&logo=apple&logoColor=white)]({REL}) "
-    o += f"[![Windows](https://img.shields.io/badge/⬇-{t['dl_win'].replace(' ', '_').replace('/', '%2F')}-0078D4?style=for-the-badge&logo=windows&logoColor=white)]({REL})\n\n"
-    o += "![Python](https://img.shields.io/badge/Python-FastAPI-3776AB?logo=python&logoColor=white) ![Asterisk](https://img.shields.io/badge/Asterisk-PBX-F68F1E) ![Ollama](https://img.shields.io/badge/Ollama-local%20AI-000000) ![Voice](https://img.shields.io/badge/voice-ES%20%7C%20EN%20%7C%20DE-success) ![Version](https://img.shields.io/badge/version-1.3.0-blue)\n\n</div>\n\n---\n\n"
-    # Qué es
-    o += f'<a id="a-what"></a>\n\n## ✨ {t["what_h"]}\n\n{t["what"]}\n\n{bullets(t["hi"])}\n\n'
-    o += f'<div align="center">\n\n<img src="docs/assets/equipo.jpg" alt="Island Crew agents" width="900">\n\n</div>\n\n---\n\n'
-    # Cómo funciona
-    s = t["seq"]
-    o += f'<a id="a-how"></a>\n\n## 🧭 {t["how_h"]}\n\n| {t["how_in"]} | {t["how_ai"]} | {t["how_do"]} |\n|---|---|---|\n| {t["how_t"][0]} | {t["how_t"][1]} | {t["how_t"][2]} |\n\n'
-    o += f"""```mermaid
-sequenceDiagram
-  participant C as {s[0]}
-  participant A as {s[1]}
-  participant M as {s[2]}
-  participant D as {s[3]}
-  C->>A: {s[4]}
-  A->>M: {s[5]}
-  M->>M: {s[6]}
-  M-->>C: {s[7]}
-  M->>D: {s[8]}
-  D-->>C: {s[9]}
-```
+# ---------------------------------------------------------------------------
+# Estilo visual: SVG animados en docs/assets/ui (packaging/readme_kit.py)
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import readme_kit as K
 
-"""
-    # Hardware
-    o += f'---\n\n<a id="a-hw"></a>\n\n## {t["hw_h"]}\n\n![status](https://img.shields.io/badge/{t["hw_badge"].replace(" ", "_")}-F5B84A?style=for-the-badge)\n\n{t["hw"]}\n\n'
-    o += f'<div align="center">\n\n<img src="docs/assets/hardware.jpg" alt="Island Crew hardware" width="800">\n\n<sub>{t["hw_cap"]}</sub>\n\n</div>\n\n---\n\n'
-    # Estado
-    o += f'## 📊 {t["st_h"]}\n\n{t["st_cols"]}\n' + "\n".join(f"| {a} | {b} |" for a, b in t["st"]) + f'\n\n<sub>{t["st_leg"]}</sub>\n\n'
+LI = "https://www.linkedin.com/in/maximiliano-olmos-sanchez/"
+ME = f"[Maximiliano Olmos Sánchez]({LI})"
+DMG = DIR + "Island-Crew-IA-Call-Center-1.3.0.dmg"
+EXE = DIR + "Island-Crew-IA-Call-Center-Setup-1.3.0.exe"
+NAVK = ["what", "features", "shots", "download", "arch", "hardware"]
+ANCH = ["a-what", "a-feat", "a-shots", "a-dl", "a-pbx", "a-hw"]
+
+X = {
+"en": dict(nav=["WHAT IT IS", "FEATURES", "SCREENS", "DOWNLOAD", "ARCHITECTURE", "HARDWARE"],
+  sec=[("WHAT IT IS", "an AI office and a phone switchboard in one app"), ("HOW A CALL FLOWS", "from the first ring to the right specialist"),
+       ("FEATURES & STATUS", "what works today, honestly labelled"), ("SCREENSHOTS", "the office, live on your computer"),
+       ("DOWNLOAD", "installers for Mac and Windows"), ("ARCHITECTURE", "PBX, voice pipeline and 53 agents"),
+       ("TECH STACK", "what it is built with"), ("HARDWARE", "the Island Crew box, in design"), ("RUN & DOCS", "install, daily use, limits and costs")],
+  stats=[("53", "AI AGENTS"), ("16", "DEPARTMENTS"), ("3", "VOICE LANGUAGES"), ("€0", "SOFTWARE")],
+  ticker=["v1.3.0 RELEASED", "MAC · WINDOWS", "MAYA ONLINE · EXT 100", "ASTERISK 20 PBX", "100% LOCAL DATA", "VOICE ES · EN · DE", "MADE IN THE CANARY ISLANDS"],
+  pipe=(["CALL", "ASTERISK", "AUDIOSOCKET", "SPEECH→TEXT", "AI BRAIN", "VOICE"], ["ext. 100", "PJSIP · queues", "8 kHz PCM", "Whisper", "cloud + Ollama", "reply · transfer"]),
+  cards=[("office", "AI OFFICE", "CEO, orchestrator, 16 departments and 53 agents that verify their work."),
+         ("phone", "REAL PBX", "Asterisk with softphones, queues, voicemail and transfers."),
+         ("mic", "MAYA, VOICE AGENT", "Answers calls in ES, EN and DE and routes them with context."),
+         ("book", "KNOWLEDGE & MEMORY", "Documents with citations and memory per client and project."),
+         ("shield", "SECURITY", "Emergency stop, permissions, limits and a full audit log."),
+         ("chart", "AUTOMATIONS", "Daily and weekly reports, follow-ups and approvals.")],
+  dlb=("Download for Mac", "Download for Windows"), stack_h="Tech stack",
+  credit=f"Created by **{ME}** for Island Crew Marketing", rights="All rights reserved.", made="Made in the Canary Islands 🌴",
+  hw_t="Hardware", run_t="Run & docs", feat_t="Features and status", arch_t="Architecture", what_t="What it is", how_t="How a call flows"),
+"es": dict(nav=["QUÉ ES", "FUNCIONES", "CAPTURAS", "DESCARGA", "ARQUITECTURA", "HARDWARE"],
+  sec=[("QUÉ ES", "una oficina de IA y una centralita en una sola app"), ("CÓMO FLUYE UNA LLAMADA", "del primer tono al especialista adecuado"),
+       ("FUNCIONES Y ESTADO", "lo que funciona hoy, contado con honestidad"), ("CAPTURAS", "la oficina, en vivo en tu ordenador"),
+       ("DESCARGA", "instaladores para Mac y Windows"), ("ARQUITECTURA", "centralita, voz y 53 agentes"),
+       ("TECNOLOGÍA", "con qué está construida"), ("HARDWARE", "la caja Island Crew, en diseño"), ("USO Y DOCUMENTACIÓN", "instalación, día a día, límites y costes")],
+  stats=[("53", "AGENTES IA"), ("16", "DEPARTAMENTOS"), ("3", "IDIOMAS DE VOZ"), ("0 €", "SOFTWARE")],
+  ticker=["v1.3.0 PUBLICADA", "MAC · WINDOWS", "MAYA EN LÍNEA · EXT 100", "CENTRALITA ASTERISK 20", "DATOS 100% LOCALES", "VOZ ES · EN · DE", "HECHO EN CANARIAS"],
+  pipe=(["LLAMADA", "ASTERISK", "AUDIOSOCKET", "VOZ→TEXTO", "CEREBRO IA", "VOZ"], ["ext. 100", "PJSIP · colas", "PCM 8 kHz", "Whisper", "nube + Ollama", "resp. · transfer."]),
+  cards=[("office", "OFICINA IA", "CEO, orquestador, 16 departamentos y 53 agentes que verifican su trabajo."),
+         ("phone", "CENTRALITA REAL", "Asterisk con softphones, colas, buzón de voz y transferencias."),
+         ("mic", "MAYA, AGENTE DE VOZ", "Atiende en ES, EN y DE y pasa la llamada con contexto."),
+         ("book", "CONOCIMIENTO", "Documentos con citas y memoria por cliente y proyecto."),
+         ("shield", "SEGURIDAD", "Parada de emergencia, permisos, límites y auditoría completa."),
+         ("chart", "AUTOMATIZACIONES", "Informes diarios y semanales, seguimientos y aprobaciones.")],
+  dlb=("Descargar para Mac", "Descargar para Windows"), stack_h="Tecnología",
+  credit=f"Creado por **{ME}** para Island Crew Marketing", rights="Todos los derechos reservados.", made="Hecho en Canarias 🌴",
+  hw_t="Hardware", run_t="Uso y documentación", feat_t="Funciones y estado", arch_t="Arquitectura", what_t="Qué es", how_t="Cómo fluye una llamada"),
+"de": dict(nav=["WAS ES IST", "FUNKTIONEN", "SCREENSHOTS", "DOWNLOAD", "ARCHITEKTUR", "HARDWARE"],
+  sec=[("WAS ES IST", "KI-Büro und Telefonanlage in einer App"), ("SO LÄUFT EIN ANRUF", "vom ersten Klingeln zur richtigen Fachkraft"),
+       ("FUNKTIONEN & STATUS", "was heute funktioniert, ehrlich gekennzeichnet"), ("SCREENSHOTS", "das Büro, live auf deinem Computer"),
+       ("DOWNLOAD", "Installer für Mac und Windows"), ("ARCHITEKTUR", "Telefonanlage, Sprache und 53 Agenten"),
+       ("TECHNOLOGIE", "womit es gebaut ist"), ("HARDWARE", "die Island-Crew-Box, im Entwurf"), ("BETRIEB & DOKU", "Installation, Alltag, Grenzen und Kosten")],
+  stats=[("53", "KI-AGENTEN"), ("16", "ABTEILUNGEN"), ("3", "SPRACHEN"), ("0 €", "SOFTWARE")],
+  ticker=["v1.3.0 VERÖFFENTLICHT", "MAC · WINDOWS", "MAYA ONLINE · DW 100", "ASTERISK 20", "DATEN 100% LOKAL", "STIMME ES · EN · DE", "MADE IN DEN KANAREN"],
+  pipe=(["ANRUF", "ASTERISK", "AUDIOSOCKET", "SPRACHE→TEXT", "KI-GEHIRN", "STIMME"], ["DW 100", "PJSIP · Queues", "8 kHz PCM", "Whisper", "Cloud + Ollama", "Antwort · Weiterl."]),
+  cards=[("office", "KI-BÜRO", "CEO, Orchestrator, 16 Abteilungen und 53 Agenten, die ihre Arbeit prüfen."),
+         ("phone", "ECHTE ANLAGE", "Asterisk mit Softphones, Queues, Mailbox und Weiterleitung."),
+         ("mic", "MAYA, SPRACHAGENTIN", "Nimmt Anrufe auf ES, EN und DE an und leitet mit Kontext weiter."),
+         ("book", "WISSEN", "Dokumente mit Quellen und Gedächtnis pro Kunde und Projekt."),
+         ("shield", "SICHERHEIT", "Notfall-Stopp, Berechtigungen, Limits und Prüfprotokoll."),
+         ("chart", "AUTOMATISIERUNG", "Tages- und Wochenberichte, Nachfassen und Freigaben.")],
+  dlb=("Download für Mac", "Download für Windows"), stack_h="Technologie",
+  credit=f"Erstellt von **{ME}** für Island Crew Marketing", rights="Alle Rechte vorbehalten.", made="Made in den Kanaren 🌴",
+  hw_t="Hardware", run_t="Betrieb & Doku", feat_t="Funktionen und Status", arch_t="Architektur", what_t="Was es ist", how_t="So läuft ein Anruf"),
+}
+STACK = [("Python", "FastAPI", "3776AB", "python"), ("SQLite", "storage", "003B57", "sqlite"), ("Asterisk", "20 · PJSIP", "F68F1E", None),
+         ("Colima", "Linux VM", "00D9FF", None), ("Ollama", "local AI", "873DFF", "ollama"), ("Whisper", "STT", "FFB52E", None),
+         ("Kokoro", "TTS", "FF6B47", None), ("pywebview", "desktop", "00D9FF", None), ("WebSocket", "real time", "873DFF", None),
+         ("macOS", "Apple silicon", "FFB52E", "apple"), ("Windows", "10 / 11", "00D9FF", None)]
+
+
+def make_svgs():
+    K.OUT = "docs/assets/ui"
+    K.pulse()
+    for L, x in X.items():
+        for k, lab, col in zip(NAVK, x["nav"], [K.CY, K.VI, K.SU, K.CY, K.VI, K.CO]):
+            K.nav(f"{L}-{k}", lab, col)
+        for n, (a, b) in enumerate(x["sec"]):
+            K.section(f"section-{L}-{n+1}.svg", f"{n+1:02d}", a, b)
+        K.stats(f"stats-{L}.svg", [(a, b, c) for (a, b), c in zip(x["stats"], [K.CY, K.VI, K.SU, K.CO])])
+        K.ticker(f"ticker-{L}.svg", x["ticker"])
+        K.pipeline(f"pipeline-{L}.svg", *x["pipe"])
+        for n, (ic, ti, tx) in enumerate(x["cards"]):
+            K.card(f"feature-{L}-{n+1}.svg", ic, ti, K.wrap(tx), [K.CY, K.VI, K.SU, K.CO, K.CY, K.VI][n])
+
+
+def render(L):
+    t = T[L]; x = X[L]; i = IDX[L]; o = []
+    a = o.append
+    U = "docs/assets/ui/"
+
+    def H(n, anchor=None, title=""):
+        if anchor:
+            a(f'\n<a id="{anchor}"></a>\n')
+        a(f'\n<img src="{U}section-{L}-{n}.svg" alt="{x["sec"][n-1][0]}" width="100%">\n\n## {title}\n\n')
+
+    a('<div align="center">\n\n')
+    langs = [("en", "English", "README.md"), ("es", "Espa%C3%B1ol", "README.es.md"), ("de", "Deutsch", "README.de.md")]
+    a("<p>🌐 " + " ".join(f'<a href="{f}"><img src="https://img.shields.io/badge/{n}-{"00D9FF" if c == L else "161B22"}?style=flat-square&labelColor=07132D" alt="{n}"></a>' for c, n, f in langs) + "</p>\n\n")
+    a('<img src="docs/assets/header-celeste.png" alt="Island Crew IA CALL CENTER SOFTWARE AND HARDWARE" width="100%">\n\n')
+    a(" ".join(f'<a href="#{an}"><img src="{U}nav-{L}-{k}.svg" alt="{lab}" height="44"></a>' for k, an, lab in zip(NAVK, ANCH, x["nav"])) + "\n\n")
+    a(f"<h3>{t['tag']}</h3>\n\n")
+    a(f'<img src="docs/assets/{t["banner"]}" alt="Island Crew" width="100%">\n\n<sub>{t["bcap"]}</sub>\n\n')
+    a(f'<a href="{DMG}"><img src="{K.badge(x["dlb"][0], "Apple silicon", "00D9FF", "apple")}" alt="{x["dlb"][0]}"></a>&nbsp;<a href="{EXE}"><img src="{K.badge(x["dlb"][1], "10 / 11", "873DFF")}" alt="{x["dlb"][1]}"></a>\n\n')
+    a(f'<img src="{U}ticker-{L}.svg" alt="status" width="100%">\n<img src="{U}pulse.svg" alt="" width="100%">\n\n</div>\n')
+
+    # 01 Qué es
+    H(1, "a-what", "✨ " + x["what_t"])
+    a(t["what"] + "\n\n" + bullets(t["hi"]) + f'\n\n<img src="{U}stats-{L}.svg" alt="stats" width="100%">\n\n')
+    a('<div align="center"><img src="docs/assets/equipo.jpg" alt="Island Crew" width="100%"></div>\n')
+    # 02 Cómo fluye
+    H(2, "a-how", "🧭 " + x["how_t"])
+    a(f'<img src="{U}pipeline-{L}.svg" alt="pipeline" width="100%">\n\n')
+    a(f"| {t['how_in']} | {t['how_ai']} | {t['how_do']} |\n|---|---|---|\n| " + " | ".join(t["how_t"]) + " |\n\n")
+    s = t["seq"]
+    a(f"```mermaid\nsequenceDiagram\n  participant C as {s[0]}\n  participant A as {s[1]}\n  participant M as {s[2]}\n  participant D as {s[3]}\n  C->>A: {s[4]}\n  A->>M: {s[5]}\n  M->>M: {s[6]}\n  M-->>C: {s[7]}\n  M->>D: {s[8]}\n  D-->>C: {s[9]}\n```\n")
+    # 03 Funciones
+    H(3, "a-feat", "⚡ " + x["feat_t"])
+    a("<table>\n" + "".join(f'<tr><td width="50%"><img src="{U}feature-{L}-{r+1}.svg" width="100%"></td><td width="50%"><img src="{U}feature-{L}-{r+2}.svg" width="100%"></td></tr>\n' for r in (0, 2, 4)) + "</table>\n\n")
+    a(t["st_cols"] + "\n" + "\n".join(f"| {f} | {e} |" for f, e in t["st"]) + f"\n\n<sub>{t['st_leg']}</sub>\n\n")
     nodes = [r.split("|") for r in t["road"]]
-    o += "```mermaid\nflowchart LR\n" + "\n".join(f'  n{k}["<b>{a}</b><br/>{b}"]' for k, (a, b) in enumerate(nodes)) + "\n  n0 --> n1 --> n2 --> n3\n  style n0 fill:#14532d,color:#fff,stroke:#22c55e\n  style n1 fill:#1e3a8a,color:#fff\n  style n2 fill:#1e3a8a,color:#fff\n  style n3 fill:#374151,color:#fff\n```\n\n---\n\n"
-    # Capturas
-    o += f'<a id="a-shots"></a>\n\n## 📸 {t["shh"]}\n\n<table>\n'
+    a("```mermaid\nflowchart LR\n" + "\n".join(f'  n{k}["<b>{p}</b><br/>{q}"]' for k, (p, q) in enumerate(nodes)) + "\n  n0 --> n1 --> n2 --> n3\n  style n0 fill:#0B1B3F,color:#fff,stroke:#2BFF88\n  style n1 fill:#0B1B3F,color:#fff,stroke:#00D9FF\n  style n2 fill:#0B1B3F,color:#fff,stroke:#873DFF\n  style n3 fill:#0B1B3F,color:#fff,stroke:#FFB52E\n```\n")
+    # 04 Capturas
+    H(4, "a-shots", "📸 " + t["shh"])
+    a("<table>\n")
     for r in range(0, 6, 2):
-        o += "<tr>\n" + "".join(f'<td width="50%"><img src="docs/assets/{SHOTS[j]}.jpg" alt="{t["shcap"][j]}"><br><sub><b>{t["shcap"][j]}</b></sub></td>\n' for j in (r, r + 1)) + "</tr>\n"
-    o += "</table>\n\n---\n\n"
-    # Descargas
-    _lg = ("de" if "Das Repository" in t["dl_t"] else "es" if "Versión" in t["dl_t"] else "en")
-    _D = {"es": ("Diseño de la interfaz", "Centralita: conversación con la cabra, estado de la oficina y acciones rápidas", "Vista de conversación en curso"),
-          "en": ("Interface design", "Switchboard: conversation with the goat, office status and quick actions", "Live conversation view"),
-          "de": ("Oberflächendesign", "Telefonanlage: Gespräch mit der Ziege, Bürostatus und Schnellaktionen", "Ansicht eines laufenden Gesprächs")}[_lg]
-    o += f'<a id="a-dl"></a>\n\n## ⬇️ {t["dl_h"]}\n\n![Island Crew Centralita](docs/assets/promo-centralita.jpg)\n\n{t["dl_t"]}\n\n| | |\n|---|---|\n| 🍎 **{t["dl_mac"]}** | [Island-Crew-IA-Call-Center-1.3.0.dmg]({DIR}Island-Crew-IA-Call-Center-1.3.0.dmg) |\n| 🪟 **{t["dl_win"]}** | [Island-Crew-IA-Call-Center-Setup-1.3.0.exe]({DIR}Island-Crew-IA-Call-Center-Setup-1.3.0.exe) |\n| 🔐 SHA-256 | [SHA256.txt]({DIR}SHA256.txt) |\n\n[➡️ Releases / v1.3.0]({REL})\n\n> {t["dl_w"]}\n\n---\n\n'
-    o += f'## 🎨 {_D[0]}\n\n| | |\n|---|---|\n| ![{_D[1]}](docs/assets/diseno-centralita-1.jpg) | ![{_D[2]}](docs/assets/diseno-centralita-2.jpg) |\n| {_D[1]} | {_D[2]} |\n\n'
-    # Centralita
+        a("<tr>\n" + "".join(f'<td width="50%"><img src="docs/assets/{SHOTS[j]}.jpg" alt="{t["shcap"][j]}"><br><sub><b>{t["shcap"][j]}</b></sub></td>\n' for j in (r, r + 1)) + "</tr>\n")
+    a("</table>\n\n")
+    _D = {"es": ("Centralita: conversación con la cabra, estado de la oficina y acciones rápidas", "Vista de conversación en curso"),
+          "en": ("Switchboard: conversation with the goat, office status and quick actions", "Live conversation view"),
+          "de": ("Telefonanlage: Gespräch mit der Ziege, Bürostatus und Schnellaktionen", "Ansicht eines laufenden Gesprächs")}[L]
+    a(f'<table>\n<tr><td width="50%"><img src="docs/assets/diseno-centralita-1.jpg" alt="{_D[0]}"><br><sub><b>{_D[0]}</b></sub></td><td width="50%"><img src="docs/assets/diseno-centralita-2.jpg" alt="{_D[1]}"><br><sub><b>{_D[1]}</b></sub></td></tr>\n</table>\n')
+    # 05 Descarga
+    H(5, "a-dl", "⬇️ " + t["dl_h"])
+    a(f'<p align="center"><a href="{DMG}"><img src="{K.badge(x["dlb"][0], "Apple silicon", "00D9FF", "apple")}"></a>&nbsp;<a href="{EXE}"><img src="{K.badge(x["dlb"][1], "10 / 11", "873DFF")}"></a></p>\n\n')
+    a(f'<img src="docs/assets/promo-centralita.jpg" alt="Island Crew Centralita" width="100%">\n\n{t["dl_t"]}\n\n| | |\n|---|---|\n| 🍎 **{t["dl_mac"]}** | [Island-Crew-IA-Call-Center-1.3.0.dmg]({DMG}) |\n| 🪟 **{t["dl_win"]}** | [Island-Crew-IA-Call-Center-Setup-1.3.0.exe]({EXE}) |\n| 🔐 SHA-256 | [SHA256.txt]({DIR}SHA256.txt) |\n\n[➡️ Releases / v1.3.0]({REL})\n\n> {t["dl_w"]}\n')
+    # 06 Arquitectura
     m = t["mer"]
-    o += f'<a id="a-pbx"></a>\n\n## 🏗️ {t["pbx_h"]}\n\n{t["pbx"]}\n\n'
-    o += f"""```mermaid
+    H(6, "a-pbx", "🏗️ " + t["pbx_h"])
+    a(f"{t['pbx']}\n\n")
+    a(f'''```mermaid
 flowchart LR
   SP["{m[0]}<br/>ext 1001"] -- "SIP / RTP (UDP)" --> AST
   subgraph VM["{m[1]}"]
@@ -210,41 +295,37 @@ flowchart LR
 
 {bullets(t['pbxl'])}
 
-**{t['numh']}**
-
-{t['num']}
-
-**{t['callh']}**
-
-{bullets(t['calll'])}
-
-{t['test']}
-
----
-
-"""
-    # Agentes (pie)
+''')
+    a(det("☎️ " + t["numh"], t["num"]))
+    a(det("🔀 " + t["callh"], bullets(t["calll"]) + "\n\n" + t["test"]))
+    a(det(t["mayah"], f"```\n{t['maya_flow']}\n```\n\n<img src=\"docs/assets/mascota.png\" align=\"right\" width=\"180\" alt=\"Maya\">\n\n{bullets(t['mayal'])}"))
     pie = "\n".join(f'  "{r[i]}" : {r[5]}' for r in ROWS)
-    o += f'## 🧑‍💼 {t["agh"][3:]}\n\n```mermaid\npie showData title {t["pie"]}\n{pie}\n```\n\n'
+    a(f"```mermaid\npie showData title {t['pie']}\n{pie}\n```\n\n")
     tb = t["agcols"] + "\n" + "\n".join(f"| {r[4]} | {r[0]} {r[i]} | {r[5]} |" for r in ROWS) + f"\n\n{t['agtot']}"
-    o += det("📋 " + t["agh"][3:], tb)
-    o += "---\n\n"
-    o += det(t["mayah"], f"```\n{t['maya_flow']}\n```\n\n<img src=\"docs/assets/mascota.png\" align=\"right\" width=\"200\" alt=\"Maya\">\n\n{bullets(t['mayal'])}")
-    o += det(t["insth"], f"{t['inst']}\n\n```bash\ncd ~/callcenter/ISLAND_CREW_AI_OFFICE && bash scripts/install.sh\n```\n\n{bullets(t['instl'])}")
-    o += det(t["useh"], f"{t['use']}\n\n{t['usec_h']}\n|---|---|\n" + "\n".join(f"| {a} | `{c}` |" for a, c in t["usec"]) + f"\n\n{t['usec_a']}")
-    o += det(t["insideh"], bullets(t["inside"]))
-    o += f'<a id="a-status"></a>\n\n'
-    o += det(t["stath"], bullets(t["statl"]))
-    o += det(t["costh"], t["cost"])
-    o += det(t["docsh"], "`docs/ARQUITECTURA.md` · `docs/GUIA.md` · `docs/TELEFONIA.md` · `ESTADO.md`")
-    o += f'<div align="center">\n\n<img src="docs/assets/mascota.png" width="150" alt="Island Crew">\n\n<sub>{t["foot"]}</sub>\n\n</div>\n'
-    o = o.replace("\n---\n", '\n<img src="docs/assets/franja-celeste.png" alt="" width="100%">\n')
-    return o
+    a(det("📋 " + t["agh"][3:], tb))
+    # 07 Tecnología
+    H(7, None, "🛠️ " + x["stack_h"])
+    a('<p align="center">\n' + "\n".join(f'<img src="{K.badge(n, mm, c, l)}" alt="{n}">' for n, mm, c, l in STACK) + "\n</p>\n")
+    # 08 Hardware
+    H(8, "a-hw", t["hw_h"])
+    a(f'<p align="center"><img src="{K.badge(t["hw_badge"], "v2", "FFB52E")}" alt="{t["hw_badge"]}"></p>\n\n{t["hw"]}\n\n<div align="center">\n\n<img src="docs/assets/hardware.jpg" alt="Island Crew hardware" width="100%">\n\n<sub>{t["hw_cap"]}</sub>\n\n</div>\n')
+    # 09 Uso y documentación
+    H(9, "a-status", "🧰 " + x["run_t"])
+    a(det(t["insth"], f"{t['inst']}\n\n```bash\ncd ~/callcenter/ISLAND_CREW_AI_OFFICE && bash scripts/install.sh\n```\n\n{bullets(t['instl'])}"))
+    a(det(t["useh"], f"{t['use']}\n\n{t['usec_h']}\n|---|---|\n" + "\n".join(f"| {p} | `{c}` |" for p, c in t["usec"]) + f"\n\n{t['usec_a']}"))
+    a(det(t["insideh"], bullets(t["inside"])))
+    a(det(t["stath"], bullets(t["statl"])))
+    a(det(t["costh"], t["cost"]))
+    a(det(t["docsh"], "`docs/ARQUITECTURA.md` · `docs/GUIA.md` · `docs/TELEFONIA.md` · `ESTADO.md`"))
+    # Pie
+    a(f'\n<img src="{U}pulse.svg" alt="" width="100%">\n\n<div align="center">\n\n<img src="docs/assets/mascota.png" width="150" alt="Island Crew">\n\n')
+    a(f"<sub><i>{t['foot']}</i></sub>\n\n{x['credit']}<br>\n© 2026 {ME} para Island Crew Marketing · {x['rights']}<br>\n**hola@islandcrew.es** · <b>{x['made']}</b>\n\n</div>\n")
+    return "".join(o)
 
 
 if __name__ == "__main__":
-    import os
     os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+    make_svgs()
     for L, f in FILES.items():
         open(f, "w", encoding="utf-8").write(render(L))
         print("escrito", f)

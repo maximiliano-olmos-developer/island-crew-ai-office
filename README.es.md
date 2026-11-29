@@ -1,28 +1,29 @@
 <div align="center">
 
+<p>🌐 <a href="README.md"><img src="https://img.shields.io/badge/English-161B22?style=flat-square&labelColor=07132D" alt="English"></a> <a href="README.es.md"><img src="https://img.shields.io/badge/Espa%C3%B1ol-00D9FF?style=flat-square&labelColor=07132D" alt="Espa%C3%B1ol"></a> <a href="README.de.md"><img src="https://img.shields.io/badge/Deutsch-161B22?style=flat-square&labelColor=07132D" alt="Deutsch"></a></p>
+
 <img src="docs/assets/header-celeste.png" alt="Island Crew IA CALL CENTER SOFTWARE AND HARDWARE" width="100%">
 
-**Tu oficina virtual de IA y centralita telefónica con recepcionista de voz — en tu propio Mac.**
+<a href="#a-what"><img src="docs/assets/ui/nav-es-what.svg" alt="QUÉ ES" height="44"></a> <a href="#a-feat"><img src="docs/assets/ui/nav-es-features.svg" alt="FUNCIONES" height="44"></a> <a href="#a-shots"><img src="docs/assets/ui/nav-es-shots.svg" alt="CAPTURAS" height="44"></a> <a href="#a-dl"><img src="docs/assets/ui/nav-es-download.svg" alt="DESCARGA" height="44"></a> <a href="#a-pbx"><img src="docs/assets/ui/nav-es-arch.svg" alt="ARQUITECTURA" height="44"></a> <a href="#a-hw"><img src="docs/assets/ui/nav-es-hardware.svg" alt="HARDWARE" height="44"></a>
 
-[![English](https://img.shields.io/badge/🇬🇧-English-555555?style=for-the-badge)](README.md) [![Español](https://img.shields.io/badge/🇪🇸-Español-1f6feb?style=for-the-badge)](README.es.md) [![Deutsch](https://img.shields.io/badge/🇩🇪-Deutsch-555555?style=for-the-badge)](README.de.md)
+<h3>Tu oficina virtual de IA y centralita telefónica con recepcionista de voz — en tu propio Mac.</h3>
 
-<img src="docs/assets/banner-es.jpg" alt="Island Crew Centralita" width="900">
+<img src="docs/assets/banner-es.jpg" alt="Island Crew" width="100%">
 
 <sub>Imagen promocional conceptual: pantallas y cifras ilustrativas.</sub>
 
-[Qué es](#a-what) · [Cómo funciona](#a-how) · [Hardware](#a-hw) · [Capturas](#a-shots) · [Descargas](#a-dl) · [Centralita](#a-pbx) · [Estado](#a-status)
+<a href="https://github.com/MAXIMILIANOGROSS/island-crew-ai-office/releases/download/v1.3.0/Island-Crew-IA-Call-Center-1.3.0.dmg"><img src="https://img.shields.io/badge/Descargar%20para%20Mac-Apple%20silicon-00D9FF?style=for-the-badge&labelColor=07132D&logo=apple&logoColor=white" alt="Descargar para Mac"></a>&nbsp;<a href="https://github.com/MAXIMILIANOGROSS/island-crew-ai-office/releases/download/v1.3.0/Island-Crew-IA-Call-Center-Setup-1.3.0.exe"><img src="https://img.shields.io/badge/Descargar%20para%20Windows-10%20%2F%2011-873DFF?style=for-the-badge&labelColor=07132D" alt="Descargar para Windows"></a>
 
-[![Mac](https://img.shields.io/badge/⬇-Mac_chip_Apple-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/MAXIMILIANOGROSS/island-crew-ai-office/releases/tag/v1.3.0) [![Windows](https://img.shields.io/badge/⬇-Windows_10%2F11-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/MAXIMILIANOGROSS/island-crew-ai-office/releases/tag/v1.3.0)
-
-![Python](https://img.shields.io/badge/Python-FastAPI-3776AB?logo=python&logoColor=white) ![Asterisk](https://img.shields.io/badge/Asterisk-PBX-F68F1E) ![Ollama](https://img.shields.io/badge/Ollama-local%20AI-000000) ![Voice](https://img.shields.io/badge/voice-ES%20%7C%20EN%20%7C%20DE-success) ![Version](https://img.shields.io/badge/version-1.3.0-blue)
+<img src="docs/assets/ui/ticker-es.svg" alt="status" width="100%">
+<img src="docs/assets/ui/pulse.svg" alt="" width="100%">
 
 </div>
 
-<img src="docs/assets/franja-celeste.png" alt="" width="100%">
-
 <a id="a-what"></a>
 
-## ✨ ¿Qué es?
+<img src="docs/assets/ui/section-es-1.svg" alt="QUÉ ES" width="100%">
+
+## ✨ Qué es
 
 **Island Crew IA CALL CENTER SOFTWARE AND HARDWARE** es un software que convierte tu ordenador en una **oficina virtual con inteligencia artificial** y en una **centralita telefónica con recepcionista de voz**. Una CEO IA y un orquestador reciben tus instrucciones y las reparten entre **16 departamentos y 53 agentes**; los agentes trabajan, se piden ayuda, sus entregables se verifican y todo queda registrado. Además, **Maya** (extensión 100) atiende las llamadas, entiende lo que necesita quien llama y lo pasa al especialista adecuado.
 
@@ -32,17 +33,17 @@
 - 🗣️ **Voz en español, inglés y alemán** con respuesta en streaming.
 - 💶 **Software gratuito**: la nube usa planes gratuitos con límites.
 
-<div align="center">
+<img src="docs/assets/ui/stats-es.svg" alt="stats" width="100%">
 
-<img src="docs/assets/equipo.jpg" alt="Island Crew agents" width="900">
-
-</div>
-
-<img src="docs/assets/franja-celeste.png" alt="" width="100%">
+<div align="center"><img src="docs/assets/equipo.jpg" alt="Island Crew" width="100%"></div>
 
 <a id="a-how"></a>
 
-## 🧭 Cómo funciona
+<img src="docs/assets/ui/section-es-2.svg" alt="CÓMO FLUYE UNA LLAMADA" width="100%">
+
+## 🧭 Cómo fluye una llamada
+
+<img src="docs/assets/ui/pipeline-es.svg" alt="pipeline" width="100%">
 
 | 1️⃣ Llama alguien | 2️⃣ Maya escucha y entiende | 3️⃣ El agente adecuado resuelve |
 |---|---|---|
@@ -62,27 +63,17 @@ sequenceDiagram
   D-->>C: Continúa la llamada
 ```
 
-<img src="docs/assets/franja-celeste.png" alt="" width="100%">
+<a id="a-feat"></a>
 
-<a id="a-hw"></a>
+<img src="docs/assets/ui/section-es-3.svg" alt="FUNCIONES Y ESTADO" width="100%">
 
-## 🔌 Próximamente: el hardware
+## ⚡ Funciones y estado
 
-![status](https://img.shields.io/badge/PRÓXIMAMENTE-F5B84A?style=for-the-badge)
-
-Estamos diseñando una **caja Island Crew AI Call Center**: un equipo dedicado, siempre encendido, que lleva la centralita y a Maya sin depender de tu ordenador, con entrada para **SIM y SIP** para recibir llamadas de teléfonos externos. Está en **fase de diseño**: la imagen es un concepto, todavía no hay unidades ni precio.
-
-<div align="center">
-
-<img src="docs/assets/hardware.jpg" alt="Island Crew hardware" width="800">
-
-<sub>Concepto del hardware Island Crew (no es un producto disponible).</sub>
-
-</div>
-
-<img src="docs/assets/franja-celeste.png" alt="" width="100%">
-
-## 📊 Funciones y estado
+<table>
+<tr><td width="50%"><img src="docs/assets/ui/feature-es-1.svg" width="100%"></td><td width="50%"><img src="docs/assets/ui/feature-es-2.svg" width="100%"></td></tr>
+<tr><td width="50%"><img src="docs/assets/ui/feature-es-3.svg" width="100%"></td><td width="50%"><img src="docs/assets/ui/feature-es-4.svg" width="100%"></td></tr>
+<tr><td width="50%"><img src="docs/assets/ui/feature-es-5.svg" width="100%"></td><td width="50%"><img src="docs/assets/ui/feature-es-6.svg" width="100%"></td></tr>
+</table>
 
 | Función | Estado |
 |---|---|
@@ -106,15 +97,15 @@ flowchart LR
   n2["<b>🔜 Hardware</b><br/>Caja Island Crew con SIM/SIP"]
   n3["<b>🔜 Después</b><br/>Revisión RGPD · sincronización en la nube · versión empresa"]
   n0 --> n1 --> n2 --> n3
-  style n0 fill:#14532d,color:#fff,stroke:#22c55e
-  style n1 fill:#1e3a8a,color:#fff
-  style n2 fill:#1e3a8a,color:#fff
-  style n3 fill:#374151,color:#fff
+  style n0 fill:#0B1B3F,color:#fff,stroke:#2BFF88
+  style n1 fill:#0B1B3F,color:#fff,stroke:#00D9FF
+  style n2 fill:#0B1B3F,color:#fff,stroke:#873DFF
+  style n3 fill:#0B1B3F,color:#fff,stroke:#FFB52E
 ```
 
-<img src="docs/assets/franja-celeste.png" alt="" width="100%">
-
 <a id="a-shots"></a>
+
+<img src="docs/assets/ui/section-es-4.svg" alt="CAPTURAS" width="100%">
 
 ## 📸 Capturas
 
@@ -133,13 +124,19 @@ flowchart LR
 </tr>
 </table>
 
-<img src="docs/assets/franja-celeste.png" alt="" width="100%">
+<table>
+<tr><td width="50%"><img src="docs/assets/diseno-centralita-1.jpg" alt="Centralita: conversación con la cabra, estado de la oficina y acciones rápidas"><br><sub><b>Centralita: conversación con la cabra, estado de la oficina y acciones rápidas</b></sub></td><td width="50%"><img src="docs/assets/diseno-centralita-2.jpg" alt="Vista de conversación en curso"><br><sub><b>Vista de conversación en curso</b></sub></td></tr>
+</table>
 
 <a id="a-dl"></a>
 
+<img src="docs/assets/ui/section-es-5.svg" alt="DESCARGA" width="100%">
+
 ## ⬇️ Descargas
 
-![Island Crew Centralita](docs/assets/promo-centralita.jpg)
+<p align="center"><a href="https://github.com/MAXIMILIANOGROSS/island-crew-ai-office/releases/download/v1.3.0/Island-Crew-IA-Call-Center-1.3.0.dmg"><img src="https://img.shields.io/badge/Descargar%20para%20Mac-Apple%20silicon-00D9FF?style=for-the-badge&labelColor=07132D&logo=apple&logoColor=white"></a>&nbsp;<a href="https://github.com/MAXIMILIANOGROSS/island-crew-ai-office/releases/download/v1.3.0/Island-Crew-IA-Call-Center-Setup-1.3.0.exe"><img src="https://img.shields.io/badge/Descargar%20para%20Windows-10%20%2F%2011-873DFF?style=for-the-badge&labelColor=07132D"></a></p>
+
+<img src="docs/assets/promo-centralita.jpg" alt="Island Crew Centralita" width="100%">
 
 Versión **1.3.0**. El repositorio es privado: necesitas acceso para descargar.
 
@@ -153,16 +150,9 @@ Versión **1.3.0**. El repositorio es privado: necesitas acceso para descargar.
 
 > ⚠️ **Windows está sin probar en un PC real** y no incluye la centralita. Los instaladores no están firmados: macOS y Windows pueden avisar de «desarrollador no verificado».
 
-<img src="docs/assets/franja-celeste.png" alt="" width="100%">
-
-## 🎨 Diseño de la interfaz
-
-| | |
-|---|---|
-| ![Centralita: conversación con la cabra, estado de la oficina y acciones rápidas](docs/assets/diseno-centralita-1.jpg) | ![Vista de conversación en curso](docs/assets/diseno-centralita-2.jpg) |
-| Centralita: conversación con la cabra, estado de la oficina y acciones rápidas | Vista de conversación en curso |
-
 <a id="a-pbx"></a>
+
+<img src="docs/assets/ui/section-es-6.svg" alt="ARQUITECTURA" width="100%">
 
 ## 🏗️ Cómo está construida la centralita
 
@@ -186,7 +176,8 @@ flowchart LR
 - **AudioSocket** en lugar de un motor de voz extra: el cerebro y las transferencias ya son de la oficina.
 - **Cada departamento** tiene cola de personas; si nadie contesta en 25 s, atiende su **agente de voz IA**.
 
-**Plan de numeración**
+<details>
+<summary><b>☎️ Plan de numeración</b></summary>
 
 | Ext. | Destino |
 |---|---|
@@ -197,7 +188,10 @@ flowchart LR
 | 1001–1099 | Softphones |
 | *97 | Buzón de voz |
 
-**Qué puede hacer un agente en una llamada**
+</details>
+
+<details>
+<summary><b>🔀 Qué puede hacer un agente en una llamada</b></summary>
 
 - Transferir a otro agente IA con un resumen.
 - Consultar a otro especialista sin transferir (máx. 3 por llamada).
@@ -208,9 +202,24 @@ flowchart LR
 
 `scripts/test_telephony.sh` ejecuta pruebas reales (A–I): registro SIP, llamada interna, recepción IA, transferencia, departamento no disponible, varias llamadas, IA caída, registro y reinicio. Nada se marca PASS por existir un archivo de configuración.
 
-<img src="docs/assets/franja-celeste.png" alt="" width="100%">
+</details>
 
-## 🧑‍💼  Los 53 agentes por departamento
+<details>
+<summary><b>📞 Maya: la recepcionista de voz</b></summary>
+
+```
+Teléfono → Asterisk → AudioSocket (8 kHz PCM) → VAD → STT → LLM (streaming) → TTS → llamante
+```
+
+<img src="docs/assets/mascota.png" align="right" width="180" alt="Maya">
+
+- **STT**: Whisper (nube Groq, respaldo local MLX / faster-whisper), detección automática ES/EN/DE.
+- **Cerebro**: modelos en la nube con rotación y respaldo local en Ollama.
+- **Voz**: Kokoro / voces del sistema; la primera frase sale en streaming.
+- **Robustez**: filtro de zumbidos, fin de turno, caché caliente del modelo.
+- Maya conoce la web (islandcrew.es) y explica cómo subir el CV.
+
+</details>
 
 ```mermaid
 pie showData title 53 agentes por departamento
@@ -258,24 +267,48 @@ Total: 53 agentes. Maya (ext. 100) los transfiere con contexto.
 
 </details>
 
-<img src="docs/assets/franja-celeste.png" alt="" width="100%">
 
-<details>
-<summary><b>📞 Maya: la recepcionista de voz</b></summary>
+<img src="docs/assets/ui/section-es-7.svg" alt="TECNOLOGÍA" width="100%">
 
-```
-Teléfono → Asterisk → AudioSocket (8 kHz PCM) → VAD → STT → LLM (streaming) → TTS → llamante
-```
+## 🛠️ Tecnología
 
-<img src="docs/assets/mascota.png" align="right" width="200" alt="Maya">
+<p align="center">
+<img src="https://img.shields.io/badge/Python-FastAPI-3776AB?style=for-the-badge&labelColor=07132D&logo=python&logoColor=white" alt="Python">
+<img src="https://img.shields.io/badge/SQLite-storage-003B57?style=for-the-badge&labelColor=07132D&logo=sqlite&logoColor=white" alt="SQLite">
+<img src="https://img.shields.io/badge/Asterisk-20%20%C2%B7%20PJSIP-F68F1E?style=for-the-badge&labelColor=07132D" alt="Asterisk">
+<img src="https://img.shields.io/badge/Colima-Linux%20VM-00D9FF?style=for-the-badge&labelColor=07132D" alt="Colima">
+<img src="https://img.shields.io/badge/Ollama-local%20AI-873DFF?style=for-the-badge&labelColor=07132D&logo=ollama&logoColor=white" alt="Ollama">
+<img src="https://img.shields.io/badge/Whisper-STT-FFB52E?style=for-the-badge&labelColor=07132D" alt="Whisper">
+<img src="https://img.shields.io/badge/Kokoro-TTS-FF6B47?style=for-the-badge&labelColor=07132D" alt="Kokoro">
+<img src="https://img.shields.io/badge/pywebview-desktop-00D9FF?style=for-the-badge&labelColor=07132D" alt="pywebview">
+<img src="https://img.shields.io/badge/WebSocket-real%20time-873DFF?style=for-the-badge&labelColor=07132D" alt="WebSocket">
+<img src="https://img.shields.io/badge/macOS-Apple%20silicon-FFB52E?style=for-the-badge&labelColor=07132D&logo=apple&logoColor=white" alt="macOS">
+<img src="https://img.shields.io/badge/Windows-10%20%2F%2011-00D9FF?style=for-the-badge&labelColor=07132D" alt="Windows">
+</p>
 
-- **STT**: Whisper (nube Groq, respaldo local MLX / faster-whisper), detección automática ES/EN/DE.
-- **Cerebro**: modelos en la nube con rotación y respaldo local en Ollama.
-- **Voz**: Kokoro / voces del sistema; la primera frase sale en streaming.
-- **Robustez**: filtro de zumbidos, fin de turno, caché caliente del modelo.
-- Maya conoce la web (islandcrew.es) y explica cómo subir el CV.
+<a id="a-hw"></a>
 
-</details>
+<img src="docs/assets/ui/section-es-8.svg" alt="HARDWARE" width="100%">
+
+## 🔌 Próximamente: el hardware
+
+<p align="center"><img src="https://img.shields.io/badge/PR%C3%93XIMAMENTE-v2-FFB52E?style=for-the-badge&labelColor=07132D" alt="PRÓXIMAMENTE"></p>
+
+Estamos diseñando una **caja Island Crew AI Call Center**: un equipo dedicado, siempre encendido, que lleva la centralita y a Maya sin depender de tu ordenador, con entrada para **SIM y SIP** para recibir llamadas de teléfonos externos. Está en **fase de diseño**: la imagen es un concepto, todavía no hay unidades ni precio.
+
+<div align="center">
+
+<img src="docs/assets/hardware.jpg" alt="Island Crew hardware" width="100%">
+
+<sub>Concepto del hardware Island Crew (no es un producto disponible).</sub>
+
+</div>
+
+<a id="a-status"></a>
+
+<img src="docs/assets/ui/section-es-9.svg" alt="USO Y DOCUMENTACIÓN" width="100%">
+
+## 🧰 Uso y documentación
 
 <details>
 <summary><b>🚀 Instalación desde el código</b></summary>
@@ -325,8 +358,6 @@ Dirección local: `http://127.0.0.1:8765` (solo accesible desde este equipo).
 
 </details>
 
-<a id="a-status"></a>
-
 <details>
 <summary><b>🧭 Limitaciones honestas</b></summary>
 
@@ -352,10 +383,17 @@ Software 0 €; solo electricidad. La nube (Groq) usa su plan gratuito con lími
 
 </details>
 
+
+<img src="docs/assets/ui/pulse.svg" alt="" width="100%">
+
 <div align="center">
 
 <img src="docs/assets/mascota.png" width="150" alt="Island Crew">
 
-<sub>Tu isla. Tu oficina. Tu crew.</sub>
+<sub><i>Tu isla. Tu oficina. Tu crew.</i></sub>
+
+Creado por **[Maximiliano Olmos Sánchez](https://www.linkedin.com/in/maximiliano-olmos-sanchez/)** para Island Crew Marketing<br>
+© 2026 [Maximiliano Olmos Sánchez](https://www.linkedin.com/in/maximiliano-olmos-sanchez/) para Island Crew Marketing · Todos los derechos reservados.<br>
+**hola@islandcrew.es** · <b>Hecho en Canarias 🌴</b>
 
 </div>
