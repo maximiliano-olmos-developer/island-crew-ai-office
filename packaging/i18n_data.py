@@ -17,7 +17,7 @@ R = {}
 R["islandcreativestudio"] = dict(title=["ISLAND CREATIVE", "STUDIO"], files={"en": "README.md", "es": "README.es.md"}, ui="assets/ui", anim="assets/video.webp",
  imgs=["assets/banner/island-creative-studio-banner.jpg", "assets/banner/island-creative-studio-square.jpg", "assets/banner/video-production-line.jpg"],
  banner_re=r'<img src="assets/banner/island-creative-studio-banner\.jpg"[^>]*>',
- links=[("⬇️ Releases", "https://github.com/MAXIMILIANOGROSS/islandcreativestudio/releases")],
+ links=[("⬇️ Releases", "https://github.com/maximiliano-olmos-developer/islandcreativestudio/releases")],
  t={
  "en": dict(k="AFTER EFFECTS · AI · AUTOMATION", s="from raw media to finished video", c=["AE BRIDGE ONLINE", "macOS · WINDOWS", "FREE"], tag="A desktop studio that turns your photos and footage into finished vertical Reels by driving Adobe After Effects for you.",
             b=["One-click connection to your own After Effects", "Automatic 9:16 reels: hook, rhythm, hero shot and branded ending", "Visual FX, colour looks and motion typography", "Publish or schedule on YouTube", "Free download for macOS and Windows"]),
@@ -38,7 +38,7 @@ R["islandcreativestudio"] = dict(title=["ISLAND CREATIVE", "STUDIO"], files={"en
 R["island-crew-ai-office"] = dict(title=["ISLAND CREW", "AI CALL CENTER"], files={"en": "README.md", "es": "README.es.md", "de": "README.de.md"}, ui="docs/assets/ui", anim="docs/assets/video.webp",
  imgs=["docs/assets/banner-en.jpg", "docs/assets/equipo.jpg", "docs/assets/ui-crew-command.jpg", "docs/assets/hardware.jpg", "frontend/assets/goat_thumbs.png"],
  banner_re=r'<img src="docs/assets/header-celeste\.png"[^>]*>',
- links=[("⬇️ Releases", "https://github.com/MAXIMILIANOGROSS/island-crew-ai-office/releases")],
+ links=[("⬇️ Releases", "https://github.com/maximiliano-olmos-developer/island-crew-ai-office/releases")],
  t={
  "en": dict(k="AI OFFICE · PBX · VOICE AGENTS", s="your AI office answers the phone", c=["MAYA ONLINE", "53 AGENTS", "100% LOCAL"], tag="An AI virtual office and a phone switchboard with a voice receptionist, running on your own computer.",
             b=["AI CEO and orchestrator with 16 departments and 53 agents", "Real Asterisk PBX with softphones, queues and transfers", "Maya answers calls in Spanish, English and German", "Knowledge, memory, automations and reports", "Emergency stop, permissions and audit log"]),
@@ -59,7 +59,7 @@ R["island-crew-ai-office"] = dict(title=["ISLAND CREW", "AI CALL CENTER"], files
 R["virtual-office"] = dict(title=["VIRTUAL", "OFFICE"], files={"es": "README.md", "en": "README.en.md", "de": "README.de.md", "pt": "README.pt.md", "zh": "README.zh.md", "pl": "README.pl.md", "ru": "README.ru.md"}, ui="docs/assets/ui", anim="docs/assets/video.webp",
  imgs=["docs/assets/banner-oficina.jpg", "docs/assets/oficina-3d.png"],
  banner_re=r'<img src="docs/assets/banner-oficina\.jpg"[^>]*>\n\n<sub>[^<]*</sub>',
- links=[("💻 Code", "https://github.com/MAXIMILIANOGROSS/virtual-office")],
+ links=[("💻 Code", "https://github.com/maximiliano-olmos-developer/virtual-office")],
  t={
  "en": dict(k="3D OFFICE · 43 AI AGENTS · 24/7", s="a self-improving company", c=["CIRO ONLINE", "43 AGENTS", "HUMAN APPROVAL"], tag="A blank 3D office with 43 AI agents, a marketing and video studio and a 24/7 cycle, ready for any project.",
             b=["3D office built with three.js: isometric view, map and public view", "CIRO, 3 area leads, 26 specialists and 13 YouTube agents", "Marketing and video studio with quality control", "24/7 cycle with GitHub Actions", "Everything is a proposal: nothing ships without your approval"]),
@@ -80,7 +80,7 @@ R["virtual-office"] = dict(title=["VIRTUAL", "OFFICE"], files={"es": "README.md"
 R["cabrasbeat"] = dict(title=["CABRA BEATS"], files={"es": "README.md", "en": "README.en.md"}, ui="assets/ui", anim="assets/video.webp", eq=True,
  imgs=["assets/cabra-hero.jpg", "assets/cabra-suite.jpg", "scripts/cabra-beats-icon-1024.png", "assets/cabra-guitarra.png", "assets/cabra-recorte-oscuro.jpg"],
  banner_re=r'<img src="assets/cabra-hero\.jpg"[^>]*>',
- links=[("⬇️ Download (Island Crew Suite)", "https://github.com/MAXIMILIANOGROSS/island-crew-downloads")],
+ links=[("⬇️ Download (Island Crew Suite)", "https://github.com/maximiliano-olmos-developer/island-crew-downloads")],
  t={
  "en": dict(k="ISLAND CREW · AI MUSIC STUDIO", s="original AI music for your business", c=["ENGINE ONLINE", "ACE-STEP", "ES · EN · IT · DE"], tag="Island Crew's music software: lyrics, music, cover art, music video and YouTube upload, all on your Mac.",
             b=["Rhyming lyrics that never repeat", "Songs and jingles in the exact style, voice and accent you pick", "A unique cover for every song", "Cinematic music video with lyrics on the beat", "YouTube upload with credits and duplicate control"]),
@@ -101,7 +101,7 @@ R["cabrasbeat"] = dict(title=["CABRA BEATS"], files={"es": "README.md", "en": "R
 R["island-crew-downloads"] = dict(title=["ISLAND CREW", "SUITE"], files={"es": "README.md", "en": "README.en.md"}, ui="assets/ui", anim="assets/video.webp",
  imgs=["assets/island-crew-suite-banner.png", "assets/cabra-beats-hero.jpg", "assets/screenshots/carta-viva.png", "assets/screenshots/cabra-beats.png", "assets/screenshots/publicaciones.png"],
  banner_re=r'<img src="assets/island-crew-suite-banner(-en)?\.png"[^>]*>',
- links=[("⬇️ macOS 1.1.0", "https://github.com/MAXIMILIANOGROSS/island-crew-downloads/releases/download/island-crew-suite-v1.1.0-macos-arm64/IslandCrewSuite-1.1.0-macos-arm64.zip"), ("⬇️ Windows RC3", "https://github.com/MAXIMILIANOGROSS/island-crew-downloads/releases/download/island-crew-suite-v1.0.0-rc3-windows-x64/IslandCrewSuite-Setup-1.0.0-RC3-win-x64.exe")],
+ links=[("⬇️ macOS 1.1.0", "https://github.com/maximiliano-olmos-developer/island-crew-downloads/releases/download/island-crew-suite-v1.1.0-macos-arm64/IslandCrewSuite-1.1.0-macos-arm64.zip"), ("⬇️ Windows RC3", "https://github.com/maximiliano-olmos-developer/island-crew-downloads/releases/download/island-crew-suite-v1.0.0-rc3-windows-x64/IslandCrewSuite-Setup-1.0.0-RC3-win-x64.exe")],
  t={
  "en": dict(k="MENUS · POSTS · ADS · AI MUSIC", s="your island. your workflow. your crew.", c=["v1.1.0 macOS", "CABRA BEATS", "FREE"], tag="Your control centre for menus, posts, ads and AI music, on your own computer.",
             b=["Control Centre to open and monitor every program", "Carta Viva: digital menus with one video per dish and a QR code", "Cabra Social: posts, content calendar and ads", "Cabra Beats: AI songs, jingles, covers and lyric videos", "Free, no sign-up, no telemetry"]),
@@ -121,7 +121,7 @@ R["island-crew-downloads"] = dict(title=["ISLAND CREW", "SUITE"], files={"es": "
 
 R["mybrain"] = dict(title=["MYBRAIN"], files={"en": "README.md", "es": "README.es.md", "de": "README.de.md", "pt": "README.pt.md", "zh": "README.zh.md", "pl": "README.pl.md", "ru": "README.ru.md"}, ui="docs/assets/ui", anim="docs/assets/video.webp",
  imgs=["docs/assets/goat-desk.png"], banner_re=r'(?=<img src="docs/assets/ui/hero-(en|es)\.svg")', insert=True,
- links=[("💻 Code", "https://github.com/MAXIMILIANOGROSS/MyBrain")],
+ links=[("💻 Code", "https://github.com/maximiliano-olmos-developer/MyBrain")],
  t={
  "en": dict(k="YOUR SECOND SELF · OPEN SOURCE", s="one measurable action a day, approved by you", c=["SHA-256 APPROVAL", "€0", "MIT"], tag="A daily decision loop for your business: it observes real data, proposes one action, waits for your approval, measures and learns.",
             b=["Approval tied to the exact SHA-256 of the action you saw", "Never sends messages or spends money on its own", "Honest statistics: no data, no conclusion", "Deterministic autonomy policy, not an AI", "Runs free on Supabase and GitHub Actions"]),
@@ -142,7 +142,7 @@ R["mybrain"] = dict(title=["MYBRAIN"], files={"en": "README.md", "es": "README.e
 R["meeting-booker-repo"] = dict(title=["BOOKER", "BRODY"], files={"es": "README.md", "en": "README.en.md", "de": "README.de.md", "pt": "README.pt.md", "zh": "README.zh.md", "pl": "README.pl.md", "ru": "README.ru.md"}, ui="docs/assets/ui",
  imgs=["public/assets/booker-brody/backgrounds/paisaje-alienigena-1672.webp", "public/assets/booker-brody/backgrounds/marte-1600.webp"], mascot="public/assets/booker-brody/mascot/booker-principal-512.webp",
  banner_re=r'<p align="center">\n  <img src="public/assets/booker-brody/backgrounds/paisaje-alienigena-1672\.webp"[^>]*>\n</p>',
- links=[("💻 Code", "https://github.com/MAXIMILIANOGROSS/meeting-booker-repo")],
+ links=[("💻 Code", "https://github.com/maximiliano-olmos-developer/meeting-booker-repo")],
  t={
  "en": dict(k="AI LEADS · TAILORED CV · MEETINGS", s="find who is hiring and book the meeting", c=["LOCAL AI", "ATS READY", "YOU APPROVE"], tag="Find companies that are hiring, draft the message, build a CV tailored to each job and book the meeting. You approve and send. Runs on your computer.",
             b=["Fresh job leads with keyword, region and level filters", "AI fit score and a drafted message for each company", "Tailored CV per job offer with ATS keyword check and PDF", "Reply classification and meeting agenda", "Local and private: free Ollama AI, data stays on your machine"]),

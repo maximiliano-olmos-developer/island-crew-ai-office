@@ -1,6 +1,6 @@
 # Genera README.md (EN), README.es.md (ES) y README.de.md (DE). Uso: python3 packaging/gen_readme.py
-REL = "https://github.com/MAXIMILIANOGROSS/island-crew-ai-office/releases/tag/v1.3.0"
-DIR = "https://github.com/MAXIMILIANOGROSS/island-crew-ai-office/releases/download/v1.3.0/"
+REL = "https://github.com/maximiliano-olmos-developer/island-crew-ai-office/releases/tag/v1.3.0"
+DIR = "https://github.com/maximiliano-olmos-developer/island-crew-ai-office/releases/download/v1.3.0/"
 FILES = {"en": "README.md", "es": "README.es.md", "de": "README.de.md"}
 ROWS = [("📞", "Recepción", "Reception", "Empfang", 100, 1), ("🏛️", "Dirección", "Management", "Geschäftsleitung", 101, 2),
         ("📈", "Ventas", "Sales", "Vertrieb", 200, 5), ("🛟", "Atención al cliente", "Support", "Kundenservice", 300, 5),

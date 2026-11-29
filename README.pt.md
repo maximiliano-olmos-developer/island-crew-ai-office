@@ -41,7 +41,7 @@
 
 ## 🔗 Links
 
-- [⬇️ Releases](https://github.com/MAXIMILIANOGROSS/island-crew-ai-office/releases)
+- [⬇️ Releases](https://github.com/maximiliano-olmos-developer/island-crew-ai-office/releases)
 
 
 > Esta página é um resumo em português. Documentação completa: [🇬🇧 English](README.md) · [🇪🇸 Español](README.es.md) · [🇩🇪 Deutsch](README.de.md)
