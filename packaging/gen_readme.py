@@ -222,6 +222,7 @@ def make_svgs():
         K.stats(f"stats-{L}.svg", [(a, b, c) for (a, b), c in zip(x["stats"], [K.CY, K.VI, K.SU, K.CO])])
         K.ticker(f"ticker-{L}.svg", x["ticker"])
         K.pipeline(f"pipeline-{L}.svg", *x["pipe"])
+        K.donut(f"agents-{L}.svg", T[L]["pie"].upper(), [(r[IDX[L]], r[5]) for r in ROWS], {"en": "AI AGENTS", "es": "AGENTES IA", "de": "KI-AGENTEN"}[L])
         for n, (ic, ti, tx) in enumerate(x["cards"]):
             K.card(f"feature-{L}-{n+1}.svg", ic, ti, K.wrap(tx), [K.CY, K.VI, K.SU, K.CO, K.CY, K.VI][n])
 
@@ -299,8 +300,7 @@ flowchart LR
     a(det("☎️ " + t["numh"], t["num"]))
     a(det("🔀 " + t["callh"], bullets(t["calll"]) + "\n\n" + t["test"]))
     a(det(t["mayah"], f"```\n{t['maya_flow']}\n```\n\n<img src=\"docs/assets/mascota.png\" align=\"right\" width=\"180\" alt=\"Maya\">\n\n{bullets(t['mayal'])}"))
-    pie = "\n".join(f'  "{r[i]}" : {r[5]}' for r in ROWS)
-    a(f"```mermaid\npie showData title {t['pie']}\n{pie}\n```\n\n")
+    a(f'<img src="{U}agents-{L}.svg" alt="{t["pie"]}" width="100%">\n\n')
     tb = t["agcols"] + "\n" + "\n".join(f"| {r[4]} | {r[0]} {r[i]} | {r[5]} |" for r in ROWS) + f"\n\n{t['agtot']}"
     a(det("📋 " + t["agh"][3:], tb))
     # 07 Tecnología
