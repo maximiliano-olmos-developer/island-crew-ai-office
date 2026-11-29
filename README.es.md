@@ -4,6 +4,8 @@
 
 <img src="docs/assets/ui/hero-es.svg" alt="ISLAND CREW AI CALL CENTER" width="100%">
 
+<img src="docs/assets/video.webp" alt="ISLAND CREW AI CALL CENTER" width="100%">
+
 <a href="#a-what"><img src="docs/assets/ui/nav-es-what.svg" alt="QUÉ ES" height="44"></a> <a href="#a-feat"><img src="docs/assets/ui/nav-es-features.svg" alt="FUNCIONES" height="44"></a> <a href="#a-shots"><img src="docs/assets/ui/nav-es-shots.svg" alt="CAPTURAS" height="44"></a> <a href="#a-dl"><img src="docs/assets/ui/nav-es-download.svg" alt="DESCARGA" height="44"></a> <a href="#a-pbx"><img src="docs/assets/ui/nav-es-arch.svg" alt="ARQUITECTURA" height="44"></a> <a href="#a-hw"><img src="docs/assets/ui/nav-es-hardware.svg" alt="HARDWARE" height="44"></a>
 
 <h3>Tu oficina virtual de IA y centralita telefónica con recepcionista de voz — en tu propio Mac.</h3>

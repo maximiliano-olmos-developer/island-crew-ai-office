@@ -4,6 +4,8 @@
 
 <img src="docs/assets/ui/hero-ru.svg" alt="ISLAND CREW AI CALL CENTER" width="100%">
 
+<img src="docs/assets/video.webp" alt="ISLAND CREW AI CALL CENTER" width="100%">
+
 <h3>Виртуальный ИИ-офис и АТС с голосовым администратором на твоём компьютере.</h3>
 
 <img src="docs/assets/ui/pulse.svg" alt="" width="100%">

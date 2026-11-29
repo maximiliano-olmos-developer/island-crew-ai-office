@@ -4,6 +4,8 @@
 
 <img src="docs/assets/ui/hero-zh.svg" alt="ISLAND CREW AI CALL CENTER" width="100%">
 
+<img src="docs/assets/video.webp" alt="ISLAND CREW AI CALL CENTER" width="100%">
+
 <h3>在你自己的电脑上运行的 AI 虚拟办公室与带语音前台的电话总机。</h3>
 
 <img src="docs/assets/ui/pulse.svg" alt="" width="100%">

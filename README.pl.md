@@ -4,6 +4,8 @@
 
 <img src="docs/assets/ui/hero-pl.svg" alt="ISLAND CREW AI CALL CENTER" width="100%">
 
+<img src="docs/assets/video.webp" alt="ISLAND CREW AI CALL CENTER" width="100%">
+
 <h3>Wirtualne biuro AI i centrala telefoniczna z głosową recepcjonistką na twoim komputerze.</h3>
 
 <img src="docs/assets/ui/pulse.svg" alt="" width="100%">

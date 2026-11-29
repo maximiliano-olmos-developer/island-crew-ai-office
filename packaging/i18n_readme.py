@@ -24,10 +24,14 @@ def hero_tag(cfg, l):
     return f'<img src="{cfg["ui"]}/hero-{l}.svg" alt="{" ".join(cfg["title"])}" width="100%">'
 
 
+def anim_tag(cfg):
+    return f'<img src="{cfg["anim"]}" alt="{" ".join(cfg["title"])}" width="100%">' if cfg.get("anim") else ""
+
+
 def compact(key, cfg, l, files):
     t = cfg["t"][l]; c = COMMON[l]
     full = " · ".join(f'[{FLAG[x]} {n}]({files[x]})' for x, n in LANGS if x in cfg["files"])
-    o = ['<div align="center">\n', lang_bar(l, files) + "\n", hero_tag(cfg, l) + "\n", f"<h3>{t['tag']}</h3>\n",
+    o = ['<div align="center">\n', lang_bar(l, files) + "\n", hero_tag(cfg, l) + "\n", (anim_tag(cfg) + "\n") if cfg.get("anim") else "", f"<h3>{t['tag']}</h3>\n",
          f'<img src="{cfg["ui"]}/pulse.svg" alt="" width="100%">\n', "</div>\n",
          f"\n## ✨ {c['feat']}\n", "\n".join(f"- {b}" for b in t["b"]) + "\n",
          f"\n## 🔗 {c['links']}\n", "\n".join(f"- [{a}]({u})" for a, u in cfg["links"]) + "\n",
@@ -57,6 +61,8 @@ def run(key):
             else:
                 s, n = re.subn(cfg["banner_re"], lambda m: hero_tag(cfg, l), s, count=1)
                 if not n: print("  aviso: banner no encontrado en", f)
+        if cfg.get("anim") and cfg["anim"] not in s:
+            s = s.replace(hero_tag(cfg, l), hero_tag(cfg, l) + "\n\n" + anim_tag(cfg), 1)
         open(f, "w", encoding="utf-8").write(s)
     for l, _ in LANGS:
         if l not in cfg["files"]:

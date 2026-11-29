@@ -14,7 +14,7 @@ COMMON = {
 
 R = {}
 
-R["islandcreativestudio"] = dict(title=["ISLAND CREATIVE", "STUDIO"], files={"en": "README.md", "es": "README.es.md"}, ui="assets/ui",
+R["islandcreativestudio"] = dict(title=["ISLAND CREATIVE", "STUDIO"], files={"en": "README.md", "es": "README.es.md"}, ui="assets/ui", anim="assets/video.webp",
  imgs=["assets/banner/island-creative-studio-banner.jpg", "assets/banner/island-creative-studio-square.jpg", "assets/banner/video-production-line.jpg"],
  banner_re=r'<img src="assets/banner/island-creative-studio-banner\.jpg"[^>]*>',
  links=[("⬇️ Releases", "https://github.com/MAXIMILIANOGROSS/islandcreativestudio/releases")],
@@ -35,7 +35,7 @@ R["islandcreativestudio"] = dict(title=["ISLAND CREATIVE", "STUDIO"], files={"en
             b=["Подключение к твоему After Effects в один клик", "Автоматические Reels 9:16: хук, ритм, главный кадр и фирменная концовка", "Эффекты, цветовые лук и анимированная типографика", "Публикация или планирование на YouTube", "Бесплатно для macOS и Windows"]),
  })
 
-R["island-crew-ai-office"] = dict(title=["ISLAND CREW", "AI CALL CENTER"], files={"en": "README.md", "es": "README.es.md", "de": "README.de.md"}, ui="docs/assets/ui",
+R["island-crew-ai-office"] = dict(title=["ISLAND CREW", "AI CALL CENTER"], files={"en": "README.md", "es": "README.es.md", "de": "README.de.md"}, ui="docs/assets/ui", anim="docs/assets/video.webp",
  imgs=["docs/assets/banner-en.jpg", "docs/assets/equipo.jpg", "docs/assets/ui-crew-command.jpg", "docs/assets/hardware.jpg", "frontend/assets/goat_thumbs.png"],
  banner_re=r'<img src="docs/assets/header-celeste\.png"[^>]*>',
  links=[("⬇️ Releases", "https://github.com/MAXIMILIANOGROSS/island-crew-ai-office/releases")],
@@ -56,7 +56,7 @@ R["island-crew-ai-office"] = dict(title=["ISLAND CREW", "AI CALL CENTER"], files
             b=["ИИ-CEO и оркестратор: 16 отделов и 53 агента", "Настоящая АТС Asterisk: софтфоны, очереди и переводы", "Maya отвечает на испанском, английском и немецком", "Знания, память, автоматизации и отчёты", "Аварийная остановка, права доступа и журнал аудита"]),
  })
 
-R["virtual-office"] = dict(title=["VIRTUAL", "OFFICE"], files={"es": "README.md", "en": "README.en.md"}, ui="docs/assets/ui",
+R["virtual-office"] = dict(title=["VIRTUAL", "OFFICE"], files={"es": "README.md", "en": "README.en.md", "de": "README.de.md", "pt": "README.pt.md", "zh": "README.zh.md", "pl": "README.pl.md", "ru": "README.ru.md"}, ui="docs/assets/ui", anim="docs/assets/video.webp",
  imgs=["docs/assets/banner-oficina.jpg", "docs/assets/oficina-3d.png"],
  banner_re=r'<img src="docs/assets/banner-oficina\.jpg"[^>]*>\n\n<sub>[^<]*</sub>',
  links=[("💻 Code", "https://github.com/MAXIMILIANOGROSS/virtual-office")],
@@ -77,7 +77,7 @@ R["virtual-office"] = dict(title=["VIRTUAL", "OFFICE"], files={"es": "README.md"
             b=["3D-офис на three.js: изометрия, карта и публичный вид", "CIRO, 3 руководителя, 26 специалистов и 13 агентов YouTube", "Студия маркетинга и видео с контролем качества", "Цикл 24/7 на GitHub Actions", "Всё — только предложения: ничего не выходит без твоего одобрения"]),
  })
 
-R["cabrasbeat"] = dict(title=["CABRA BEATS"], files={"es": "README.md", "en": "README.en.md"}, ui="assets/ui", eq=True,
+R["cabrasbeat"] = dict(title=["CABRA BEATS"], files={"es": "README.md", "en": "README.en.md"}, ui="assets/ui", anim="assets/video.webp", eq=True,
  imgs=["assets/cabra-hero.jpg", "assets/cabra-suite.jpg", "scripts/cabra-beats-icon-1024.png", "assets/cabra-guitarra.png", "assets/cabra-recorte-oscuro.jpg"],
  banner_re=r'<img src="assets/cabra-hero\.jpg"[^>]*>',
  links=[("⬇️ Download (Island Crew Suite)", "https://github.com/MAXIMILIANOGROSS/island-crew-downloads")],
@@ -98,7 +98,7 @@ R["cabrasbeat"] = dict(title=["CABRA BEATS"], files={"es": "README.md", "en": "R
             b=["Рифмованные тексты, которые никогда не повторяются", "Песни и джинглы точно в выбранном стиле, голосе и акценте", "Уникальная обложка для каждой песни", "Кинематографичный клип с текстом в такт", "Загрузка на YouTube с карточкой и защитой от дублей"]),
  })
 
-R["island-crew-downloads"] = dict(title=["ISLAND CREW", "SUITE"], files={"es": "README.md", "en": "README.en.md"}, ui="assets/ui",
+R["island-crew-downloads"] = dict(title=["ISLAND CREW", "SUITE"], files={"es": "README.md", "en": "README.en.md"}, ui="assets/ui", anim="assets/video.webp",
  imgs=["assets/island-crew-suite-banner.png", "assets/cabra-beats-hero.jpg", "assets/screenshots/carta-viva.png", "assets/screenshots/cabra-beats.png", "assets/screenshots/publicaciones.png"],
  banner_re=r'<img src="assets/island-crew-suite-banner(-en)?\.png"[^>]*>',
  links=[("⬇️ macOS 1.1.0", "https://github.com/MAXIMILIANOGROSS/island-crew-downloads/releases/download/island-crew-suite-v1.1.0-macos-arm64/IslandCrewSuite-1.1.0-macos-arm64.zip"), ("⬇️ Windows RC3", "https://github.com/MAXIMILIANOGROSS/island-crew-downloads/releases/download/island-crew-suite-v1.0.0-rc3-windows-x64/IslandCrewSuite-Setup-1.0.0-RC3-win-x64.exe")],
@@ -119,7 +119,7 @@ R["island-crew-downloads"] = dict(title=["ISLAND CREW", "SUITE"], files={"es": "
             b=["Центр управления для запуска и контроля всех программ", "Carta Viva: цифровое меню с видео к каждому блюду и QR-кодом", "Cabra Social: посты, контент-календарь и реклама", "Cabra Beats: ИИ-песни, джинглы, обложки и видео с текстом", "Бесплатно, без регистрации и телеметрии"]),
  })
 
-R["mybrain"] = dict(title=["MYBRAIN"], files={"en": "README.md", "es": "README.es.md"}, ui="docs/assets/ui",
+R["mybrain"] = dict(title=["MYBRAIN"], files={"en": "README.md", "es": "README.es.md", "de": "README.de.md", "pt": "README.pt.md", "zh": "README.zh.md", "pl": "README.pl.md", "ru": "README.ru.md"}, ui="docs/assets/ui", anim="docs/assets/video.webp",
  imgs=["docs/assets/goat-desk.png"], banner_re=r'(?=<img src="docs/assets/ui/hero-(en|es)\.svg")', insert=True,
  links=[("💻 Code", "https://github.com/MAXIMILIANOGROSS/MyBrain")],
  t={
@@ -139,7 +139,7 @@ R["mybrain"] = dict(title=["MYBRAIN"], files={"en": "README.md", "es": "README.e
             b=["Одобрение привязано к точному SHA-256 увиденного действия", "Никогда сам не отправляет сообщения и не тратит деньги", "Честная статистика: нет данных — нет выводов", "Фиксированная политика автономии, а не ИИ", "Бесплатно на Supabase и GitHub Actions"]),
  })
 
-R["meeting-booker-repo"] = dict(title=["BOOKER", "BRODY"], files={"es": "README.md"}, ui="docs/assets/ui",
+R["meeting-booker-repo"] = dict(title=["BOOKER", "BRODY"], files={"es": "README.md", "en": "README.en.md", "de": "README.de.md", "pt": "README.pt.md", "zh": "README.zh.md", "pl": "README.pl.md", "ru": "README.ru.md"}, ui="docs/assets/ui",
  imgs=["public/assets/booker-brody/backgrounds/paisaje-alienigena-1672.webp", "public/assets/booker-brody/backgrounds/marte-1600.webp"], mascot="public/assets/booker-brody/mascot/booker-principal-512.webp",
  banner_re=r'<p align="center">\n  <img src="public/assets/booker-brody/backgrounds/paisaje-alienigena-1672\.webp"[^>]*>\n</p>',
  links=[("💻 Code", "https://github.com/MAXIMILIANOGROSS/meeting-booker-repo")],
@@ -158,4 +158,25 @@ R["meeting-booker-repo"] = dict(title=["BOOKER", "BRODY"], files={"es": "README.
             b=["Świeże leady z ofert z filtrami słów kluczowych, regionu i poziomu", "Ocena dopasowania przez AI i gotowa wiadomość dla firmy", "CV dopasowane do oferty z kontrolą ATS i PDF", "Klasyfikacja odpowiedzi i kalendarz spotkań", "Lokalnie i prywatnie: darmowe AI z Ollama, dane zostają u ciebie"]),
  "ru": dict(k="ИИ-ЛИДЫ · РЕЗЮМЕ ПОД ВАКАНСИЮ · ВСТРЕЧИ", s="найди, кто нанимает, и назначь встречу", c=["ЛОКАЛЬНЫЙ ИИ", "ГОТОВО ДЛЯ ATS", "РЕШАЕШЬ ТЫ"], tag="Находи компании, которые нанимают, готовь сообщение, создавай резюме под каждую вакансию и назначай встречу. Ты одобряешь и отправляешь. Работает на твоём компьютере.",
             b=["Свежие лиды по вакансиям с фильтрами по ключевым словам, региону и уровню", "Оценка соответствия ИИ и готовое сообщение для каждой компании", "Резюме под вакансию с проверкой ATS и PDF", "Классификация ответов и календарь встреч", "Локально и приватно: бесплатный ИИ на Ollama, данные остаются у тебя"]),
+ })
+
+R["island-crew-web"] = dict(title=["ISLAND CREW"], files={"es": "README.md", "en": "README.en.md"}, ui="docs/assets/ui", anim="docs/assets/video.webp",
+ imgs=["public/images/hero.jpg", "public/images/hero-2.jpg", "public/images/hero-4.jpg", "public/images/hero-6.jpg", "public/images/goat.jpg", "public/images/island-crew-show.webp"],
+ banner_re=r'<img src="docs/assets/ui/hero-xx\.svg"[^>]*>',
+ links=[("🌐 Web", "https://island-crew-web.vercel.app")],
+ t={
+ "en": dict(k="JOBS · ISLAND LIFE · AI OFFICE · MUSIC", s="your island. your workflow. your crew.", c=["SWIPE HIRING", "AI OFFICE", "3D WORLD"], tag="The Island Crew platform: hospitality jobs, life in the Canary Islands, an AI office, music and a 3D world of Fuerteventura.",
+            b=["Swipe matching for hospitality workers and businesses", "AI office with a 400-agent catalogue and human approval", "Cabra Beats, podcast and YouTube studio", "3D world of Fuerteventura with live players", "Academy, housing, cars, insurance and eSIM"]),
+ "es": dict(k="EMPLEO · VIDA EN LAS ISLAS · OFICINA IA · MÚSICA", s="tu isla. tu flujo. tu crew.", c=["EMPLEO SWIPE", "OFICINA IA", "MUNDO 3D"], tag="La plataforma de Island Crew: empleo en hostelería, vida en Canarias, oficina de IA, música y un mundo 3D de Fuerteventura.",
+            b=["Match con swipe entre trabajadores y negocios de hostelería", "Oficina IA con catálogo de 400 agentes y aprobación humana", "Cabra Beats, podcast y estudio de YouTube", "Mundo 3D de Fuerteventura con jugadores en vivo", "Academia, alojamiento, coches, seguros y eSIM"]),
+ "de": dict(k="JOBS · INSELLEBEN · KI-BÜRO · MUSIK", s="deine Insel. dein Workflow. deine Crew.", c=["SWIPE-JOBS", "KI-BÜRO", "3D-WELT"], tag="Die Island-Crew-Plattform: Gastro-Jobs, Leben auf den Kanaren, ein KI-Büro, Musik und eine 3D-Welt von Fuerteventura.",
+            b=["Swipe-Matching für Gastro-Mitarbeiter und Betriebe", "KI-Büro mit 400-Agenten-Katalog und menschlicher Freigabe", "Cabra Beats, Podcast- und YouTube-Studio", "3D-Welt von Fuerteventura mit Live-Spielern", "Akademie, Wohnen, Autos, Versicherung und eSIM"]),
+ "pt": dict(k="EMPREGO · VIDA NAS ILHAS · ESCRITÓRIO IA · MÚSICA", s="a tua ilha. o teu fluxo. a tua crew.", c=["EMPREGO SWIPE", "ESCRITÓRIO IA", "MUNDO 3D"], tag="A plataforma Island Crew: emprego na hotelaria, vida nas Canárias, escritório de IA, música e um mundo 3D de Fuerteventura.",
+            b=["Match por swipe entre trabalhadores e negócios de hotelaria", "Escritório IA com catálogo de 400 agentes e aprovação humana", "Cabra Beats, podcast e estúdio de YouTube", "Mundo 3D de Fuerteventura com jogadores ao vivo", "Academia, alojamento, carros, seguros e eSIM"]),
+ "zh": dict(k="招聘 · 海岛生活 · AI 办公室 · 音乐", s="你的岛屿，你的流程，你的团队", c=["滑动招聘", "AI 办公室", "3D 世界"], tag="Island Crew 平台：餐饮招聘、加那利群岛生活、AI 办公室、音乐以及富埃特文图拉岛的 3D 世界。",
+            b=["餐饮从业者与商家的滑动匹配", "拥有 400 个智能体目录并需人工审批的 AI 办公室", "Cabra Beats、播客与 YouTube 工作室", "实时多人在线的富埃特文图拉 3D 世界", "学院、住宿、租车、保险与 eSIM"]),
+ "pl": dict(k="PRACA · ŻYCIE NA WYSPACH · BIURO AI · MUZYKA", s="twoja wyspa. twój proces. twoja załoga.", c=["PRACA SWIPE", "BIURO AI", "ŚWIAT 3D"], tag="Platforma Island Crew: praca w gastronomii, życie na Wyspach Kanaryjskich, biuro AI, muzyka i świat 3D Fuerteventury.",
+            b=["Dopasowanie swipe pracowników i firm gastronomicznych", "Biuro AI z katalogiem 400 agentów i zatwierdzaniem przez człowieka", "Cabra Beats, studio podcastów i YouTube", "Świat 3D Fuerteventury z graczami na żywo", "Akademia, mieszkania, auta, ubezpieczenia i eSIM"]),
+ "ru": dict(k="РАБОТА · ЖИЗНЬ НА ОСТРОВАХ · ИИ-ОФИС · МУЗЫКА", s="твой остров. твой процесс. твоя команда.", c=["SWIPE-НАЙМ", "ИИ-ОФИС", "3D-МИР"], tag="Платформа Island Crew: работа в гостеприимстве, жизнь на Канарах, ИИ-офис, музыка и 3D-мир Фуэртевентуры.",
+            b=["Swipe-подбор сотрудников и заведений сферы гостеприимства", "ИИ-офис с каталогом из 400 агентов и одобрением человеком", "Cabra Beats, подкаст- и YouTube-студия", "3D-мир Фуэртевентуры с игроками онлайн", "Академия, жильё, авто, страховка и eSIM"]),
  })

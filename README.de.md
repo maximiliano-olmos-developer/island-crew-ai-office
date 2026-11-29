@@ -4,6 +4,8 @@
 
 <img src="docs/assets/ui/hero-de.svg" alt="ISLAND CREW AI CALL CENTER" width="100%">
 
+<img src="docs/assets/video.webp" alt="ISLAND CREW AI CALL CENTER" width="100%">
+
 <a href="#a-what"><img src="docs/assets/ui/nav-de-what.svg" alt="WAS ES IST" height="44"></a> <a href="#a-feat"><img src="docs/assets/ui/nav-de-features.svg" alt="FUNKTIONEN" height="44"></a> <a href="#a-shots"><img src="docs/assets/ui/nav-de-shots.svg" alt="SCREENSHOTS" height="44"></a> <a href="#a-dl"><img src="docs/assets/ui/nav-de-download.svg" alt="DOWNLOAD" height="44"></a> <a href="#a-pbx"><img src="docs/assets/ui/nav-de-arch.svg" alt="ARCHITEKTUR" height="44"></a> <a href="#a-hw"><img src="docs/assets/ui/nav-de-hardware.svg" alt="HARDWARE" height="44"></a>
 
 <h3>Dein virtuelles KI-Büro und deine Telefonanlage mit Sprach-Rezeption — auf deinem eigenen Computer.</h3>
